@@ -80,6 +80,14 @@ impl Span {
         self.0.as_ref().map(|r| &r.file)
     }
 
+    /// Whether another span lies within this one, in the same file.
+    pub fn contains(&self, other: &Span) -> bool {
+        match (&self.0, &other.0) {
+            (Some(a), Some(b)) => a.file == b.file && a.start <= b.start && b.end <= a.end,
+            _ => false,
+        }
+    }
+
     pub fn is_none(&self) -> bool {
         self.0.is_none()
     }
