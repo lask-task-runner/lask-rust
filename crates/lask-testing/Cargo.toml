@@ -1,0 +1,16 @@
+[package]
+name = "lask-testing"
+description = "What the tests of the Lask crates share"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+fastrand.workspace = true
+lask-syntax.workspace = true
+libtest-mimic.workspace = true
+num-bigint.workspace = true

@@ -1,0 +1,16 @@
+// The tasks of this project. `lask run --help` lists them, and the ones
+// of a group are run by its name and theirs: `lask run test unit`.
+// Each group is a module under tasks/.
+
+// Programs this project runs on the host, so that `lask cmd stack build`
+// runs them in that environment without going through a task
+// (spec ch. 5, 11.8). The task bodies name their environment
+// explicitly, so this declaration is only about `lask cmd`.
+command { "stack", "uname", "mv", "rm" } on #local
+
+export { install, uninstall } from "./tasks/install.lask"
+export * as completion from "./tasks/completion.lask"
+export * as test from "./tasks/test.lask"
+export * as smoke from "./tasks/smoke.lask"
+export * as ci from "./tasks/ci.lask"
+export * as release from "./tasks/release.lask"

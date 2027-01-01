@@ -551,9 +551,8 @@ impl Ord for Number {
                 by_size
             };
         }
-        let low = self.exponent.min(other.exponent);
-        let level = |n: &Number| &n.coefficient * pow10(n.exponent - low);
-        level(self).cmp(&level(other))
+        let (a, b, _) = levelled(self, other);
+        a.cmp(&b)
     }
 }
 
@@ -563,12 +562,18 @@ impl PartialOrd for Number {
     }
 }
 
+/// The coefficients of both numbers at the lower of their exponents.
+fn levelled(a: &Number, b: &Number) -> (BigInt, BigInt, i64) {
+    let low = a.exponent.min(b.exponent);
+    let level = |n: &Number| &n.coefficient * pow10(n.exponent - low);
+    (level(a), level(b), low)
+}
+
 impl Add for &Number {
     type Output = Number;
     fn add(self, other: &Number) -> Number {
-        let low = self.exponent.min(other.exponent);
-        let level = |n: &Number| &n.coefficient * pow10(n.exponent - low);
-        Number::new(level(self) + level(other), low)
+        let (a, b, exponent) = levelled(self, other);
+        Number::new(a + b, exponent)
     }
 }
 

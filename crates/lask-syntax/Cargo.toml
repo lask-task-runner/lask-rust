@@ -14,3 +14,10 @@ num-bigint.workspace = true
 num-integer.workspace = true
 num-rational.workspace = true
 num-traits.workspace = true
+
+[dev-dependencies]
+lask-testing.workspace = true
+
+[[test]]
+name = "format_files"
+harness = false

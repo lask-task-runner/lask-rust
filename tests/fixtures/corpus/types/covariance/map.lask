@@ -1,0 +1,4 @@
+// Map<String, String> conforms to Map<String, String | Null>; the reverse does not (4.4).
+m: Map<String, String> = { a: "x" }
+n: Map<String, String | Null> = m
+o: Map<String, String> = n // expect: E-TYPE-MISMATCH

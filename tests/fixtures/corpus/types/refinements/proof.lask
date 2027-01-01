@@ -1,0 +1,226 @@
+// Each crossing into a refined type is put to the prover (spec 4.7):
+// one it proves is not reported, and one it does not is advised on.
+type Port = Number where it >= 1 && it <= 65535 && floor(it) == it
+type Pos = Number where it > 0
+type Name = String where length(it) > 0 && length(it) <= 8
+type Tier = String where contains_array(["dev", "prod"], it)
+
+serve(port: Port): String = "on #{port}"
+named(name: Name): String = name
+tiered(tier: Tier): String = tier
+positive(): Pos = 1
+
+// Literals, and what arithmetic computes of them.
+literal(): String = serve(8000 + 80)
+// A condition that leads to the crossing.
+guarded(n: Number): String = n >= 1 && n <= 100 && floor(n) == n ? serve(n) : "no"
+in_if(n: Number): String = if (n > 0 && n < 10 && floor(n) == n) { serve(n * 2) } else { "no" }
+// The contract of a parameter in scope.
+from_param(p: Pos): String = serve(floor(p) + 1 <= 65535 ? floor(p) + 1 : 1)
+// The contract of the result of a function called.
+from_result(): Pos = positive() + 1
+// Built-ins the prover computes.
+clamped(n: Number): String = serve(clamp(floor(n), 1, 65535))
+bounded(n: Number): String = serve(max(1, min(floor(n), 65535)))
+absolute(n: Number): Pos = abs(n) + 1
+// A binding checked before the crossing, and what its block evaluated.
+in_block(n: Number): String = do {
+  m: Pos = n // expect: E-TYPE-REFINEMENT-UNPROVEN
+  serve(min(floor(m) + 1, 65535))
+}
+// Strings.
+short(s: String): String = length(s) > 0 && length(s) <= 8 ? named(s) : "?"
+prefixed(s: Name): String = named(s)
+// Interpolated strings: their parts joined, a whole number as its digits.
+joined(s: String): String = length(s) <= 7 ? named("x#{s}") : "?"
+digit(n: Number): String = n >= 0 && n < 10 && floor(n) == n ? named("v#{n}") : "?"
+flag(on: Bool): String = named("#{on}")
+// A literal array, and the same contract checked before.
+ports: Array<Port> = [80, 443]
+again(ps: Array<Port>): Array<Port> = ps
+// Membership of a literal array.
+tier(s: String): String = s == "dev" || s == "prod" ? tiered(s) : "none"
+// A keyword parameter left to its default.
+deploy(--port: Port = 8080): String = serve(port)
+defaulted(): String = deploy()
+// A cast is checked when it runs, and is not put to the prover.
+casted(v: Any): Port = cast(v)
+
+// A branch that fails: what follows is reached only when it is not taken.
+failed(n: Number): String = do {
+  if (n < 1 || n > 100 || floor(n) != n) { fail(error(1, "bad")) }
+  serve(n)
+}
+// Elements of an array of ports, however they are taken out.
+each_port(ps: Array<Port>): Array<String> = map(ps, \(p) -> serve(p))
+for_port(ps: Array<Port>): Array<String> = for (p: ps) { serve(p) }
+first_port(ps: Array<Port>): String = size(ps) > 0 ? serve(ps[0]) : "none"
+first_top(): String = serve(ports[0])
+// A whole number's digits, against a pattern of the whole line.
+type Digits = String where regex_test(it, "^[0-9]+$")
+digits(d: Digits): String = d
+version(a: Number): String = a >= 0 && floor(a) == a ? digits("#{a}") : "?"
+// The fields of a record, and a value a refined case head narrows.
+type Svc = Record<name: String, port: Port>
+field(s: Svc): String = serve(s.port)
+rebuilt(s: Svc): Svc = {name: s.name, port: s.port}
+narrowed(v: Number | String): String = case (v) {
+  Port -> serve(v)
+  else -> "?"
+}
+// Whole numbers stay whole under + - and *.
+type Whole = Number where floor(it) == it
+sum(x: Whole, y: Whole): Whole = x + y - 3 * y
+square(x: Whole, y: Whole): Whole = x * x * y - length("ab") * x
+square_port(x: Number): String = x >= 1 && x <= 200 && floor(x) == x ? serve(x * x) : "no"
+// Not proven: each part of a literal is named on its own.
+next(p: Port): Array<Port> = [p, p + 1] // expect: E-TYPE-REFINEMENT-UNPROVEN
+// Not proven: a half of a whole number.
+half_whole(x: Whole): Whole = x * 0.5 // expect: E-TYPE-REFINEMENT-UNPROVEN
+// Not proven: nothing is known of n.
+unknown(n: Number): String = serve(n) // expect: E-TYPE-REFINEMENT-UNPROVEN
+// Not proven: the guard leaves out fractions.
+fraction(n: Number): String = n >= 1 && n <= 100 ? serve(n) : "no" // expect: E-TYPE-REFINEMENT-UNPROVEN
+// Not proven: what a built-in outside the prover's gives.
+opaque(s: String): String = serve(to_number(s)) // expect: E-TYPE-REFINEMENT-UNPROVEN
+// Not proven: the result can be 0.
+twice(x: Pos): Pos = x * 2 - 1 // expect: E-TYPE-REFINEMENT-UNPROVEN
+// Not proven: a quotient is known only not to divide by zero.
+halved(x: Pos): Pos = x / 2 // expect: E-TYPE-REFINEMENT-UNPROVEN
+// Not proven: s can be too long.
+long_joined(s: String): String = named("x#{s}") // expect: E-TYPE-REFINEMENT-UNPROVEN
+// Not proven: the text of a fraction is not known.
+fraction_text(n: Number): String = n > 0 && n < 1 ? named("#{n}") : "?" // expect: E-TYPE-REFINEMENT-UNPROVEN
+// Not proven: a negative number has a sign.
+signed(a: Number): String = floor(a) == a ? digits("#{a}") : "?" // expect: E-TYPE-REFINEMENT-UNPROVEN
+// Not proven: the elements of an array of numbers are not ports.
+each_number(xs: Array<Number>): Array<String> = map(xs, \(p) -> serve(p)) // expect: E-TYPE-REFINEMENT-UNPROVEN
+// Not proven: strings are not ordered.
+ordered(s: String): String = s > "" ? named(s) : "?" // expect: E-TYPE-REFINEMENT-UNPROVEN
+// is_integer is is_int, and mod is the remainder (15.2): of a positive
+// divisor in [0, divisor), whole of whole numbers.
+type WholeInt = Number where is_integer(it)
+type OneDigit = Number where it >= 0 && it <= 9 && is_integer(it)
+type EvenNumber = Number where mod(it, 2) == 0
+product_whole(x: WholeInt, y: WholeInt): WholeInt = x * y + 1
+whole_port(x: WholeInt): Port = x >= 1 && x <= 65535 ? x : 1
+digit_of(n: WholeInt): OneDigit = mod(n, 10)
+bucket_of(n: WholeInt, k: WholeInt): WholeInt = k > 0 ? mod(n, k) : 0
+below_of(n: Number, k: Number): Number where it < k = k > 0 ? mod(n, k) : k - 1
+doubled(n: WholeInt): EvenNumber = n * 2
+// Parity: odd and odd make even, and of two whole numbers in a row
+// one is even.
+type OddNumber = Number where is_integer(it) && mod(it, 2) == 1
+odd_sum(a: OddNumber, b: OddNumber): EvenNumber = a + b
+even_next(n: WholeInt): OddNumber = mod(n, 2) == 0 ? n + 1 : n
+consecutive(n: WholeInt): EvenNumber = n * (n + 1)
+// Parity of products, which is asked of whole numbers alone (4.7).
+even_product(a: WholeInt, b: WholeInt): EvenNumber = mod(a, 2) == 0 ? a * b : b * 2
+odd_product(a: OddNumber, b: OddNumber): OddNumber = a * b
+square_parity(n: WholeInt): Number where mod(it, 2) == mod(n, 2) = n * n
+// Not proven: an odd number times a whole number can be even.
+odd_times(a: OddNumber, b: WholeInt): OddNumber = a * b // expect: E-TYPE-REFINEMENT-UNPROVEN
+// Not proven: the remainder of a fraction is a fraction.
+last_digit_of(n: Number): OneDigit = mod(n, 10) // expect: E-TYPE-REFINEMENT-UNPROVEN
+// Arrays built by iteration: each element is what the body gives for
+// an element, and the length is the one iterated (4.7).
+type PosList = Array<Pos> where size(it) > 0
+first_pos(xs: PosList): Pos = xs[0]
+doubled_all(xs: Array<Pos>): Array<Pos> = map(xs, \(x) -> x * 2)
+incremented(xs: PosList): PosList = for (x: xs) { x + 1 }
+positives(xs: Array<Number>): Array<Pos> = filter(xs, \(x) -> x > 0)
+sorted_pos(xs: Array<Pos>): Array<Pos> = sort_by(xs, \(x) -> x)
+pos_of(m: Map<String, Pos>, k: String): Pos = m[k]
+// Not proven: an element less 1 may be 0.
+decremented(xs: Array<Pos>): Array<Pos> = map(xs, \(x) -> x - 1) // expect: E-TYPE-REFINEMENT-UNPROVEN
+// Not proven, not refuted: an empty array breaks no contract of its elements.
+negated_all(xs: Array<Number>): Array<Pos> = map(xs, \(x) -> -1) // expect: E-TYPE-REFINEMENT-UNPROVEN
+// A predicate on a field of a record: what a record literal gives the
+// field is known, as is a field of a refined record.
+type FileEntry = Record<kind: String, "path": String> where it.kind == "file" && length(it["path"]) > 0
+file_entry(p: String): FileEntry = length(p) > 0 ? {kind: "file", path: p} : {kind: "file", path: "."}
+entry_kind(e: FileEntry): String where it == "file" = e.kind
+// Not proven: the kind is the caller's.
+any_entry(k: String): FileEntry = {kind: k, path: "."} // expect: E-TYPE-REFINEMENT-UNPROVEN
+// Above 1e15 the prover asks again of the range of Number itself: the
+// sum of two numbers up to 1e20 does not leave it, while the square of
+// one up to 1e160 does, and a predicate that fails is not satisfied.
+type Wide = Number where it >= -100000000000000000000 && it <= 100000000000000000000
+type Vast = Number where it >= -10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 && it <= 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+wide_triangle(a: Wide, b: Wide): Number where it <= abs(a) + abs(b) = abs(a + b)
+wide_square(a: Wide, b: Wide): Number where it >= 4 * a * b = (a + b) * (a + b)
+vast_square(a: Vast): Number where it * it >= 0 = a // expect: E-TYPE-REFINEMENT-UNPROVEN
+// A product too small to tell from zero is 0.
+flushed(): Number where it == 0 = 0.00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001 * 0.00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001
+// Of whole numbers with no bound but the range: that the square is in
+// the range bounds n, which Z3 finds of whole numbers alone.
+type Unbounded = Number where is_integer(it)
+unbounded_square_mod4(n: Unbounded): Number where mod(it, 4) == 0 || mod(it, 4) == 1 = n * n
+// Strings joined from parts matching patterns match the pattern of
+// the whole: one line, said by a pattern of the whole string or by a
+// pattern of a line beside the absence of a newline.
+type Tag = String where regex_full_test(it, "v[0-9]+\\.[0-9]+\\.[0-9]+")
+type Suffix = String where regex_full_test(it, "alpha|beta|rc-[0-9]+")
+full_version(a: Tag, b: Suffix): String where regex_full_test(it, "v[0-9]+\\.[0-9]+\\.[0-9]+-(rc-[0-9]+|alpha|beta)") = "#{a}-#{b}"
+type LineTag = String where !contains(it, "\n") && regex_test(it, "^v[0-9]+\\.[0-9]+\\.[0-9]+$")
+type LineSuffix = String where !contains(it, "\n") && regex_test(it, "^(alpha|beta|rc-[0-9]+)$")
+line_version(a: LineTag, b: LineSuffix): String where regex_test(it, "^v[0-9]+\\.[0-9]+\\.[0-9]+-(rc-[0-9]+|alpha|beta)$") = "#{a}-#{b}"
+type Arg = String where regex_full_test(it, "[A-Za-z0-9._/-]+")
+type Word = String where regex_full_test(it, "[a-z]+")
+archive(name: Word, n: Number where floor(it) == it && it >= 0): Arg = "#{name}-#{n}.tar.gz"
+// Not proven: a line of a string is not the whole of it.
+line_whole(d: Digits): String where regex_full_test(it, "[0-9]+") = d // expect: E-TYPE-REFINEMENT-UNPROVEN
+// Each conjunct of a goal is asked alone when all of them at once are
+// not decided.
+type Ref = String where length(it) > 0 && !starts_with(it, "-") && !starts_with(it, "/")
+  && !ends_with(it, "/") && !ends_with(it, ".") && !contains(it, "..") && !contains(it, "//")
+issue_ref(n: Number): Ref = n >= 1 && is_integer(n) ? "feature/#{n}" : "main"
+// The text of a whole number known by its shape alone.
+type WholeN = Number where is_integer(it) && it >= 0
+vtag(major: WholeN, minor: WholeN, patch: WholeN): Tag = "v#{major}.#{minor}.#{patch}"
+vtag_of(v: Record<major: WholeN, minor: WholeN>): Tag = "v#{v.major}.#{v.minor}.0"
+// A literal begun with, ended with or contained by a joined string is
+// asked of each part.
+type InTree = String where length(it) > 0 && !starts_with(it, "/") && it != ".."
+  && !starts_with(it, "../") && !ends_with(it, "/..") && !contains(it, "/../")
+type Segment = String where length(it) > 0 && it != "." && it != ".." && !contains(it, "/")
+under(base: InTree, sub: InTree): InTree = "#{base}/#{sub}"
+child(base: InTree, name: Segment): InTree = "#{base}/#{name}"
+type Plain = String where length(it) > 0 && !contains(it, "/")
+child_dots(base: InTree, name: Plain): InTree = "#{base}/#{name}" // expect: E-TYPE-REFINEMENT-UNPROVEN
+archive_name(s: String): String where ends_with(it, ".tar.gz") && !starts_with(it, "-") = "./#{s}.tar.gz"
+// Sizes and lengths are below 1e15: a sum of a few stays a Number.
+grown(xs: Array<String>): Array<String> where size(it) == size(xs) + 1 = concat_array(xs, ["x"])
+bracketed(s: String): String where length(it) == length(s) + 2 = "<#{s}>"
+// A quotient keeps 1 and the order of numbers.
+type Fraction = Number where it >= 0 && it <= 1
+ratio(done: WholeN, total: WholeN where it >= done && it > 0): Fraction = done / total
+// Not proven: 1 / 3 * 3 is below 1.
+times_back(a: Pos, b: Pos where it >= 1): Number where it >= a = a / b * b // expect: E-TYPE-REFINEMENT-UNPROVEN
+// Arrays the built-ins make.
+indices(n: WholeN): Array<WholeN> = range(0, n)
+labels(n: WholeN): Array<Digits> = for (i: range(0, n)) { "#{i}" }
+firsts(ps: Array<Port>): Array<Port> = reverse(take(ps, 2))
+with_defaults(ps: Array<Port>): Array<Port> = concat_array(ps, [80, 443])
+// Strings the built-ins make.
+type Line = String where !contains(it, "\n")
+flattened(s: String): Line = replace(replace(s, "\r", ""), "\n", " ")
+lowered(s: Line): Line = to_lower(s)
+trimmed(s: Line): Line = trim(s)
+cut(s: Line, n: WholeN): String where length(it) <= n && !contains(it, "\n") = substring(s, 0, n)
+padded(s: Line, w: WholeN): Line = pad_start(s, w, " ")
+fields(s: Line): Array<Line> = split(s, ",")
+found(s: String): Number where it >= -1 = index_of(s, "x")
+// Joins: of a literal array exactly, of any other by its elements.
+words(xs: Array<Line>): Line = join(xs, " ")
+listed(a: Line, b: Line): Line = join([a, "and", b], ", ")
+csv(xs: Array<String> where size(it) > 0): NonEmptyText = join(xs, ",") == "" ? "-" : join(xs, ",")
+type NonEmptyText = String where length(it) > 0
+any_words(xs: Array<String>): Line = join(xs, " ") // expect: E-TYPE-REFINEMENT-UNPROVEN
+// What reduce gives, by induction over the elements.
+total(xs: Array<WholeN>): WholeN = reduce(xs, 0, \(a, x) -> a + x)
+spread(xs: Array<Number>): Number where it >= 0 = reduce(xs, 0, \(a, x) -> a + abs(x))
+sentence(xs: Array<Line>): Line = reduce(xs, "", \(a, x) -> "#{a} #{x}")
+triangle(n: WholeN): WholeN = reduce(range(0, n), 0, \(a, i) -> a + i)
+// Not proven: an element below 0 breaks it.
+any_total(xs: Array<Number>): WholeN = reduce(xs, 0, \(a, x) -> a + x) // expect: E-TYPE-REFINEMENT-UNPROVEN

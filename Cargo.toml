@@ -11,12 +11,19 @@ repository = "https://github.com/lask-task-runner/lask-rust"
 [workspace.lints.rust]
 unsafe_op_in_unsafe_fn = "deny"
 
+[workspace.lints.clippy]
+# A diagnostic is what an error is here, and no error is on a hot path.
+result_large_err = "allow"
+
 [workspace.dependencies]
+fastrand = "2"
+libtest-mimic = "0.8"
 num-bigint = "0.4"
 num-integer = "0.1"
 num-rational = "0.4"
 num-traits = "0.2"
 lask-syntax = { path = "crates/lask-syntax" }
+lask-testing = { path = "crates/lask-testing" }
 
 # The type checker and the tests are run from debug builds all day:
 # optimizing the dependencies costs one build and speeds up every run.
