@@ -2,6 +2,8 @@
 //! process, file or log but through here, so that the tests run the whole
 //! library without any.
 
+use std::sync::Arc;
+
 use crate::events::{Event, SpanId};
 use crate::guard::Guard;
 use crate::secrets::Secrets;
@@ -18,7 +20,7 @@ pub struct Use<'a> {
     pub guard: &'a Guard,
     /// The call it is made in (spec 12.10).
     pub span: Option<&'a SpanId>,
-    pub secrets: &'a Secrets,
+    pub secrets: &'a Arc<Secrets>,
 }
 
 /// How a command ended.

@@ -169,7 +169,7 @@ impl From<EnvKind> for Kind {
 
 /// An environment: its kind and its arguments (spec 8.8). An option
 /// given `null` is not set, and is not among them.
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, PartialEq)]
 pub struct EnvValue {
     pub kind: Kind,
     pub params: Record,
@@ -248,7 +248,7 @@ impl PartialEq for Value {
             (Value::Array(a), Value::Array(b)) => a == b,
             (Value::Map(a), Value::Map(b)) => a == b,
             (Value::Record(a), Value::Record(b)) => a == b,
-            (Value::Env(a), Value::Env(b)) => a.kind == b.kind && a.params == b.params,
+            (Value::Env(a), Value::Env(b)) => a == b,
             _ => false,
         }
     }

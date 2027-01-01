@@ -27,13 +27,17 @@ num-bigint = "0.4"
 num-integer = "0.1"
 num-rational = "0.4"
 num-traits = "0.2"
+rustix = { version = "1", features = ["fs", "process", "system", "termios"] }
 sha2 = "0.11"
+signal-hook = "0.4"
 stacker = "0.1"
 toml = { version = "1.2", default-features = false, features = ["parse", "std"] }
 toml_datetime = { version = "1", default-features = false }
+ureq = { version = "3", default-features = false, features = ["rustls", "platform-verifier"] }
 lask-compile = { path = "crates/lask-compile" }
 lask-check = { path = "crates/lask-check" }
 lask-eval = { path = "crates/lask-eval" }
+lask-runtime = { path = "crates/lask-runtime" }
 lask-syntax = { path = "crates/lask-syntax" }
 lask-testing = { path = "crates/lask-testing" }
 lask-z3 = { path = "crates/lask-z3" }
