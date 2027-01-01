@@ -1,7 +1,8 @@
 //! The files of this repository that tests read.
 
-use std::fs;
 use std::path::{Path, PathBuf};
+use std::sync::atomic::{AtomicUsize, Ordering};
+use std::{fs, process};
 
 /// The root of this repository.
 pub fn root() -> PathBuf {
@@ -99,4 +100,47 @@ fn dedent(lines: &[&str]) -> String {
         out.push('\n');
     }
     out
+}
+
+/// An empty directory for one test, removed with what is in it when the
+/// test is over.
+#[derive(Debug)]
+pub struct TempDir(PathBuf);
+
+impl TempDir {
+    #[allow(clippy::new_without_default)]
+    pub fn new() -> TempDir {
+        static COUNT: AtomicUsize = AtomicUsize::new(0);
+        let n = COUNT.fetch_add(1, Ordering::Relaxed);
+        let name = format!("lask-test-{}-{n}", process::id());
+        // Without a link in it, as the paths that programs report are.
+        let parent = std::env::temp_dir().canonicalize().unwrap();
+        let path = parent.join(name);
+        fs::create_dir(&path).unwrap();
+        TempDir(path)
+    }
+
+    pub fn path(&self) -> &Path {
+        &self.0
+    }
+
+    /// The path of something in it.
+    pub fn join(&self, path: &str) -> String {
+        self.0.join(path).to_str().unwrap().to_string()
+    }
+
+    /// Writes a file, and makes the directories it is in.
+    pub fn write(&self, path: &str, content: impl AsRef<[u8]>) -> String {
+        let at = self.0.join(path);
+        fs::create_dir_all(at.parent().unwrap()).unwrap();
+        fs::write(&at, content).unwrap();
+        self.join(path)
+    }
+}
+
+impl Drop for TempDir {
+    fn drop(&mut self) {
+        // What a test made unreadable stays behind.
+        let _ = fs::remove_dir_all(&self.0);
+    }
 }

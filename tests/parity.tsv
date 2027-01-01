@@ -524,6 +524,23 @@ unit	Command.Lask.Fmt / formatting to a fixed point (spec 11.11) / formats the b
 unit	Command.Lask.Fmt / formatting to a fixed point (spec 11.11) / formats the block at doc/spec.md:6214 to a fixed point	format_files::formats the block at doc/spec.md:6214 to a fixed point
 unit	Command.Lask.Fmt / formatting to a fixed point (spec 11.11) / formats the block at doc/spec.md:6309 to a fixed point	format_files::formats the block at doc/spec.md:6309 to a fixed point
 unit	Command.Lask.Fmt / formatting to a fixed point (spec 11.11) / formats the block at doc/spec.md:6396 to a fixed point	format_files::formats the block at doc/spec.md:6396 to a fixed point
+unit	Language.Lask / type errors (spec 14.3) / reports an error in each declaration	compile::errors::in_each_declaration
+unit	Language.Lask / type errors (spec 14.3) / reports only the first error within one declaration	compile::errors::only_the_first_within_a_declaration
+unit	Language.Lask / type errors (spec 14.3) / checks a use of a failed declaration against its annotations	compile::errors::a_use_of_a_failed_declaration_is_checked_against_its_annotations
+unit	Language.Lask / type errors (spec 14.3) / keeps keyword parameters of a failed declaration whose annotations say all of it	compile::errors::a_failed_declaration_keeps_keyword_parameters_its_annotations_say_all_of
+unit	Language.Lask / type errors (spec 14.3) / says nothing more about a use of a failed declaration without a return type	compile::errors::nothing_more_about_a_failed_declaration_without_a_return_type
+unit	Language.Lask / type errors (spec 14.3) / says nothing more about a use of a failed declaration with an unannotated keyword parameter	compile::errors::nothing_more_about_a_failed_declaration_with_an_unannotated_keyword_parameter
+unit	Language.Lask / type errors (spec 14.3) / says nothing more about a use of a failed type alias	compile::errors::nothing_more_about_a_failed_type_alias
+unit	Language.Lask / type errors (spec 14.3) / says nothing more about a command whose declaration failed	compile::errors::nothing_more_about_a_command_whose_declaration_failed
+unit	Language.Lask / type errors (spec 14.3) / keeps an error that a recursive reference causes	compile::errors::an_error_that_a_recursive_reference_causes_is_kept
+unit	Language.Lask / type errors (spec 14.3) / reports the errors of every module, in file order	compile::errors::of_every_module_in_file_order
+unit	Language.Lask / name errors (spec 14.3) / type checks the declarations that hold none	compile::errors::declarations_without_a_name_error_are_type_checked
+unit	Language.Lask / name errors (spec 14.3) / says nothing more about a use of a declaration that holds one	compile::errors::nothing_more_about_a_declaration_with_a_name_error
+unit	Language.Lask / name errors (spec 14.3) / says nothing more about a use of a name an import could not bind	compile::errors::nothing_more_about_a_name_that_an_import_could_not_bind
+unit	Language.Lask / name errors (spec 14.3) / says nothing more about a use of a type alias that holds one	compile::errors::nothing_more_about_a_type_alias_with_a_name_error
+unit	Language.Lask / syntax errors (spec 14.3) / reports one in each top-level declaration, and nothing of the later stages	compile::errors::a_syntax_error_in_each_declaration_and_nothing_of_the_later_stages
+unit	Language.Lask / syntax errors (spec 14.3) / reports only the first lexical error	compile::errors::only_the_first_lexical_error
+unit	Language.Lask / syntax errors (spec 14.3) / goes on at the next declaration after a bracket that is never closed	compile::errors::goes_on_at_the_next_declaration_after_a_bracket_never_closed
 unit	Language.Lask.Access / egress entries (spec 10.12, Entries) / an entry covers itself	check::access_laws::an_entry_covers_itself
 unit	Language.Lask.Access / egress entries (spec 10.12, Entries) / covers transitively, over every name and wildcard of up to three labels	check::access_laws::covers_transitively
 unit	Language.Lask.Access / egress entries (spec 10.12, Entries) / no entry covers one on another port	check::access_laws::no_entry_covers_one_on_another_port
@@ -1130,6 +1147,18 @@ unit	Language.Lask.CommandSchema / abbreviations (appendix A) / reads a unique p
 unit	Language.Lask.CommandSchema / abbreviations (appendix A) / rejects a prefix of several	check::command_schema::rejects_a_prefix_of_several
 unit	Language.Lask.CommandSchema / abbreviations (appendix A) / reads none by default	check::command_schema::reads_none_by_default
 unit	Language.Lask.CommandSchema / abbreviations (appendix A) / inherits the setting of the parent	check::command_schema::inherits_the_setting_of_the_parent
+unit	Language.Lask.Confirm / lask check on confirm / accepts entries that refer to the program	compile::confirm::accepts_entries_that_refer_to_the_program
+unit	Language.Lask.Confirm / lask check on confirm / reports a function that does not exist, where the key is written	compile::confirm::reports_a_function_that_is_not_there_where_the_key_is_written
+unit	Language.Lask.Confirm / lask check on confirm / reports a parameter, a value or an interpolation that does not fit	compile::confirm::reports_a_parameter_a_value_or_an_interpolation_that_does_not_fit
+unit	Language.Lask.Confirm / lask check on confirm / checks every entry, whether or not anything calls the function	compile::confirm::checks_every_entry_whether_or_not_anything_calls_the_function
+unit	Language.Lask.Confirm / what is asked before a call / always asks when there is no condition, for the function's name	compile::confirm::always_asks_without_a_condition_for_the_name_of_the_function
+unit	Language.Lask.Confirm / what is asked before a call / asks only when a condition holds, for the matched value	compile::confirm::asks_only_when_a_condition_holds_for_the_matched_value
+unit	Language.Lask.Confirm / what is asked before a call / takes a literal default into account	compile::confirm::takes_a_literal_default_into_account
+unit	Language.Lask.Confirm / what is asked before a call / asks when a condition is on a default only known once the run starts	compile::confirm::asks_when_a_condition_is_on_a_default_known_only_once_the_run_starts
+unit	Language.Lask.Confirm / what is asked before a call / fills a phrase from the arguments, and compares values of any type	compile::confirm::fills_a_phrase_from_the_arguments_and_compares_values_of_any_type
+unit	Language.Lask.Confirm / what is asked before a call / applies to the function the CLI calls, and not to what it calls	compile::confirm::applies_to_the_function_called_and_not_to_what_it_calls
+unit	Language.Lask.Confirm / what is asked before a call / follows a re-export to the declaration	compile::confirm::follows_a_re_export_to_the_declaration
+unit	Language.Lask.Confirm / describing a rule for help / names the parameters and values	compile::confirm::describes_the_parameters_and_values_of_a_rule
 unit	Language.Lask.Core.Lint / Language.Lask.Core.Lint / finds nothing in any example program the elaborator accepts	check::lint::finds_nothing_in_any_example_program_the_elaborator_accepts
 unit	Language.Lask.Core.Lint / Language.Lask.Core.Lint / reports an unbound local, a missing declaration, a missing built-in and arity errors	check::lint::reports_an_unbound_local_a_missing_declaration_a_missing_built_in_and_arity_errors
 unit	Language.Lask.Core.Prove / proveDecl / proves only what holds of every value, and refutes only what holds of none	eval::prover::proves_only_what_holds_of_every_value_and_refutes_only_what_holds_of_none
@@ -1153,6 +1182,21 @@ unit	Language.Lask.Core.Prove / proveDecl / shows values under which a quotient 
 unit	Language.Lask.Core.Prove / proveDecl / proves the parity of products of whole numbers	eval::prover::proves_the_parity_of_products_of_whole_numbers
 unit	Language.Lask.Core.Prove / proveDecl / proves no more of whole numbers than holds of them	eval::prover::proves_no_more_of_whole_numbers_than_holds_of_them
 unit	Language.Lask.Core.Prove / proveDecl / refutes what no value of the parameters it reads satisfies, whatever the others are	eval::prover::refutes_what_no_value_of_the_parameters_it_reads_satisfies
+unit	Language.Lask.Core.RefineMessage / indefiniteArticle / takes 'an' before a vowel letter	compile::refinement::an_before_a_vowel_letter
+unit	Language.Lask.Core.RefineMessage / indefiniteArticle / takes 'a' before a U read as 'you', and before 'one' and 'eu'	compile::refinement::a_before_a_u_read_as_you_and_before_one_and_eu
+unit	Language.Lask.Core.RefineMessage / indefiniteArticle / reads a single capital letter by its name	compile::refinement::a_single_capital_is_read_by_its_name
+unit	Language.Lask.Core.RefineMessage / indefiniteArticle / reads an acronym by the name of its first letter	compile::refinement::an_acronym_is_read_by_the_name_of_its_first_letter
+unit	Language.Lask.Core.RefineMessage / refinement messages / names an alias with the article its name takes	compile::refinement::names_an_alias_with_the_article_its_name_takes
+unit	Language.Lask.Core.RefineMessage / refinement messages / names an alias with its article in an advisory	compile::refinement::names_an_alias_with_its_article_in_an_advisory
+unit	Language.Lask.Core.RefineMessage / refinement messages / names the element of a variadic parameter a constant breaks	compile::refinement::names_the_element_of_a_variadic_parameter_that_a_constant_breaks
+unit	Language.Lask.Core.RefineMessage / refinement messages / names the element of a variadic parameter not proven	compile::refinement::names_the_element_of_a_variadic_parameter_not_proven
+unit	Language.Lask.Core.RefineMessage / refinement messages / names only the predicates a refutation breaks, with values it is reached at	compile::refinement::names_only_the_predicates_that_a_refutation_breaks
+unit	Language.Lask.Core.RefineMessage / refinement messages / names every predicate of a refutation none of which it breaks alone	compile::refinement::names_every_predicate_of_a_refutation_that_breaks_none_alone
+unit	Language.Lask.Core.RefineMessage / refinement messages / shows values that break a check only below the least magnitude of a Number	compile::refinement::shows_values_that_break_a_check_only_below_the_least_magnitude
+unit	Language.Lask.Core.RefineMessage / refinement messages / names a function declared in a block by its name	compile::refinement::names_a_function_declared_in_a_block_by_its_name
+unit	Language.Lask.Core.RefineMessage / refinement messages / names the parameter of a function declared in a block by its name	compile::refinement::names_the_parameter_of_a_function_declared_in_a_block_by_its_name
+unit	Language.Lask.Core.RefineMessage / refinement messages / names the parameter of a function declared in a block by its name when it runs	compile::refinement::names_the_parameter_of_a_function_declared_in_a_block_by_its_name_when_it_runs
+unit	Language.Lask.Core.RefineMessage / refinement messages / reports a crossing inside a default once, where the function is declared	compile::refinement::reports_a_crossing_inside_a_default_once_where_the_function_is_declared
 unit	Language.Lask.Corpus / test/unit/corpus / holds cases	corpus::finds the cases
 unit	Language.Lask.Corpus / test/unit/corpus / commands/hole-placement.lask	corpus::commands/hole-placement.lask
 unit	Language.Lask.Corpus / test/unit/corpus / commands/misspelt-beside-declared.lask	corpus::commands/misspelt-beside-declared.lask
@@ -1583,6 +1627,15 @@ unit	Language.Lask.Doc / parseDoc / reads @return and @hidden	syntax::doc::reads
 unit	Language.Lask.Doc / parseDoc / is not hidden without the tag	syntax::doc::is_not_hidden_without_the_tag
 unit	Language.Lask.Doc / parseDoc / carries an unknown tag through into the description	syntax::doc::carries_an_unknown_tag_through_into_the_description
 unit	Language.Lask.Doc / parseDoc / yields an empty doc for empty text	syntax::doc::yields_an_empty_doc_for_empty_text
+unit	Language.Lask.EditorCompile / compileText / checks a buffer importing a dependency as the command line does, edit after edit	compile::editor::checks_a_buffer_importing_a_dependency_as_the_command_line_does
+unit	Language.Lask.EditorCompile / compileText / checks a module in a subdirectory with the dependencies of its project	compile::editor::checks_a_module_in_a_subdirectory_with_the_dependencies_of_its_project
+unit	Language.Lask.EditorCompile / compileText / checks a module in a subdirectory without the confirmations of its project	compile::editor::checks_a_module_in_a_subdirectory_without_the_confirmations_of_its_project
+unit	Language.Lask.EditorCompile / compileText / checks a module beside a main.lask of its own as that project	compile::editor::checks_a_module_beside_a_main_of_its_own_as_that_project
+unit	Language.Lask.EditorCompile / compileText / checks a buffer importing a broken dependency as the command line does	compile::editor::checks_a_buffer_importing_a_broken_dependency_as_the_command_line_does
+unit	Language.Lask.EditorCompile / compileText / compiles a buffer again when a module it imports changes on disk	compile::editor::compiles_a_buffer_again_when_a_module_it_imports_changes
+unit	Language.Lask.EditorCompile / compileText / compiles a buffer kept beside another again when a module it imports changes on disk	compile::editor::compiles_a_buffer_kept_beside_another_again_when_a_module_changes
+unit	Language.Lask.EditorCompile / compileText / compiles the buffer as it is now, not as it was	compile::editor::compiles_the_buffer_as_it_is_now
+unit	Language.Lask.EditorCompile / compileText / compiles a document as before once it is forgotten, and keeps another's	compile::editor::compiles_a_forgotten_document_as_before_and_keeps_another
 unit	Language.Lask.Elaborate / literal inference (spec 4.3) / infers numbers	check::elaborate::infers_numbers
 unit	Language.Lask.Elaborate / literal inference (spec 4.3) / infers booleans	check::elaborate::infers_booleans
 unit	Language.Lask.Elaborate / literal inference (spec 4.3) / infers homogeneous arrays	check::elaborate::infers_homogeneous_arrays
@@ -2471,6 +2524,12 @@ unit	Language.Lask.Runtime.Eval / nondeterministic generation (spec 15.13) / gen
 unit	Language.Lask.Runtime.Eval / nondeterministic generation (spec 15.13) / generates a string of the asked-for length	eval::evaluation::generates_a_string_of_the_asked_for_length
 unit	Language.Lask.Runtime.Eval / nondeterministic generation (spec 15.13) / does not repeat itself	eval::evaluation::does_not_repeat_itself
 unit	Language.Lask.Runtime.Eval / nondeterministic generation (spec 15.13) / rejects a negative length	eval::evaluation::rejects_a_negative_length
+unit	Language.Lask.Runtime.Guard / the constraints that cover a use at run time / are those of each call in progress	compile::guard::those_of_each_call_in_progress
+unit	Language.Lask.Runtime.Guard / the constraints that cover a use at run time / are none for a call no constraint covers	compile::guard::none_for_a_call_that_no_constraint_covers
+unit	Language.Lask.Runtime.Guard / the constraints that cover a use at run time / include the module's	compile::guard::the_modules_too
+unit	Language.Lask.Runtime.Guard / the constraints that cover a use at run time / include those of the declaration that wrote a lambda, wherever it runs	compile::guard::those_of_the_declaration_that_wrote_a_lambda_wherever_it_runs
+unit	Language.Lask.Runtime.Guard / the constraints that cover a use at run time / are not those of whichever declaration first read a top-level value	compile::guard::not_those_of_the_declaration_that_first_read_a_top_level_value
+unit	Language.Lask.Runtime.Guard / the constraints that cover a use at run time / go with a computation started with async	compile::guard::those_of_a_computation_started_with_async
 unit	Language.Lask.Runtime.Guard / a use that is not within them / is refused in #local under a constraint that bounds files	eval::guard::local_is_refused_under_a_constraint_that_bounds_files
 unit	Language.Lask.Runtime.Guard / a use that is not within them / names the declarations it is reached through	eval::guard::a_refusal_names_the_declarations_it_is_reached_through
 unit	Language.Lask.Runtime.Guard / a use that is not within them / is not checked when nothing covers it	eval::guard::nothing_is_checked_when_nothing_covers_it
@@ -2612,6 +2671,10 @@ unit	Language.Lask.Runtime.Secrets / masking laws (spec 12.8) / a secret of 8 ch
 unit	Language.Lask.Runtime.Secrets / masking laws (spec 12.8) / no secret survives, however several are interleaved	eval::secrets::no_secret_survives_however_several_are_interleaved
 unit	Language.Lask.Runtime.Secrets / masking laws (spec 12.8) / masking what is masked changes nothing	eval::secrets::masking_what_is_masked_changes_nothing
 unit	Language.Lask.Runtime.Secrets / masking laws (spec 12.8) / a value holds no secret once masked, in its strings or its keys	eval::secrets::a_value_holds_no_secret_once_masked_in_its_strings_or_its_keys
+unit	Language.Lask.Soundness / the checker and the evaluator agree (spec 4.3, 15.8) / an expression evaluates to a value of the type the checker gives it	compile::soundness::an_expression_evaluates_to_a_value_of_the_type_the_checker_gives_it
+unit	Language.Lask.Soundness / serialization (spec 13.1) / reads canonical JSON back as the value it was written from	compile::soundness::json_reads_back_as_the_value_it_was_written_from
+unit	Language.Lask.Soundness / serialization (spec 13.1) / writes a value it read back as the same text	compile::soundness::a_value_read_back_is_written_as_the_same_text
+unit	Language.Lask.Soundness / serialization (spec 13.1) / writes one value as one text, whatever its representation	compile::soundness::one_value_is_written_as_one_text
 unit	Language.Lask.Suggest / edit distance / counts a swapped pair as one edit	syntax::suggest::counts_a_swapped_pair_as_one_edit
 unit	Language.Lask.Suggest / edit distance / counts insertions, deletions and substitutions	syntax::suggest::counts_insertions_deletions_and_substitutions
 unit	Language.Lask.Suggest / choosing candidates (spec 14.3) / keeps candidates within max(1, length / 3)	syntax::suggest::keeps_candidates_within_a_third_of_the_length
