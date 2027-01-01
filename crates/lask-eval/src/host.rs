@@ -8,7 +8,7 @@ use crate::events::{Event, SpanId};
 use crate::guard::Guard;
 use crate::secrets::Secrets;
 use crate::task::{Evaluated, Task};
-use crate::value::{EnvValue, Failure};
+use crate::value::EnvValue;
 
 /// A use of the host by the code being evaluated.
 #[derive(Clone, Copy)]
@@ -64,7 +64,7 @@ pub trait Host: Send + Sync {
 
     /// The value of an environment variable, with a secret reference in
     /// it resolved (spec 9.8).
-    fn read_env(&self, secrets: &Secrets, name: &str) -> Result<Option<String>, Failure>;
+    fn read_env(&self, cx: Use, name: &str) -> Evaluated<Option<String>>;
 
     /// Whether a variable is set, whatever a reference in it names.
     fn has_env(&self, name: &str) -> bool {

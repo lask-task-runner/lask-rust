@@ -3,8 +3,10 @@
 
 pub mod files;
 pub mod random;
+pub mod server;
 pub mod syntax_gen;
 pub mod table;
+pub mod vault;
 
 /// Asserts that a text has another in it.
 #[macro_export]

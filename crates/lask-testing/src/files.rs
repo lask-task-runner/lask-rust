@@ -1,5 +1,6 @@
 //! The files of this repository that tests read.
 
+use std::io::Write;
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::{fs, process};
@@ -135,6 +136,25 @@ impl TempDir {
         fs::create_dir_all(at.parent().unwrap()).unwrap();
         fs::write(&at, content).unwrap();
         self.join(path)
+    }
+
+    /// Writes a script of the shell, which can be run.
+    ///
+    /// Another process writes it: a file that is open for writing cannot
+    /// be run, and a process that another test starts just now would hold
+    /// on to it.
+    pub fn script(&self, name: &str, body: &str) -> String {
+        let program = self.join(name);
+        let mut write = process::Command::new("/bin/sh")
+            .args(["-c", r#"cat > "$0" && chmod +x "$0""#, &program])
+            .stdin(process::Stdio::piped())
+            .spawn()
+            .unwrap();
+        let mut stdin = write.stdin.take().unwrap();
+        write!(stdin, "#!/bin/sh\n{body}").unwrap();
+        drop(stdin);
+        assert!(write.wait().unwrap().success());
+        program
     }
 }
 

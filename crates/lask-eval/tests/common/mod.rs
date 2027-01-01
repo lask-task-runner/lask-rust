@@ -14,7 +14,6 @@ use lask_eval::eval::{Evaluator, Run};
 use lask_eval::events::SpanId;
 use lask_eval::host::{Completed, FileOp, Host, Use};
 use lask_eval::json::to_json;
-use lask_eval::secrets::Secrets;
 use lask_eval::task::{Evaluated, Stop, Task};
 use lask_eval::value::{EnvValue, Failure, Value};
 use lask_syntax::code::ErrorCode;
@@ -140,7 +139,7 @@ impl Host for Mock {
         body(env.clone())
     }
 
-    fn read_env(&self, _secrets: &Secrets, name: &str) -> Result<Option<String>, Failure> {
+    fn read_env(&self, _cx: Use, name: &str) -> Evaluated<Option<String>> {
         if name == "PATH" {
             return Ok(Some("/usr/bin:/bin".into()));
         }

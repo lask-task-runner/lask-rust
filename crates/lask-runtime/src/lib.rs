@@ -10,5 +10,6 @@ pub mod glob;
 pub mod http;
 pub mod process;
 pub mod reaper;
+pub mod secret;
 pub mod shutdown;
 pub mod telemetry;

@@ -2878,6 +2878,92 @@ unit	Language.Lask.Runtime.Secrets / masking laws (spec 12.8) / a secret of 8 ch
 unit	Language.Lask.Runtime.Secrets / masking laws (spec 12.8) / no secret survives, however several are interleaved	eval::secrets::no_secret_survives_however_several_are_interleaved
 unit	Language.Lask.Runtime.Secrets / masking laws (spec 12.8) / masking what is masked changes nothing	eval::secrets::masking_what_is_masked_changes_nothing
 unit	Language.Lask.Runtime.Secrets / masking laws (spec 12.8) / a value holds no secret once masked, in its strings or its keys	eval::secrets::a_value_holds_no_secret_once_masked_in_its_strings_or_its_keys
+unit	Language.Lask.SecretStore.Aws / references (spec 9.8) / takes a secret id or a parameter name, one version selector and an optional field	runtime::secret_aws::a_reference_has_a_name_one_version_and_maybe_a_field
+unit	Language.Lask.SecretStore.Aws / references (spec 9.8) / rejects what it cannot read unambiguously	runtime::secret_aws::a_reference_that_could_be_read_in_two_ways_is_refused
+unit	Language.Lask.SecretStore.Aws / the configuration (spec 9.8) / needs a region	runtime::secret_aws::a_region_is_needed
+unit	Language.Lask.SecretStore.Aws / the configuration (spec 9.8) / refuses half a key pair, a web identity with no role and a profile that is not there	runtime::secret_aws::credentials_that_are_not_whole_are_refused
+unit	Language.Lask.SecretStore.Aws / the configuration (spec 9.8) / refuses a profile that signs in through the AWS CLI when there is no aws on PATH	runtime::secret_aws::a_profile_that_signs_in_through_the_cli_needs_it
+unit	Language.Lask.SecretStore.Aws / the configuration (spec 9.8) / refuses no credentials at all when the instance metadata service is turned off	runtime::secret_aws::no_credentials_are_refused_when_there_is_no_instance_to_ask
+unit	Language.Lask.SecretStore.Aws / the configuration (spec 9.8) / names the endpoint of the region, and the one the environment gives	runtime::secret_aws::the_address_is_that_of_the_region_or_the_one_given
+unit	Language.Lask.SecretStore.Aws / the auth stage (spec 11.10) / signs GetCallerIdentity with the keys of the environment, and names who they are	runtime::secret_aws::a_login_is_signed_with_the_keys_and_says_who_they_are
+unit	Language.Lask.SecretStore.Aws / the auth stage (spec 11.10) / reports credentials STS rejects as E-IO-SECRET-AUTH	runtime::secret_aws::credentials_that_sts_rejects_are_reported
+unit	Language.Lask.SecretStore.Aws / the auth stage (spec 11.10) / takes the keys of the profile from the shared credentials file, and the region from the config file	runtime::secret_aws::a_profile_has_its_keys_in_one_file_and_its_region_in_another
+unit	Language.Lask.SecretStore.Aws / the auth stage (spec 11.10) / runs the profile's credential_process, and reports its failure	runtime::secret_aws::a_profile_may_have_a_command_that_prints_its_credentials
+unit	Language.Lask.SecretStore.Aws / the auth stage (spec 11.10) / asks the AWS CLI for the credentials of an SSO profile	runtime::secret_aws::the_cli_is_asked_for_the_credentials_of_a_profile_with_sso
+unit	Language.Lask.SecretStore.Aws / the auth stage (spec 11.10) / exchanges a web identity token for credentials, unsigned	runtime::secret_aws::a_web_identity_is_exchanged_for_credentials_without_a_signature
+unit	Language.Lask.SecretStore.Aws / the auth stage (spec 11.10) / takes credentials from the container endpoint, with its authorization token	runtime::secret_aws::a_container_is_given_credentials_for_its_token
+unit	Language.Lask.SecretStore.Aws / the auth stage (spec 11.10) / takes credentials from the instance metadata service with a session token, and says when there is none	runtime::secret_aws::an_instance_is_given_the_credentials_of_its_role
+unit	Language.Lask.SecretStore.Aws / reading a secret (spec 9.8) / gives the whole value and, when it is a JSON object, each key	runtime::secret_aws::a_secret_is_its_value_and_each_key_when_it_is_an_object
+unit	Language.Lask.SecretStore.Aws / reading a secret (spec 9.8) / gives a binary secret as its base64	runtime::secret_aws::a_binary_secret_is_its_base64
+unit	Language.Lask.SecretStore.Aws / reading a secret (spec 9.8) / reads a secret named by ARN in the ARN's region	runtime::secret_aws::a_secret_named_by_an_arn_is_read_in_its_region
+unit	Language.Lask.SecretStore.Aws / reading a secret (spec 9.8) / names a missing secret, a refused one and a failing service, each its own way	runtime::secret_aws::each_refusal_of_a_service_is_named_in_its_own_way
+unit	Language.Lask.SecretStore.Aws / reading a secret (spec 9.8) / reads a parameter decrypted, at the version asked for	runtime::secret_aws::a_parameter_is_read_decrypted_at_its_version
+unit	Language.Lask.SecretStore.Aws / probing a reference (spec 11.10) / finds the version stage or id in the description, which holds no value	runtime::secret_aws::a_version_is_looked_for_in_the_description
+unit	Language.Lask.SecretStore.Aws / probing a reference (spec 11.10) / reports a secret scheduled for deletion, and leaves existence unchecked without the describe permission	runtime::secret_aws::a_secret_to_be_deleted_is_missing_and_one_not_to_be_described_unchecked
+unit	Language.Lask.SecretStore.Aws / probing a reference (spec 11.10) / finds a parameter and its version in the parameter descriptions	runtime::secret_aws::a_parameter_is_looked_for_in_the_descriptions
+unit	Language.Lask.SecretStore.Aws / resolution (spec 9.8) / answers two fields of one secret with one read	runtime::secret_aws::the_fields_of_one_secret_are_from_one_read
+unit	Language.Lask.SecretStore.CliStores / the op scheme (spec 9.8) / takes 1Password's own secret reference	runtime::secret_tools::op_takes_the_references_of_1password
+unit	Language.Lask.SecretStore.CliStores / the op scheme (spec 9.8) / needs op on PATH, and both halves of a Connect configuration	runtime::secret_tools::op_has_to_be_on_the_path_and_connect_configured_as_a_whole
+unit	Language.Lask.SecretStore.CliStores / the op scheme (spec 9.8) / names how it signs in	runtime::secret_tools::op_names_how_it_signs_in
+unit	Language.Lask.SecretStore.CliStores / the op scheme (spec 9.8) / does not fail the login through the app before the app is asked, and fails it for a service account	runtime::secret_tools::a_login_through_the_app_is_not_refused_before_the_app_is_asked
+unit	Language.Lask.SecretStore.CliStores / the op scheme (spec 9.8) / reads with op read, without a trailing newline	runtime::secret_tools::op_reads_without_a_newline_at_the_end
+unit	Language.Lask.SecretStore.CliStores / the op scheme (spec 9.8) / tells a missing field from a session that is not signed in, by what op says	runtime::secret_tools::a_missing_field_is_told_from_no_session_by_what_op_says
+unit	Language.Lask.SecretStore.CliStores / the op scheme (spec 9.8) / probes the item in the vault's item list, without reading a field	runtime::secret_tools::an_item_is_looked_for_in_the_list_of_its_vault
+unit	Language.Lask.SecretStore.CliStores / the op scheme (spec 9.8) / resolves a reference through the resolver	runtime::secret_tools::a_program_reads_a_reference_to_1password
+unit	Language.Lask.SecretStore.CliStores / the keychain scheme on macOS (spec 9.8) / takes a service and an optional account	runtime::secret_tools::a_keychain_reference_has_a_service_and_maybe_an_account
+unit	Language.Lask.SecretStore.CliStores / the keychain scheme on macOS (spec 9.8) / needs security on PATH	runtime::secret_tools::security_has_to_be_on_the_path
+unit	Language.Lask.SecretStore.CliStores / the keychain scheme on macOS (spec 9.8) / reads a generic password, without the newline security prints	runtime::secret_tools::a_password_is_read_without_the_newline_of_security
+unit	Language.Lask.SecretStore.CliStores / the keychain scheme on macOS (spec 9.8) / probes without -w, which reads no data	runtime::secret_tools::security_is_asked_for_an_item_without_its_data
+unit	Language.Lask.SecretStore.CliStores / the keychain scheme on macOS (spec 9.8) / tells a missing item from a keychain that refuses	runtime::secret_tools::a_missing_item_is_told_from_a_keychain_that_refuses
+unit	Language.Lask.SecretStore.CliStores / the keychain scheme on the Secret Service (spec 9.8) / looks the item up by its service and account attributes	runtime::secret_tools::the_secret_service_is_asked_by_the_service_and_the_account
+unit	Language.Lask.SecretStore.CliStores / the keychain scheme on the Secret Service (spec 9.8) / tells a missing item from a Secret Service it cannot reach	runtime::secret_tools::a_missing_item_is_told_from_a_secret_service_that_is_not_there
+unit	Language.Lask.SecretStore.CliStores / the keychain scheme on the Secret Service (spec 9.8) / does not probe, since it cannot look up without reading	runtime::secret_tools::the_secret_service_cannot_look_an_item_up_without_reading_it
+unit	Language.Lask.SecretStore.Resolve / detectRef / leaves an ordinary value alone	runtime::secret_resolver::an_ordinary_value_is_no_reference
+unit	Language.Lask.SecretStore.Resolve / detectRef / recognizes a whole value of the form {scheme://body}	runtime::secret_resolver::a_whole_value_in_braces_is_a_reference
+unit	Language.Lask.SecretStore.Resolve / detectRef / reports a reference with no closing brace as malformed, not as a value	runtime::secret_resolver::a_reference_that_does_not_end_is_malformed_and_no_value
+unit	Language.Lask.SecretStore.Resolve / parseVaultRef / takes a path, an optional version and a field	runtime::secret_resolver::a_vault_reference_has_a_path_maybe_a_version_and_a_field
+unit	Language.Lask.SecretStore.Resolve / parseVaultRef / rejects what it cannot read unambiguously	runtime::secret_resolver::a_vault_reference_that_could_be_read_in_two_ways_is_refused
+unit	Language.Lask.SecretStore.Resolve / enabling a store / lists the schemes LASK_SECRETS names	runtime::secret_resolver::the_stores_are_enabled_by_a_variable
+unit	Language.Lask.SecretStore.Resolve / enabling a store / refuses a scheme it does not know, or one not enabled	runtime::secret_resolver::a_scheme_that_is_not_known_or_not_enabled_is_refused
+unit	Language.Lask.SecretStore.Resolve / enabling a store / refuses a Vault with no address or no credentials	runtime::secret_resolver::a_vault_without_an_address_or_credentials_is_refused
+unit	Language.Lask.SecretStore.Resolve / resolving through Vault / passes an ordinary value through, and reads nothing	runtime::secret_resolver::an_ordinary_value_is_read_without_the_store
+unit	Language.Lask.SecretStore.Resolve / resolving through Vault / reads the latest version of a KV version 2 secret, or the one named	runtime::secret_resolver::the_latest_version_is_read_or_the_one_named
+unit	Language.Lask.SecretStore.Resolve / resolving through Vault / reads a path on any other mount as written	runtime::secret_resolver::a_path_on_another_mount_is_read_as_written
+unit	Language.Lask.SecretStore.Resolve / resolving through Vault / refuses a version on a mount that keeps none	runtime::secret_resolver::a_version_on_a_mount_that_keeps_none_is_refused
+unit	Language.Lask.SecretStore.Resolve / resolving through Vault / reads a secret once per run, so the fields of a dynamic secret agree	runtime::secret_resolver::a_secret_is_read_once_so_that_its_fields_agree
+unit	Language.Lask.SecretStore.Resolve / resolving through Vault / registers a resolved value for masking	runtime::secret_resolver::a_resolved_value_is_masked_from_then_on
+unit	Language.Lask.SecretStore.Resolve / resolving through Vault / names a missing field, path or version	runtime::secret_resolver::a_missing_field_path_or_version_is_named
+unit	Language.Lask.SecretStore.Resolve / resolving through Vault / reports a rejected token, or a path the token may not read	runtime::secret_resolver::a_token_that_is_rejected_or_may_not_read_is_reported
+unit	Language.Lask.SecretStore.Resolve / resolving through Vault / logs in with AppRole	runtime::secret_resolver::a_login_with_approle_gives_the_token
+unit	Language.Lask.SecretStore.Resolve / resolving through Vault / falls back to the token `vault login` leaves	runtime::secret_resolver::the_token_that_vault_login_leaves_is_used
+unit	Language.Lask.SecretStore.Resolve / resolving through Vault / reports a store it cannot reach, or one that is sealed	runtime::secret_resolver::a_store_that_is_not_there_or_sealed_is_reported
+unit	Language.Lask.SecretStore.Resolve / resolving through Vault / reports a malformed reference before asking the store anything	runtime::secret_resolver::a_malformed_reference_is_reported_before_the_store_is_asked
+unit	Language.Lask.SecretStore.Resolve / redirects / follows a standby's 307 once, to the node it names	runtime::secret_resolver::the_redirect_of_a_standby_is_followed_to_the_active_node
+unit	Language.Lask.SecretStore.Resolve / redirects / never sends the token where any other redirect points	runtime::secret_resolver::the_token_is_not_sent_where_another_redirect_points
+unit	Language.Lask.SecretStore.Resolve / redirects / takes a path against the origin, and refuses https to http	runtime::secret_resolver::a_redirect_to_a_path_stays_at_the_origin_and_none_leaves_https
+unit	Language.Lask.SecretStore.Resolve / redirects / follows no more than one redirect	runtime::secret_resolver::no_more_than_one_redirect_is_followed
+unit	Language.Lask.SecretStore.Resolve / the stages of a check / establish readability without reading, and release what a read issued	runtime::secret_resolver::a_check_reads_nothing_and_gives_back_what_a_read_issued
+unit	Language.Lask.SecretStore.Vault / the configuration (spec 9.8) / refuses an address that is not an http or https URL	runtime::secret_vault::an_address_that_is_no_url_is_refused
+unit	Language.Lask.SecretStore.Vault / the configuration (spec 9.8) / refuses half of an AppRole, either half	runtime::secret_vault::either_half_of_an_approle_is_refused
+unit	Language.Lask.SecretStore.Vault / the configuration (spec 9.8) / refuses no credentials, an empty token file counting as none	runtime::secret_vault::an_empty_token_is_no_credential
+unit	Language.Lask.SecretStore.Vault / the configuration (spec 9.8) / refuses a VAULT_CACERT it cannot read a certificate from	runtime::secret_vault::a_certificate_that_cannot_be_read_is_refused
+unit	Language.Lask.SecretStore.Vault / the configuration (spec 9.8) / takes the address without its trailing slashes	runtime::secret_vault::slashes_at_the_end_of_the_address_are_dropped
+unit	Language.Lask.SecretStore.Vault / the configuration (spec 9.8) / sends the namespace with every request	runtime::secret_vault::the_namespace_is_sent_with_a_request
+unit	Language.Lask.SecretStore.Vault / the reachable stage (spec 11.10) / tells an active node, a standby and a performance standby from a server that cannot serve reads	runtime::secret_vault::a_server_that_answers_reads_is_told_from_one_that_cannot
+unit	Language.Lask.SecretStore.Vault / the auth stage (spec 11.10) / summarizes an AppRole login by its lease and policies	runtime::secret_vault::a_login_with_approle_is_reported_by_its_lease_and_policies
+unit	Language.Lask.SecretStore.Vault / the auth stage (spec 11.10) / reports an AppRole refused with 400 or 403 as E-IO-SECRET-AUTH, with Vault's errors	runtime::secret_vault::a_login_with_approle_that_is_refused_has_the_errors_of_vault
+unit	Language.Lask.SecretStore.Vault / the auth stage (spec 11.10) / reports a login answered with no token, or another status, as unexpected	runtime::secret_vault::a_login_without_a_token_or_with_another_status_is_unexpected
+unit	Language.Lask.SecretStore.Vault / the auth stage (spec 11.10) / reports a token from the token file as such when it is rejected	runtime::secret_vault::a_token_of_the_file_that_is_rejected_is_reported_as_such
+unit	Language.Lask.SecretStore.Vault / the auth stage (spec 11.10) / summarizes a token with no TTL or policies it can read	runtime::secret_vault::a_token_without_a_ttl_or_policies_is_reported
+unit	Language.Lask.SecretStore.Vault / redirects (spec 9.8) / refuses a redirect other than a standby's, one with no location, and one to another kind of place	runtime::secret_vault::a_redirect_that_is_not_that_of_a_standby_is_refused
+unit	Language.Lask.SecretStore.Vault / redirects (spec 9.8) / follows the one redirect of a standby to the active node, and refuses a second	runtime::secret_vault::the_one_redirect_of_a_standby_is_followed_and_a_second_is_refused
+unit	Language.Lask.SecretStore.Vault / redirects (spec 9.8) / says when it cannot connect at all	runtime::secret_vault::a_server_that_cannot_be_connected_to_is_unreachable
+unit	Language.Lask.SecretStore.Vault / probing a reference (spec 11.10) / reports a capabilities answer that is not 200 as unexpected	runtime::secret_vault::capabilities_that_are_not_given_are_unexpected
+unit	Language.Lask.SecretStore.Vault / probing a reference (spec 11.10) / takes the root capability as read, and a path off a KV version 2 mount as readable without metadata	runtime::secret_vault::a_path_on_another_mount_is_readable_without_metadata
+unit	Language.Lask.SecretStore.Vault / probing a reference (spec 11.10) / reads the metadata of a KV version 2 path: the version asked for, a deleted one and a missing path	runtime::secret_vault::the_metadata_tell_which_version_there_is
+unit	Language.Lask.SecretStore.Vault / reading a reference (spec 9.8) / names a missing path, a path the store refuses to read, and another status, each its own way	runtime::secret_vault::each_reason_not_to_read_is_named_in_its_own_way
+unit	Language.Lask.SecretStore.Vault / reading a reference (spec 9.8) / keeps a field that is not a string as JSON, drops a null one, and keeps a lease	runtime::secret_vault::a_field_that_is_no_string_is_json_and_a_null_one_is_none
+unit	Language.Lask.SecretStore.Vault / reading a reference (spec 9.8) / refuses a version on a path the store does not say is on a KV version 2 mount	runtime::secret_vault::a_version_where_the_store_keeps_none_is_refused
 unit	Language.Lask.Soundness / the checker and the evaluator agree (spec 4.3, 15.8) / an expression evaluates to a value of the type the checker gives it	compile::soundness::an_expression_evaluates_to_a_value_of_the_type_the_checker_gives_it
 unit	Language.Lask.Soundness / serialization (spec 13.1) / reads canonical JSON back as the value it was written from	compile::soundness::json_reads_back_as_the_value_it_was_written_from
 unit	Language.Lask.Soundness / serialization (spec 13.1) / writes a value it read back as the same text	compile::soundness::a_value_read_back_is_written_as_the_same_text

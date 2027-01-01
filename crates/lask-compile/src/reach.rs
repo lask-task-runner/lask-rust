@@ -13,7 +13,6 @@ use lask_check::resolve::Key;
 use lask_eval::eval::{Evaluator, Run};
 use lask_eval::events::SpanId;
 use lask_eval::host::{Completed, FileOp, Host, Use};
-use lask_eval::secrets::Secrets;
 use lask_eval::task::{Evaluated, Stop, Task};
 use lask_eval::value::{EnvValue, Failure, Scope, Value};
 use lask_syntax::code::ErrorCode;
@@ -808,8 +807,8 @@ impl Host for Refuses {
         Err(Refuses::refusal().into())
     }
 
-    fn read_env(&self, _: &Secrets, _: &str) -> Result<Option<String>, Failure> {
-        Err(Refuses::refusal())
+    fn read_env(&self, _: Use, _: &str) -> Evaluated<Option<String>> {
+        Err(Refuses::refusal().into())
     }
 
     fn log(&self, _: Option<&SpanId>, _: &str) {}

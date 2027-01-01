@@ -1,7 +1,7 @@
 //! Stand-ins for a container engine and for what a run has.
 
-use std::io::{self, Write};
-use std::process::{Command, Stdio};
+use std::io;
+use std::process::Command;
 use std::sync::{Arc, Mutex};
 
 use lask_eval::guard::Guard;
@@ -15,6 +15,7 @@ use lask_runtime::container::engine::{
 use lask_runtime::container::image::Pins;
 use lask_runtime::container::run::{ExecSpec, RunSpec};
 use lask_runtime::environment::{Environments, Setup};
+use lask_runtime::secret::Resolver;
 use lask_runtime::telemetry::command_log::{CommandEvent, CommandKind};
 use lask_runtime::telemetry::{Observer, Observers};
 use lask_syntax::code::ErrorCode;
@@ -59,20 +60,8 @@ impl FakeClient {
     pub fn new(engine: Engine, body: &str) -> FakeClient {
         let dir = TempDir::new();
         let calls = dir.write("calls", "");
-        let script = format!("#!/bin/sh\nprintf '%s\\n' \"$*\" >> '{calls}'\n{body}\n");
-        // Written by another process: a file that is open for writing
-        // cannot be run, and a process that another test starts just now
-        // would hold on to it.
-        let program = dir.join(engine.name());
-        let mut write = Command::new("/bin/sh")
-            .args(["-c", r#"cat > "$0" && chmod +x "$0""#, &program])
-            .stdin(Stdio::piped())
-            .spawn()
-            .unwrap();
-        let mut stdin = write.stdin.take().unwrap();
-        stdin.write_all(script.as_bytes()).unwrap();
-        drop(stdin);
-        assert!(write.wait().unwrap().success());
+        let note = format!("printf '%s\\n' \"$*\" >> '{calls}'");
+        dir.script(engine.name(), &format!("{note}\n{body}\n"));
         FakeClient { dir, engine }
     }
 
@@ -305,6 +294,7 @@ impl Machine {
                 pins,
                 observers,
                 proxy_image: "proxy:test".into(),
+                variables: Resolver::new(Default::default()),
             }),
             secrets: Arc::default(),
             guard: Guard::default(),

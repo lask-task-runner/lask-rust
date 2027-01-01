@@ -873,8 +873,8 @@ fn from_base64(s: &str) -> Option<Vec<u8>> {
     base64::engine::general_purpose::STANDARD.decode(s).ok()
 }
 
-fn read_env(cx: &Evaluator, name: &str) -> Result<Option<String>, Failure> {
-    cx.run.host.read_env(&cx.run.secrets, name)
+fn read_env(cx: &Evaluator, name: &str) -> Evaluated<Option<String>> {
+    cx.run.host.read_env(cx.using(), name)
 }
 
 /// A random UUID, of version 4.

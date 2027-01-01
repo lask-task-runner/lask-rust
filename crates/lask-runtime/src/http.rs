@@ -5,9 +5,9 @@ use std::io::Read;
 use std::sync::OnceLock;
 use std::time::Duration;
 
-use ureq::Agent;
-use ureq::http::{Method, Request};
-use ureq::tls::{RootCerts, TlsConfig};
+use ureq::http::Request;
+use ureq::tls::{Certificate, RootCerts, TlsConfig};
+use ureq::{Agent, AsSendBody, Timeout};
 
 pub struct Response {
     pub status: u16,
@@ -41,23 +41,59 @@ pub struct Call<'a> {
     pub timeout: Duration,
 }
 
-impl Call<'_> {
-    pub fn send(&self) -> Result<Response, String> {
-        let method = Method::from_bytes(self.method.as_bytes()).map_err(|e| e.to_string())?;
-        let mut request = Request::builder().method(method).uri(self.url);
-        for (name, value) in self.headers {
+/// What requests are sent with. Its connections are kept and shared.
+#[derive(Clone)]
+pub struct Client(Agent);
+
+impl Client {
+    /// The one that follows redirects.
+    pub fn following() -> &'static Client {
+        static CLIENT: OnceLock<Client> = OnceLock::new();
+        CLIENT.get_or_init(|| Client::new(RootCerts::PlatformVerifier, 10))
+    }
+
+    /// One that gives a redirect as the answer, for requests that carry a
+    /// credential. It trusts the certificates given instead of those this
+    /// machine does.
+    pub fn direct(trusted: Option<Vec<Certificate<'static>>>) -> Client {
+        let roots = match trusted {
+            None => RootCerts::PlatformVerifier,
+            Some(certificates) => RootCerts::from(certificates),
+        };
+        Client::new(roots, 0)
+    }
+
+    fn new(roots: RootCerts, redirects: u32) -> Client {
+        let tls = TlsConfig::builder().root_certs(roots).build();
+        let config = Agent::config_builder()
+            .http_status_as_error(false)
+            .max_redirects(redirects)
+            .max_redirects_will_error(false)
+            .tls_config(tls)
+            .build();
+        Client(config.into())
+    }
+
+    pub fn send(&self, call: &Call) -> Result<Response, String> {
+        match call.body {
+            // These methods have a body always, be it empty.
+            None if matches!(call.method, "POST" | "PUT") => self.send_with(call, &[][..]),
+            None => self.send_with(call, ()),
+            Some(body) => self.send_with(call, body),
+        }
+    }
+
+    fn send_with(&self, call: &Call, body: impl AsSendBody) -> Result<Response, String> {
+        let mut request = Request::builder().method(call.method).uri(call.url);
+        for (name, value) in call.headers {
             request = request.header(name, value);
         }
-        let invalid = |e: ureq::http::Error| format!("invalid request: {e}");
-        let configured = agent()
-            .configure_request(
-                request
-                    .body(self.body.unwrap_or_default().to_vec())
-                    .map_err(invalid)?,
-            )
-            .timeout_global(Some(self.timeout))
-            .build();
-        let mut response = agent().run(configured).map_err(|e| why(&e))?;
+        let request = request.body(body);
+        let request = request.map_err(|e| format!("invalid request: {e}"))?;
+        let configured = self.0.configure_request(request);
+        let configured = configured.timeout_global(Some(call.timeout)).build();
+        let answer = self.0.run(configured);
+        let mut response = answer.map_err(|e| call.why(&e))?;
         let headers = response.headers().iter();
         let headers = headers
             .map(|(k, v)| {
@@ -77,23 +113,16 @@ impl Call<'_> {
     }
 }
 
-fn why(e: &ureq::Error) -> String {
-    match e {
-        ureq::Error::Timeout(_) => "timed out".into(),
-        ureq::Error::Io(e) => e.to_string(),
-        e => e.to_string(),
+impl Call<'_> {
+    fn why(&self, e: &ureq::Error) -> String {
+        match e {
+            ureq::Error::Timeout(Timeout::Connect) => "connection timed out".into(),
+            ureq::Error::Timeout(_) => {
+                format!("no response within {} seconds", self.timeout.as_secs())
+            }
+            ureq::Error::Io(e) => format!("cannot connect: {e}"),
+            ureq::Error::BadUri(why) => format!("invalid URL '{}': {why}", self.url),
+            e => e.to_string(),
+        }
     }
-}
-
-/// Connections are kept and shared.
-fn agent() -> &'static Agent {
-    static AGENT: OnceLock<Agent> = OnceLock::new();
-    AGENT.get_or_init(|| {
-        // The certificates this machine trusts.
-        let tls = TlsConfig::builder().root_certs(RootCerts::PlatformVerifier);
-        let config = Agent::config_builder()
-            .http_status_as_error(false)
-            .tls_config(tls.build());
-        config.build().into()
-    })
 }

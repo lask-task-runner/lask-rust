@@ -21,7 +21,7 @@ use sha2::{Digest, Sha256};
 
 use super::Observer;
 use super::command_log::{CommandEvent, CommandKind, command_summary, cut, integer};
-use crate::http::Call;
+use crate::http::{Call, Client};
 use crate::process::lock;
 
 /// Where a signal is sent, and as what.
@@ -329,7 +329,7 @@ fn post(config: &Config, body: &Json) -> Result<(), String> {
         body: Some(body.as_bytes()),
         timeout: PATIENCE,
     };
-    match call.send() {
+    match Client::following().send(&call) {
         Ok(response) if response.is_success() => Ok(()),
         Ok(response) => Err(format!("HTTP {}", response.status)),
         Err(e) => Err(e.split_whitespace().collect::<Vec<_>>().join(" ")),

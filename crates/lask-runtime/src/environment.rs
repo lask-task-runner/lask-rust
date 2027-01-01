@@ -34,6 +34,7 @@ use crate::container::mounts::{
 };
 use crate::container::run::{ExecSpec, RunSpec};
 use crate::process::{self, GRACE, Processes, Watch, lock, new_container_name};
+use crate::secret::Resolver;
 use crate::telemetry::command_log::{CommandEvent, CommandKind};
 use crate::telemetry::{Observer, Observers};
 
@@ -179,6 +180,8 @@ pub struct Setup {
     pub observers: Observers,
     /// The image of the egress proxy.
     pub proxy_image: String,
+    /// The environment that the program reads.
+    pub variables: Resolver,
 }
 
 /// The environments of one run. Nothing in it is shared with another run.
@@ -196,6 +199,7 @@ pub(crate) struct Shared {
     /// a command in one that is not here fails as closed.
     sessions: Mutex<BTreeMap<String, Result<AccessSet, String>>>,
     placements: Placements,
+    variables: Arc<Resolver>,
     /// How many commands were started.
     commands: AtomicU64,
 }
@@ -460,6 +464,7 @@ impl Environments {
             processes: Arc::default(),
             sessions: Mutex::default(),
             placements: Placements::new(setup.proxy_image),
+            variables: Arc::new(setup.variables),
             commands: AtomicU64::new(0),
         }))
     }
@@ -723,8 +728,19 @@ impl Host for Environments {
         result
     }
 
-    fn read_env(&self, _secrets: &Secrets, name: &str) -> Result<Option<String>, Failure> {
-        Ok(std::env::var(name).ok())
+    fn read_env(&self, cx: Use, name: &str) -> Evaluated<Option<String>> {
+        let variables = &self.0.variables;
+        if !variables.is_reference(name) {
+            return Ok(variables.read(cx.secrets, name)?);
+        }
+        let (variables, secrets, name) = (variables.clone(), cx.secrets.clone(), name.to_string());
+        Ok(off_thread(cx.task, move || {
+            variables.read(&secrets, &name)
+        })??)
+    }
+
+    fn has_env(&self, name: &str) -> bool {
+        self.0.variables.is_set(name)
     }
 
     fn log(&self, span: Option<&SpanId>, line: &str) {

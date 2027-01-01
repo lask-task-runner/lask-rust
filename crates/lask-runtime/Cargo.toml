@@ -10,6 +10,7 @@ repository.workspace = true
 workspace = true
 
 [dependencies]
+hmac.workspace = true
 lask-check.workspace = true
 lask-compile.workspace = true
 lask-eval.workspace = true
