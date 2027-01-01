@@ -5,6 +5,7 @@ pub mod code;
 pub mod command_words;
 pub mod diagnostic;
 pub mod doc;
+pub mod json;
 pub mod layout;
 pub mod lexer;
 pub mod number;

@@ -58,6 +58,22 @@ pub enum DeclKind {
     Instance(InstanceDecl),
 }
 
+impl DeclKind {
+    /// The path of the module this declaration imports or re-exports
+    /// from.
+    pub fn imported_path(&self) -> Option<&Name> {
+        match self {
+            DeclKind::ImportNamed(_, path)
+            | DeclKind::ImportNamespace(_, path)
+            | DeclKind::ExportFrom(_, path)
+            | DeclKind::ExportNamespace(_, path)
+            | DeclKind::ImportCommands(_, path)
+            | DeclKind::ExportCommandsFrom(_, path) => Some(path),
+            _ => None,
+        }
+    }
+}
+
 /// `name[!!] [: Type] [within { ... }] = expr`
 #[derive(Clone, Debug, PartialEq)]
 pub struct ValueDecl {

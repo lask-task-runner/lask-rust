@@ -1,0 +1,474 @@
+# The built-in symbols (spec chapter 15), by section: the signature of
+# each, its parameters given by their types, and its documentation, a
+# paragraph to a line. The first paragraph opens with a call, which names
+# the parameters.
+
+## 9.3
+
+stdin: String
+    The decoded standard input of this execution, as a UTF-8 `String`. Read-only and bound once per run.
+    Structure it in the language: `lines(stdin)`, or `from_json(stdin)` followed by `cast`. Not available in `repl`.
+
+## 15.2
+
+add(Number, Number): Number
+    `add(a, b)` is `a + b`.
+
+sub(Number, Number): Number
+    `sub(a, b)` is `a - b`.
+
+mul(Number, Number): Number
+    `mul(a, b)` is `a * b`.
+
+div(Number, Number): Number
+    `div(a, b)` is `a / b`.
+    A zero divisor is `E-RUNTIME-DIV-BY-ZERO`.
+
+mod(Number, Number): Number
+    `mod(a, b)` is the remainder of `a` divided by `b`, `a - b * floor(a / b)`, exactly: it has the sign of `b`.
+    A zero right-hand side is `E-RUNTIME-DIV-BY-ZERO`.
+
+is_integer(Number): Bool
+    `is_integer(x)` is whether `x` is an integer, `floor(x) == x`.
+
+abs(Number): Number
+    `abs(x)` is the absolute value of `x`.
+
+floor(Number): Number
+    `floor(x)` rounds `x` down to an integer.
+
+ceil(Number): Number
+    `ceil(x)` rounds `x` up to an integer.
+
+round(Number): Number
+    `round(x)` rounds `x` to the nearest integer, a half to the even one: `round(2.5)` is `2`.
+
+min(Number, Number): Number
+    `min(a, b)` returns the smaller argument, or `a` when they are equal.
+
+max(Number, Number): Number
+    `max(a, b)` returns the larger argument, or `a` when they are equal.
+
+sum(Array<Number>): Number
+    `sum(xs)` adds the elements from left to right. The sum of an empty array is `0`.
+
+pow(Number, Number): Number
+    `pow(base, exponent)` raises `base` to `exponent`, which need not be an integer. `pow(0, 0)` is `1`.
+    Of an integer exponent it is exact; of any other, rounded to 34 significant digits.
+    A result that is not a real number is `E-RUNTIME-VALUE`.
+
+sqrt(Number): Number
+    `sqrt(x)` is the square root of `x`: exact when it ends, as `sqrt(0.0625)` is `0.25`, and otherwise rounded to 34 significant digits.
+    A negative `x` is `E-RUNTIME-VALUE`.
+
+clamp(Number, Number, Number): Number
+    `clamp(value, low, high)` returns `low` when `value < low`, `high` when `value > high`, and `value` otherwise.
+    `low > high` is `E-RUNTIME-VALUE`.
+
+## 15.3
+
+length(String): Number
+    `length(s)` is the number of characters in `s`.
+    For arrays, use `size`.
+
+concat(String, String): String
+    `concat(a, b)` concatenates two strings. For more, nest `concat` or use `join`.
+    `+` is for `Number` only.
+
+trim(String): String
+    `trim(s)` removes leading and trailing whitespace.
+
+to_lower(String): String
+    `to_lower(s)` converts `s` to lower case.
+
+to_upper(String): String
+    `to_upper(s)` converts `s` to upper case.
+
+split(String, String): Array<String>
+    `split(s, sep)` splits `s` at every occurrence of `sep`.
+    For command output, prefer `lines`.
+
+join(Array<String>, String): String
+    `join(parts, sep)` concatenates `parts` with `sep` between them.
+
+replace(String, String, String): String
+    `replace(s, from, to)` replaces every occurrence of `from` in `s` with `to`.
+    For patterns, use `regex_replace`.
+
+contains(String, String): Bool
+    `contains(s, needle)` is true when `needle` occurs in `s`. An empty `needle` is always true.
+    For arrays, use `contains_array`.
+
+starts_with(String, String): Bool
+    `starts_with(s, prefix)` is true when `s` begins with `prefix`. An empty `prefix` is always true.
+
+ends_with(String, String): Bool
+    `ends_with(s, suffix)` is true when `s` ends with `suffix`. An empty `suffix` is always true.
+
+index_of(String, String): Number
+    `index_of(s, needle)` returns the zero-based position of the first occurrence of `needle`, or `-1` when it does not occur. An empty `needle` gives `0`.
+    For arrays, use `index_of_array`.
+
+substring(String, Number, Number): String
+    `substring(s, start, end)` returns the characters in `[start, end)`.
+    Both endpoints are clamped to `[0, length(s)]`, so it never fails.
+
+pad_start(String, Number, String): String
+    `pad_start(s, width, pad)` prepends repetitions of `pad` until the result is `width` characters long. `s` is returned unchanged when it is already that long or `pad` is empty.
+
+pad_end(String, Number, String): String
+    `pad_end(s, width, pad)` appends repetitions of `pad` until the result is `width` characters long. `s` is returned unchanged when it is already that long or `pad` is empty.
+
+repeat(String, Number): String
+    `repeat(s, n)` concatenates `n` copies of `s`. `n <= 0` gives the empty string.
+
+lines(String): Array<String>
+    `lines(s)` splits `s` into lines, accepting both LF and CRLF. A trailing newline adds no final empty line, and `""` gives `[]`.
+    This is the form to use on the `stdout` of a `CommandResult`.
+
+to_string<T: stringifiable>(T): String
+    `to_string(v)` renders a `String`, `Number`, or `Bool` as interpolation would.
+    The argument's type must be stringifiable, which is checked at the call site. Narrow a union like `String | Null` with `case` first, and use `to_json` for structured values.
+
+to_number(String): Number
+    `to_number(s)` parses `s` as a JSON number, ignoring surrounding whitespace.
+    Any other text is `E-IO-DATA-DECODE`.
+
+regex_test(String, String): Bool
+    `regex_test(s, pattern)` is true when the POSIX ERE `pattern` matches anywhere in `s`. `^` and `$` also match at each line, so `^[0-9]+$` holds of `"1\nx"`; use `regex_full_test` to match the whole string.
+    A malformed pattern is `E-RUNTIME-REGEX`. Write patterns as raw strings: `'\d+'`.
+
+regex_full_test(String, String): Bool
+    `regex_full_test(s, pattern)` is true when the POSIX ERE `pattern` matches the whole of `s`, from its first character to its last: `regex_full_test("1\nx", '[0-9]+')` is false.
+    A malformed pattern is `E-RUNTIME-REGEX`. Write patterns as raw strings: `'\d+'`.
+
+regex_match(String, String): Array<String>
+    `regex_match(s, pattern)` returns the leftmost-longest match: element `0` is the whole match and element `i` the `i`-th capture group. No match gives `[]`, which you can check with `is_empty`.
+    A malformed pattern is `E-RUNTIME-REGEX`. Write patterns as raw strings: `'(\d+)'`.
+
+regex_replace(String, String, String): String
+    `regex_replace(s, pattern, replacement)` replaces every non-overlapping match. In `replacement`, `$0` to `$9` stand for the match and its groups, and `$$` for a literal `$`.
+    A malformed pattern is `E-RUNTIME-REGEX`.
+
+## 15.4
+
+map<T, U>(Array<T>, Function<T, U>): Array<U>
+    `map(xs, f)` applies `f` to each element from left to right and returns the results in order.
+
+filter<T>(Array<T>, Function<T, Bool>): Array<T>
+    `filter(xs, p)` keeps the elements for which `p` is true, in order.
+
+reduce<T, U>(Array<T>, U, Function<U, T, U>): U
+    `reduce(xs, init, f)` folds `xs` from left to right, starting from `init`: `f(f(init, x0), x1)`…
+
+for_each<T, U>(Array<T>, Function<T, U>): Void
+    `for_each(xs, f)` applies `f` to each element from left to right for its side effects, discarding the results.
+
+append<T>(Array<T>, T): Array<T>
+    `append(xs, v)` returns a new array with `v` added at the end.
+
+concat_array<T>(Array<T>, Array<T>): Array<T>
+    `concat_array(xs, ys)` returns the elements of `xs` followed by those of `ys`.
+
+get<K: keyable, T>(Map<K, T>, K): T
+    `get(m, k)` returns the value bound to `k`, like `m[k]`.
+    A missing key is `E-RUNTIME-ACCESS`. Use `get_or` to tolerate one.
+
+has_key<K: keyable, T>(Map<K, T>, K): Bool
+    `has_key(m, k)` is true when `m` has key `k`.
+    To read a value with a fallback, prefer `get_or`.
+
+keys<K: keyable, T>(Map<K, T>): Array<K>
+    `keys(m)` returns the keys in ascending order, as `sort` orders them: code points for `String` keys, value for `Number` keys.
+
+values<K: keyable, T>(Map<K, T>): Array<T>
+    `values(m)` returns the values in ascending order of their keys.
+
+size<T>(Array<T>): Number
+    `size(xs)` is the number of elements.
+    For a map, use `size(keys(m))`. For a string, use `length`.
+
+is_empty<T>(Array<T>): Bool
+    `is_empty(xs)` is `size(xs) == 0`.
+    For a map, use `is_empty(keys(m))`.
+
+first<T>(Array<T>): T
+    `first(xs)` returns the first element.
+    An empty array is `E-RUNTIME-ACCESS`.
+
+last<T>(Array<T>): T
+    `last(xs)` returns the last element.
+    An empty array is `E-RUNTIME-ACCESS`.
+
+slice<T>(Array<T>, Number, Number): Array<T>
+    `slice(xs, start, end)` returns the elements in `[start, end)`. Both endpoints are clamped, so it never fails.
+
+take<T>(Array<T>, Number): Array<T>
+    `take(xs, n)` returns the first `n` elements (`slice(xs, 0, n)`). It never fails.
+
+drop<T>(Array<T>, Number): Array<T>
+    `drop(xs, n)` returns all but the first `n` elements. It never fails.
+
+reverse<T>(Array<T>): Array<T>
+    `reverse(xs)` returns the elements in the opposite order.
+
+sort<T: orderable>(Array<T>): Array<T>
+    `sort(xs)` returns the elements in ascending order. Strings are ordered by Unicode code point.
+    The element type must be orderable: `Number`, `String`, or a type with an instance `orderable<...>`, whose `compare` orders it.
+
+sort_by<T, U: orderable>(Array<T>, Function<T, U>): Array<T>
+    `sort_by(xs, key)` sorts by `key` applied once to each element. The sort is stable.
+    The key type must be orderable: `Number`, `String`, or a type with an instance `orderable<...>`.
+
+compare<T: orderable>(T, T): Number
+    `compare(a, b)` is negative when `a` comes before `b`, `0` when neither does, and positive when `b` comes first.
+    It is the method of the class `orderable` (4.6): for `Number` and `String` the order of `sort`, and for another type the `compare` of its instance.
+
+contains_array<T: comparable>(Array<T>, T): Bool
+    `contains_array(xs, v)` is true when some element `== v`.
+    The element type must be comparable.
+
+index_of_array<T: comparable>(Array<T>, T): Number
+    `index_of_array(xs, v)` returns the index of the first element `== v`, or `-1`.
+    The element type must be comparable.
+
+find<T>(Array<T>, Function<T, Bool>): T | Null
+    `find(xs, p)` returns the first element for which `p` is true, or `Null` when there is none.
+    Handle the `Null` case with `case` before using the result.
+
+find_index<T>(Array<T>, Function<T, Bool>): Number
+    `find_index(xs, p)` returns the index of the first element for which `p` is true, or `-1`.
+
+every<T>(Array<T>, Function<T, Bool>): Bool
+    `every(xs, p)` is true when `p` holds for every element, including when `xs` is empty. It stops at the first `false`.
+
+any<T>(Array<T>, Function<T, Bool>): Bool
+    `any(xs, p)` is true when `p` holds for at least one element, and false when `xs` is empty. It stops at the first `true`.
+
+flatten<T>(Array<Array<T>>): Array<T>
+    `flatten(xss)` concatenates the inner arrays in order, removing one level of nesting.
+
+flat_map<T, U>(Array<T>, Function<T, Array<U>>): Array<U>
+    `flat_map(xs, f)` is `flatten(map(xs, f))`.
+
+zip<T, U>(Array<T>, Array<U>): Array<Record<first: T, second: U>>
+    `zip(xs, ys)` pairs elements at the same position as `{first, second}`, stopping at the shorter input.
+
+unique<T: comparable>(Array<T>): Array<T>
+    `unique(xs)` removes an element equal to an earlier one, keeping the first occurrence and the order.
+    The element type must be comparable.
+
+range(Number, Number): Array<Number>
+    `range(start, end)` returns the integers from `start` up to but not including `end`, or `[]` when `end <= start`. Use it with `for` to loop a fixed number of times.
+    A non-integer argument is `E-RUNTIME-VALUE`.
+
+enumerate<T>(Array<T>): Array<Record<index: Number, value: T>>
+    `enumerate(xs)` pairs each element with its zero-based index as `{index, value}`.
+
+set<K: keyable, T>(Map<K, T>, K, T): Map<K, T>
+    `set(m, k, v)` returns a new map with `k` bound to `v`, replacing any existing value.
+
+remove<K: keyable, T>(Map<K, T>, K): Map<K, T>
+    `remove(m, k)` returns a new map without `k`. A missing key leaves the map unchanged.
+
+merge<K: keyable, T>(Map<K, T>, Map<K, T>): Map<K, T>
+    `merge(m1, m2)` returns a new map with the entries of both. `m2` wins on a shared key.
+
+get_or<K: keyable, T>(Map<K, T>, K, T): T
+    `get_or(m, k, fallback)` returns the value bound to `k`, or `fallback` when the key is missing. It never fails.
+
+entries<K: keyable, T>(Map<K, T>): Array<Record<key: K, value: T>>
+    `entries(m)` returns one `{key, value}` per entry, in ascending order of the key.
+
+from_entries<K: keyable, T>(Array<Record<key: K, value: T>>): Map<K, T>
+    `from_entries(es)` builds a map from `{key, value}` records. It is the inverse of `entries`, and a later duplicate key wins. It is how a map keyed by numbers is built.
+
+map_values<K: keyable, T, U>(Map<K, T>, Function<T, U>): Map<K, U>
+    `map_values(m, f)` applies `f` to every value and keeps the keys.
+
+## 15.5
+
+run(Runnable, String): CommandResult
+    `run(env, command)` runs `command` in `env` and returns its `CommandResult`. Unlike `$`, a non-zero exit code is not a failure.
+    Environment resolution failure is `E-IO-ENV-RESOLVE`.
+
+runnable(Environment): Runnable
+    `runnable(env, memory = "4g", ...)` returns `env` with the run options given (10.2): what to run it with, never which image. `#image{memory: "4g"}` is its sugar.
+    It takes an `Environment`, so options are given once; an option given `null` is not set. A `local` environment takes none (`E-RUNTIME-VALUE`).
+
+shell_quote(String): String
+    `shell_quote(s)` returns one POSIX shell word that expands to exactly `s`, for a command line built as a string: `run(env, "cp #{shell_quote(src)} .")`.
+    A hole of a command execution expression is already escaped (6.6), so `$ cp #{src} .` needs no `shell_quote`; one there quotes the value twice.
+
+with_container<T>(Runnable, Function<Runnable, T>): T
+    `with_container(env, \(box) -> ...)` starts one container of `env` and gives the body `box`, a runnable whose commands all run in it: `$[box] apt-get install -y jq` leaves `jq` for the next `$[box]`. Files outside `/work` and background processes last until the body returns; the working directory and variables of a shell do not, since each command is a shell of its own.
+    The container is removed when the body returns, fails or is abandoned. A command still running in it then fails, as does one run with `box` afterwards (`E-RUNTIME-SESSION-CLOSED`). For `#local`, and for a `box` already open, the body is given `env` itself.
+
+## 15.6
+
+spawn<T>(Function<T>): AsyncHandle<T>
+    `spawn(f)` starts `f` concurrently and returns a handle. Get the result with `await h`.
+
+all<T>(Array<AsyncHandle<T>>): Array<T>
+    `all(hs)` waits for every handle and returns the results in input order.
+    It fails as soon as any handle fails, and cancels the rest, stopping the commands they are running.
+
+race<T>(Array<AsyncHandle<T>>): T
+    `race(hs)` returns the result of the first handle to finish, whether it succeeded or failed.
+
+## 15.7
+
+recover<T>(Function<T>, Function<Error, T>): T
+    `recover(body, handler)` evaluates `body()`. If it fails, it returns `handler(e)` instead, where `e` is the `Error`.
+
+fail<T>(Error): T
+    `fail(e)` raises a failure carrying the `Error` `e`. Its result type comes from the context.
+    If nothing catches it, the process exits with `e.code`.
+
+error(Number, String): Error
+    `error(code, message)` builds the `Error` value `{code: code, message: message}`.
+
+retry<T>(Array<Number>, Function<T>): T
+    `retry(delays, body)` evaluates `body()`, and after a failure waits the next delay in seconds and evaluates it again, until it succeeds or the delays run out. `[]` means one attempt.
+    Once the delays run out, the last failure is re-raised unchanged. Build `delays` with `backoff_fixed`, `backoff_linear` or `backoff_exponential`, or write the array.
+
+retry_if<T>(Array<Number>, Function<Error, Bool>, Function<T>): T
+    `retry_if(delays, when, body)` is `retry`, retrying only a failure for which `when(e)` is true. Any other failure is re-raised at once, unchanged.
+    `\(e) -> e.code == 124` retries a `timeout` or an exhausted `until`.
+
+until<T>(Array<Number>, Function<T, Bool>, Function<T>): T
+    `until(delays, done, body)` evaluates `body()` until `done(v)` is true for its value `v`, and returns that `v`. After each miss it waits the next delay in seconds; the first check is immediate.
+    When the delays run out it fails with `code` `124` and `E-RUNTIME-UNTIL-EXHAUSTED`, naming the last value. A failure of `body` or `done` is not retried.
+
+timeout<T>(Number, Function<T>): T
+    `timeout(seconds, body)` evaluates `body()`. Once `seconds` have passed without it finishing, the body is abandoned: its commands are stopped, the computations it started with `async` are cancelled, and the call fails with `code` `124` and `E-RUNTIME-TIMEOUT`.
+    The failure is raised at the call, so a `try` inside the body never sees it. Put clean-up outside the `timeout`.
+
+backoff_fixed(Number, Number): Array<Number>
+    `backoff_fixed(delay, count)` is `count` delays of `delay` seconds: `backoff_fixed(2, 3)` is `[2, 2, 2]`.
+
+backoff_linear(Number, Number, Number): Array<Number>
+    `backoff_linear(initial, step, count)` is `count` delays growing by `step`: `backoff_linear(1, 2, 3)` is `[1, 3, 5]`.
+
+backoff_exponential(Number, Number, Number): Array<Number>
+    `backoff_exponential(initial, factor, count)` is `count` delays multiplied by `factor`: `backoff_exponential(1, 2, 4)` is `[1, 2, 4, 8]`.
+    Cap it with `map`: `map(backoff_exponential(1, 2, 8), \(d) -> min(d, 30))`.
+
+## 15.8
+
+to_json(Any): String
+    `to_json(v)` encodes `v` as JSON.
+
+from_json(String): Any
+    `from_json(s)` decodes JSON into an `Any`. Convert it to a concrete type with `cast`.
+    Invalid JSON is `E-IO-DATA-DECODE`.
+
+encode(Any, String): String
+    `encode(v, format)` serializes `v` as `json`, `pretty-json`, `yaml`, `toml`, `csv`, or `dotenv`.
+    A value the format cannot represent is `E-RUNTIME-VALUE`.
+
+decode(String, String): Any
+    `decode(s, format)` parses `s` as `json`, `pretty-json`, `yaml`, `toml`, `csv`, or `dotenv` into an `Any`. Convert it to a concrete type with `cast`.
+    Malformed input is `E-IO-DATA-DECODE`.
+
+cast<T>(Any): T
+    `cast(v)` checks at runtime that `v` conforms to the target type `T`, which is inferred from the expected type, and returns it as a `T`: `user: Record<name: String> = cast(from_json(stdin))`.
+    A value that doesn't conform is `E-RUNTIME-CAST`. To handle other shapes instead of failing, use `case`.
+
+base64_encode(String): String
+    `base64_encode(s)` encodes the UTF-8 bytes of `s` as standard base64 with padding.
+
+base64_decode(String): String
+    `base64_decode(s)` decodes standard or URL-safe base64, with or without padding.
+    Invalid base64, or bytes that aren't valid UTF-8, are `E-IO-DATA-DECODE`.
+
+sha256(String): String
+    `sha256(s)` returns the SHA-256 digest of the UTF-8 bytes of `s` as 64 lowercase hex characters.
+
+md5(String): String
+    `md5(s)` returns the MD5 digest of the UTF-8 bytes of `s` as 32 lowercase hex characters.
+    Use it only to interoperate with tools that require MD5. Where collision resistance matters, use `sha256`.
+
+## 15.9
+
+get_env(String): String
+    `get_env(name)` returns the process environment variable `name`, for a variable the task requires.
+    An unset variable is `E-RUNTIME-ACCESS`. The value isn't masked unless it's bound with `!!`.
+    A variable holding a secret reference such as `{vault://secret/app#password}` is resolved from its store, and the value is masked (9.8).
+
+find_env(String): String | Null
+    `find_env(name)` returns the process environment variable `name`, or `Null` when it isn't set. Use it for a variable the task merely accepts.
+
+has_env(String): Bool
+    `has_env(name)` is true when `name` is set in the process environment, even to the empty string.
+
+get_env_or(String, String): String
+    `get_env_or(name, fallback)` returns the process environment variable `name`, or `fallback` when it isn't set.
+
+mark_secret<T: String | Null>(T): T
+    `mark_secret(v)` registers `v` for masking in logs and diagnostics, and returns `v` unchanged. `v` is a `String`, or a `String | Null` that registers nothing when it is `null`. A `!!` binding calls it for you.
+
+## 15.10
+
+path_join(Array<String>): String
+    `path_join(parts)` joins `parts` with `/`, drops empty parts, and normalizes the result. An absolute part discards everything before it.
+
+dirname(String): String
+    `dirname(p)` returns everything before the final component: `"a/b/c"` gives `"a/b"`, `"c"` gives `"."`, and `"/"` gives `"/"`.
+
+basename(String): String
+    `basename(p)` returns the final component, ignoring trailing slashes: `"a/b/c.txt"` gives `"c.txt"`.
+
+extname(String): String
+    `extname(p)` returns the final extension, including the dot: `"c.tar.gz"` gives `".gz"`, `".env"` gives `""`, and `"a."` gives `"."`.
+
+normalize_path(String): String
+    `normalize_path(p)` collapses repeated `/` and resolves `.` and `..` lexically, without touching the filesystem.
+
+is_absolute_path(String): Bool
+    `is_absolute_path(p)` is true when `p` begins with `/`.
+
+## 15.11
+
+read_file(String, Runnable): String
+    `read_file(path, env)` returns the file's contents, decoded as UTF-8, from the filesystem `env` sees.
+    Contents that aren't valid UTF-8 are `E-IO-DATA-DECODE`. Access failures are `E-IO-FS`.
+
+write_file(String, String, Runnable): Void
+    `write_file(path, contents, env)` creates or truncates the file and writes `contents` as UTF-8, with no trailing newline added.
+    A missing parent directory is `E-IO-FS`, so create it with `make_dir` first. Registered secrets are written in the clear.
+
+file_exists(String, Runnable): Bool
+    `file_exists(path, env)` is true when a file or directory exists at `path`. It follows symbolic links.
+
+remove_file(String, Runnable): Void
+    `remove_file(path, env)` removes a file. A missing path succeeds and does nothing.
+    A directory is `E-IO-FS`. There is no recursive removal.
+
+make_dir(String, Runnable): Void
+    `make_dir(path, env)` creates the directory and any missing parents. An existing directory is fine.
+    An existing non-directory is `E-IO-FS`.
+
+list_dir(String, Runnable): Array<String>
+    `list_dir(path, env)` returns the names of the entries directly inside the directory, sorted by code point.
+    A path that isn't a directory is `E-IO-FS`.
+
+glob(String, Runnable): Array<String>
+    `glob(pattern, env)` returns the matching paths, sorted by code point. `*` and `?` match within a component, `[...]` is a class, and `**` spans components. No match gives `[]`.
+
+## 15.12
+
+log(String): Void
+    `log(message)` writes one informational line to the execution log on stderr, with registered secrets masked. No builtin writes to stdout.
+
+## 15.13
+
+uuid(): String
+    `uuid()` returns a new random version 4 UUID in lowercase hyphenated form.
+
+random_string(Number): String
+    `random_string(n)` returns `n` characters drawn from `0-9` and `a-z` by a cryptographically secure source.
+    `n` must be a non-negative integer, or it is `E-RUNTIME-VALUE`. The result isn't masked, so use `mark_secret` for a secret.
+
+backoff_jitter(Array<Number>): Array<Number>
+    `backoff_jitter(delays)` replaces each delay `d` with a uniform random draw from `[0, d]` (full jitter), so that clients retrying together spread out.
