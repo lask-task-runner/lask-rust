@@ -524,6 +524,103 @@ unit	Command.Lask.Fmt / formatting to a fixed point (spec 11.11) / formats the b
 unit	Command.Lask.Fmt / formatting to a fixed point (spec 11.11) / formats the block at doc/spec.md:6214 to a fixed point	format_files::formats the block at doc/spec.md:6214 to a fixed point
 unit	Command.Lask.Fmt / formatting to a fixed point (spec 11.11) / formats the block at doc/spec.md:6309 to a fixed point	format_files::formats the block at doc/spec.md:6309 to a fixed point
 unit	Command.Lask.Fmt / formatting to a fixed point (spec 11.11) / formats the block at doc/spec.md:6396 to a fixed point	format_files::formats the block at doc/spec.md:6396 to a fixed point
+unit	Language.Lask.Builtins.Doc / builtinDocs / documents every builtin value	check::builtins::every_builtin_is_documented
+unit	Language.Lask.Builtins.Doc / builtinDocs / documents nothing that is not a builtin	check::builtins::only_stdin_is_no_function
+unit	Language.Lask.Builtins.Doc / builtinDocs / gives every entry a body	check::builtins::every_builtin_is_documented
+unit	Language.Lask.Builtins.Shell / Language.Lask.Builtins.Shell (spec 6.6, 15.5) / quotes a value outside quotes as one word that expands to it	check::shell::quotes_a_value_outside_quotes_as_one_word_that_expands_to_it
+unit	Language.Lask.Builtins.Shell / Language.Lask.Builtins.Shell (spec 6.6, 15.5) / escapes a value inside single quotes so that they expand to it	check::shell::escapes_a_value_inside_single_quotes_so_that_they_expand_to_it
+unit	Language.Lask.Builtins.Shell / Language.Lask.Builtins.Shell (spec 6.6, 15.5) / escapes a value inside double quotes so that they expand to it	check::shell::escapes_a_value_inside_double_quotes_so_that_they_expand_to_it
+unit	Language.Lask.Builtins.Shell / Language.Lask.Builtins.Shell (spec 6.6, 15.5) / names a distinct internal builtin for each quoting	check::shell::names_a_distinct_internal_builtin_for_each_quoting
+unit	Language.Lask.Builtins.Shell / Language.Lask.Builtins.Shell (spec 6.6, 15.5) / places a hole of a command string / so that its value arrives as it is: "printf %s @"	check::shell::places_a_hole_so_that_its_value_arrives_as_it_is
+unit	Language.Lask.Builtins.Shell / Language.Lask.Builtins.Shell (spec 6.6, 15.5) / places a hole of a command string / so that its value arrives as it is: "printf %s \"@\""	check::shell::places_a_hole_so_that_its_value_arrives_as_it_is
+unit	Language.Lask.Builtins.Shell / Language.Lask.Builtins.Shell (spec 6.6, 15.5) / places a hole of a command string / so that its value arrives as it is: "printf %s '@'"	check::shell::places_a_hole_so_that_its_value_arrives_as_it_is
+unit	Language.Lask.Builtins.Shell / Language.Lask.Builtins.Shell (spec 6.6, 15.5) / places a hole of a command string / so that its value arrives as it is: "printf %s \"$(printf %s @)\""	check::shell::places_a_hole_so_that_its_value_arrives_as_it_is
+unit	Language.Lask.Builtins.Shell / Language.Lask.Builtins.Shell (spec 6.6, 15.5) / places a hole of a command string / so that its value arrives as it is: "printf %s \"$NOPE_X@\""	check::shell::places_a_hole_so_that_its_value_arrives_as_it_is
+unit	Language.Lask.Builtins.Shell / Language.Lask.Builtins.Shell (spec 6.6, 15.5) / places a hole of a command string / so that its value arrives as it is: "printf %s \"$(printf %s \"@\")\""	check::shell::places_a_hole_so_that_its_value_arrives_as_it_is
+unit	Language.Lask.Builtins.Shell / Language.Lask.Builtins.Shell (spec 6.6, 15.5) / places a hole of a command string / so that its value arrives as it is: "printf %s \"$(printf %s '@')\""	check::shell::places_a_hole_so_that_its_value_arrives_as_it_is
+unit	Language.Lask.Builtins.Shell / Language.Lask.Builtins.Shell (spec 6.6, 15.5) / places a hole of a command string / so that its value arrives as it is: "printf %s \"$(printf %s \"$(printf %s \"@\")\")\""	check::shell::places_a_hole_so_that_its_value_arrives_as_it_is
+unit	Language.Lask.Builtins.Shell / Language.Lask.Builtins.Shell (spec 6.6, 15.5) / places a hole of a command string / so that its value arrives as it is: "printf %s \"`printf %s @`\""	check::shell::places_a_hole_so_that_its_value_arrives_as_it_is
+unit	Language.Lask.Builtins.Shell / Language.Lask.Builtins.Shell (spec 6.6, 15.5) / places a hole of a command string / so that its value arrives as it is: "printf %s \"`printf %s '@'`\""	check::shell::places_a_hole_so_that_its_value_arrives_as_it_is
+unit	Language.Lask.Builtins.Shell / Language.Lask.Builtins.Shell (spec 6.6, 15.5) / places a hole of a command string / so that its value arrives as it is: "printf %s \"`printf %s \\\"@\\\"`\""	check::shell::places_a_hole_so_that_its_value_arrives_as_it_is
+unit	Language.Lask.Builtins.Shell / Language.Lask.Builtins.Shell (spec 6.6, 15.5) / places a hole of a command string / so that its value arrives as it is: "printf %s \"$(printf %s `printf %s ok >/dev/null` @)\""	check::shell::places_a_hole_so_that_its_value_arrives_as_it_is
+unit	Language.Lask.Builtins.Shell / Language.Lask.Builtins.Shell (spec 6.6, 15.5) / places a hole of a command string / so that its value arrives as it is: "true | # it's a comment\nprintf %s @"	check::shell::places_a_hole_so_that_its_value_arrives_as_it_is
+unit	Language.Lask.Builtins.Shell / Language.Lask.Builtins.Shell (spec 6.6, 15.5) / places a hole of a command string / so that its value arrives as it is: "true $'it is' && printf %s @"	check::shell::places_a_hole_so_that_its_value_arrives_as_it_is
+unit	Language.Lask.Builtins.Shell / Language.Lask.Builtins.Shell (spec 6.6, 15.5) / places a hole of a command string / so that its value arrives as it is: "cat <<EOF >/dev/null && printf %s @\nit's (\nEOF"	check::shell::places_a_hole_so_that_its_value_arrives_as_it_is
+unit	Language.Lask.Builtins.Shell / Language.Lask.Builtins.Shell (spec 6.6, 15.5) / places a hole of a command string / so that its value arrives as it is: "cat <<'E F' >/dev/null\nit's\nE F\nprintf %s \"@\""	check::shell::places_a_hole_so_that_its_value_arrives_as_it_is
+unit	Language.Lask.Builtins.Shell / Language.Lask.Builtins.Shell (spec 6.6, 15.5) / places a hole of a command string / so that its value arrives as it is: "true \"${HOME:-\"it's\"}\" ${HOME:-'\"'}; printf %s @"	check::shell::places_a_hole_so_that_its_value_arrives_as_it_is
+unit	Language.Lask.Builtins.Shell / Language.Lask.Builtins.Shell (spec 6.6, 15.5) / places a hole of a command string / so that its value arrives as it is: "true $((1 + (2))) && printf %s '@'"	check::shell::places_a_hole_so_that_its_value_arrives_as_it_is
+unit	Language.Lask.Builtins.Shell / Language.Lask.Builtins.Shell (spec 6.6, 15.5) / places a hole of a command string / so that its value arrives as it is: "case a in a) printf %s @;; esac"	check::shell::places_a_hole_so_that_its_value_arrives_as_it_is
+unit	Language.Lask.Builtins.Shell / Language.Lask.Builtins.Shell (spec 6.6, 15.5) / places a hole of a command string / so that its value arrives as it is: "( (printf %s @) )"	check::shell::places_a_hole_so_that_its_value_arrives_as_it_is
+unit	Language.Lask.Builtins.Shell / Language.Lask.Builtins.Shell (spec 6.6, 15.5) / places a hole of a command string / or refuses it: "echo a # @"	check::shell::refuses_a_hole_that_no_escaping_makes_safe
+unit	Language.Lask.Builtins.Shell / Language.Lask.Builtins.Shell (spec 6.6, 15.5) / places a hole of a command string / or refuses it: "cat <<EOF\n@\nEOF"	check::shell::refuses_a_hole_that_no_escaping_makes_safe
+unit	Language.Lask.Builtins.Shell / Language.Lask.Builtins.Shell (spec 6.6, 15.5) / places a hole of a command string / or refuses it: "cat <<'EOF'\nhello @\nEOF"	check::shell::refuses_a_hole_that_no_escaping_makes_safe
+unit	Language.Lask.Builtins.Shell / Language.Lask.Builtins.Shell (spec 6.6, 15.5) / places a hole of a command string / or refuses it: "echo $((1 + @))"	check::shell::refuses_a_hole_that_no_escaping_makes_safe
+unit	Language.Lask.Builtins.Shell / Language.Lask.Builtins.Shell (spec 6.6, 15.5) / places a hole of a command string / or refuses it: "echo \"$((1 + @))\""	check::shell::refuses_a_hole_that_no_escaping_makes_safe
+unit	Language.Lask.Builtins.Shell / Language.Lask.Builtins.Shell (spec 6.6, 15.5) / places a hole of a command string / or refuses it: "echo $[1 + @]"	check::shell::refuses_a_hole_that_no_escaping_makes_safe
+unit	Language.Lask.Builtins.Shell / Language.Lask.Builtins.Shell (spec 6.6, 15.5) / places a hole of a command string / or refuses it: "echo \"${X:-@}\""	check::shell::refuses_a_hole_that_no_escaping_makes_safe
+unit	Language.Lask.Builtins.Shell / Language.Lask.Builtins.Shell (spec 6.6, 15.5) / places a hole of a command string / or refuses it: "echo ${X:-\"$(echo @)\"}"	check::shell::refuses_a_hole_that_no_escaping_makes_safe
+unit	Language.Lask.Builtins.Shell / Language.Lask.Builtins.Shell (spec 6.6, 15.5) / places a hole of a command string / or refuses it: "echo $'@'"	check::shell::refuses_a_hole_that_no_escaping_makes_safe
+unit	Language.Lask.Builtins.Shell / Language.Lask.Builtins.Shell (spec 6.6, 15.5) / places a hole of a command string / or refuses it: "echo $'it\\'s' @"	check::shell::refuses_a_hole_that_no_escaping_makes_safe
+unit	Language.Lask.Builtins.Shell / Language.Lask.Builtins.Shell (spec 6.6, 15.5) / places a hole of a command string / or refuses it: "echo $@"	check::shell::refuses_a_hole_that_no_escaping_makes_safe
+unit	Language.Lask.Builtins.Shell / Language.Lask.Builtins.Shell (spec 6.6, 15.5) / places a hole of a command string / or refuses it: "echo \\@"	check::shell::refuses_a_hole_that_no_escaping_makes_safe
+unit	Language.Lask.Builtins.Shell / Language.Lask.Builtins.Shell (spec 6.6, 15.5) / places a hole of a command string / or refuses it: "echo \"\\@\""	check::shell::refuses_a_hole_that_no_escaping_makes_safe
+unit	Language.Lask.Builtins.Shell / Language.Lask.Builtins.Shell (spec 6.6, 15.5) / places a hole of a command string / or refuses it: "echo `echo \\`echo @\\``"	check::shell::refuses_a_hole_that_no_escaping_makes_safe
+unit	Language.Lask.Builtins.Shell / Language.Lask.Builtins.Shell (spec 6.6, 15.5) / places a hole of a command string / or refuses it: "echo $(case a in a) echo;; esac; echo @)"	check::shell::refuses_a_hole_that_no_escaping_makes_safe
+unit	Language.Lask.Builtins.Shell / Language.Lask.Builtins.Shell (spec 6.6, 15.5) / places a hole of a command string / or refuses it: "echo $(echo # it's\necho @)"	check::shell::refuses_a_hole_that_no_escaping_makes_safe
+unit	Language.Lask.Builtins.Shell / Language.Lask.Builtins.Shell (spec 6.6, 15.5) / places a hole of a command string / or refuses it: "echo $(cat <<EOF\n)'\nEOF\n) @"	check::shell::refuses_a_hole_that_no_escaping_makes_safe
+unit	Language.Lask.Builtins.Shell / Language.Lask.Builtins.Shell (spec 6.6, 15.5) / places a hole of a command string / so that no shell runs any of a value, whatever is around it	check::shell::places_holes_so_that_no_shell_runs_any_of_a_value_whatever_is_around_it
+unit	Language.Lask.CommandSchema / a valid schema (appendix A) / gives a root	check::command_schema::gives_a_root
+unit	Language.Lask.CommandSchema / a valid schema (appendix A) / has the style gnu or single-dash	check::command_schema::has_the_style_gnu_or_single_dash
+unit	Language.Lask.CommandSchema / a valid schema (appendix A) / has the value none, required or optional	check::command_schema::has_the_value_none_required_or_optional
+unit	Language.Lask.CommandSchema / a valid schema (appendix A) / gives an option at least one name	check::command_schema::gives_an_option_at_least_one_name
+unit	Language.Lask.CommandSchema / a valid schema (appendix A) / begins each name with '-', or with '+' when it has prefix	check::command_schema::begins_each_name_with_or_with_when_it_has_prefix
+unit	Language.Lask.CommandSchema / a valid schema (appendix A) / is neither - nor -- as a name	check::command_schema::is_neither_nor_as_a_name
+unit	Language.Lask.CommandSchema / a valid schema (appendix A) / has no whitespace, = or quotation character in a name	check::command_schema::has_no_whitespace_or_quotation_character_in_a_name
+unit	Language.Lask.CommandSchema / a valid schema (appendix A) / names no option twice in one spec	check::command_schema::names_no_option_twice_in_one_spec
+unit	Language.Lask.CommandSchema / a valid schema (appendix A) / names no option twice together with the global options of its ancestors	check::command_schema::names_no_option_twice_together_with_the_global_options_of_its_ancestors
+unit	Language.Lask.CommandSchema / a valid schema (appendix A) / lists at least one value, and none for an option that takes no value	check::command_schema::lists_at_least_one_value_and_none_for_an_option_that_takes_no_value
+unit	Language.Lask.CommandSchema / a valid schema (appendix A) / gives an option with prefix a value	check::command_schema::gives_an_option_with_prefix_a_value
+unit	Language.Lask.CommandSchema / a valid schema (appendix A) / writes a subcommand path as words separated by single spaces, none beginning with -	check::command_schema::writes_a_subcommand_path_as_words_separated_by_single_spaces_none
+unit	Language.Lask.CommandSchema / a valid schema (appendix A) / has the parent path of a subcommand among the keys	check::command_schema::has_the_parent_path_of_a_subcommand_among_the_keys
+unit	Language.Lask.CommandSchema / reading the words (appendix A) / reads a value after an option that requires one, whatever it is	check::command_schema::reads_a_value_after_an_option_that_requires_one_whatever_it_is
+unit	Language.Lask.CommandSchema / reading the words (appendix A) / checks a literal value against the values listed, and not a value with a hole	check::command_schema::checks_a_literal_value_against_the_values_listed_and_not_a_value_with_a
+unit	Language.Lask.CommandSchema / reading the words (appendix A) / says which values the option takes	check::command_schema::says_which_values_the_option_takes
+unit	Language.Lask.CommandSchema / reading the words (appendix A) / ends at an option with stops, once it and its value are read	check::command_schema::ends_at_an_option_with_stops_once_it_and_its_value_are_read
+unit	Language.Lask.CommandSchema / reading the words (appendix A) / ends at a word that may expand to other than one field	check::command_schema::ends_at_a_word_that_may_expand_to_other_than_one_field
+unit	Language.Lask.CommandSchema / reading the words (appendix A) / ends at a word with a hole, unless its option name and = are literal	check::command_schema::ends_at_a_word_with_a_hole_unless_its_option_name_and_are_literal
+unit	Language.Lask.CommandSchema / reading the words (appendix A) / ends at --	check::command_schema::ends_at
+unit	Language.Lask.CommandSchema / reading the words (appendix A) / reads - alone as an argument	check::command_schema::reads_alone_as_an_argument
+unit	Language.Lask.CommandSchema / the gnu style (appendix A) / reads --name and --name=value as a long option	check::command_schema::reads_name_and_name_value_as_a_long_option
+unit	Language.Lask.CommandSchema / the gnu style (appendix A) / reads -abc as single-letter options, the first that takes a value taking the rest	check::command_schema::reads_abc_as_single_letter_options_the_first_that_takes_a_value_taking
+unit	Language.Lask.CommandSchema / the gnu style (appendix A) / rejects =value for an option that takes no value, whatever the spec says	check::command_schema::rejects_value_for_an_option_that_takes_no_value_whatever_the_spec_says
+unit	Language.Lask.CommandSchema / the gnu style (appendix A) / takes an optional value only after =	check::command_schema::takes_an_optional_value_only_after
+unit	Language.Lask.CommandSchema / the gnu style (appendix A) / intermixes options and arguments by default	check::command_schema::intermixes_options_and_arguments_by_default
+unit	Language.Lask.CommandSchema / the gnu style (appendix A) / requires a value at the end, unless the shell reading stopped inside the command	check::command_schema::requires_a_value_at_the_end_unless_the_shell_reading_stopped_inside_the
+unit	Language.Lask.CommandSchema / the single-dash style (appendix A) / reads -name and -name=value as an option	check::command_schema::reads_name_and_name_value_as_an_option
+unit	Language.Lask.CommandSchema / the single-dash style (appendix A) / reads --name as -name, unless an option has the two-dash name	check::command_schema::reads_name_as_name_unless_an_option_has_the_two_dash_name
+unit	Language.Lask.CommandSchema / the single-dash style (appendix A) / does not intermix by default, and does where the spec says so	check::command_schema::does_not_intermix_by_default_and_does_where_the_spec_says_so
+unit	Language.Lask.CommandSchema / the single-dash style (appendix A) / inherits the style of its parent	check::command_schema::inherits_the_style_of_its_parent
+unit	Language.Lask.CommandSchema / options with prefix (appendix A) / reads a word that names no option but begins with the name of one	check::command_schema::reads_a_word_that_names_no_option_but_begins_with_the_name_of_one
+unit	Language.Lask.CommandSchema / options with prefix (appendix A) / takes the longest of several names a word begins with	check::command_schema::takes_the_longest_of_several_names_a_word_begins_with
+unit	Language.Lask.CommandSchema / options with prefix (appendix A) / prefers an option the word names exactly	check::command_schema::prefers_an_option_the_word_names_exactly
+unit	Language.Lask.CommandSchema / options with prefix (appendix A) / reads a +word as the option named with +, and otherwise as an argument	check::command_schema::reads_a_word_as_the_option_named_with_and_otherwise_as_an_argument
+unit	Language.Lask.CommandSchema / options with prefix (appendix A) / reads a gnu-style word that begins with a prefix option of several letters	check::command_schema::reads_a_gnu_style_word_that_begins_with_a_prefix_option_of_several
+unit	Language.Lask.CommandSchema / options with prefix (appendix A) / reads a gnu-style word as the prefix option of several letters even where its first letter is an option	check::command_schema::reads_a_gnu_style_word_as_the_prefix_option_of_several_letters_even
+unit	Language.Lask.CommandSchema / subcommands (appendix A) / selects a subcommand by the first positional argument	check::command_schema::selects_a_subcommand_by_the_first_positional_argument
+unit	Language.Lask.CommandSchema / subcommands (appendix A) / selects a nested subcommand by its path	check::command_schema::selects_a_nested_subcommand_by_its_path
+unit	Language.Lask.CommandSchema / subcommands (appendix A) / reads the words after a positional argument as arguments, not subcommands	check::command_schema::reads_the_words_after_a_positional_argument_as_arguments_not_subcommands
+unit	Language.Lask.CommandSchema / subcommands (appendix A) / gives a subcommand the global options of its ancestors, and not their own	check::command_schema::gives_a_subcommand_the_global_options_of_its_ancestors_and_not_their_own
+unit	Language.Lask.CommandSchema / subcommands (appendix A) / takes an argument that names no subcommand where the subcommand is optional	check::command_schema::takes_an_argument_that_names_no_subcommand_where_the_subcommand_is
+unit	Language.Lask.CommandSchema / subcommands (appendix A) / ends at the first positional argument where the spec says so	check::command_schema::ends_at_the_first_positional_argument_where_the_spec_says_so
+unit	Language.Lask.CommandSchema / how sure a finding is (appendix A) / is an advisory for an unknown option or subcommand of a spec that is not closed	check::command_schema::is_an_advisory_for_an_unknown_option_or_subcommand_of_a_spec_that_is
+unit	Language.Lask.CommandSchema / how sure a finding is (appendix A) / is an advisory for an ambiguous abbreviation of a spec that is not closed, and an error of a closed one	check::command_schema::is_an_advisory_for_an_ambiguous_abbreviation_of_a_spec_that_is_not
+unit	Language.Lask.CommandSchema / how sure a finding is (appendix A) / is an error for a missing value, whatever the spec says	check::command_schema::is_an_error_for_a_missing_value_whatever_the_spec_says
+unit	Language.Lask.CommandSchema / abbreviations (appendix A) / reads a unique prefix of a long name where the spec allows it	check::command_schema::reads_a_unique_prefix_of_a_long_name_where_the_spec_allows_it
+unit	Language.Lask.CommandSchema / abbreviations (appendix A) / rejects a prefix of several	check::command_schema::rejects_a_prefix_of_several
+unit	Language.Lask.CommandSchema / abbreviations (appendix A) / reads none by default	check::command_schema::reads_none_by_default
+unit	Language.Lask.CommandSchema / abbreviations (appendix A) / inherits the setting of the parent	check::command_schema::inherits_the_setting_of_the_parent
+unit	Language.Lask.Core.Lint / Language.Lask.Core.Lint / finds nothing in any example program the elaborator accepts	check::lint::finds_nothing_in_any_example_program_the_elaborator_accepts
+unit	Language.Lask.Core.Lint / Language.Lask.Core.Lint / reports an unbound local, a missing declaration, a missing built-in and arity errors	check::lint::reports_an_unbound_local_a_missing_declaration_a_missing_built_in_and_arity_errors
 unit	Language.Lask.Corpus / test/unit/corpus / holds cases	corpus::finds the cases
 unit	Language.Lask.Corpus / test/unit/corpus / commands/hole-placement.lask	corpus::commands/hole-placement.lask
 unit	Language.Lask.Corpus / test/unit/corpus / commands/misspelt-beside-declared.lask	corpus::commands/misspelt-beside-declared.lask
@@ -954,6 +1051,408 @@ unit	Language.Lask.Doc / parseDoc / reads @return and @hidden	syntax::doc::reads
 unit	Language.Lask.Doc / parseDoc / is not hidden without the tag	syntax::doc::is_not_hidden_without_the_tag
 unit	Language.Lask.Doc / parseDoc / carries an unknown tag through into the description	syntax::doc::carries_an_unknown_tag_through_into_the_description
 unit	Language.Lask.Doc / parseDoc / yields an empty doc for empty text	syntax::doc::yields_an_empty_doc_for_empty_text
+unit	Language.Lask.Elaborate / literal inference (spec 4.3) / infers numbers	check::elaborate::infers_numbers
+unit	Language.Lask.Elaborate / literal inference (spec 4.3) / infers booleans	check::elaborate::infers_booleans
+unit	Language.Lask.Elaborate / literal inference (spec 4.3) / infers homogeneous arrays	check::elaborate::infers_homogeneous_arrays
+unit	Language.Lask.Elaborate / literal inference (spec 4.3) / widens mixed arrays to Any	check::elaborate::widens_mixed_arrays_to_any
+unit	Language.Lask.Elaborate / literal inference (spec 4.3) / types empty arrays as Array<Any> without expectation	check::elaborate::types_empty_arrays_as_array_any_without_expectation
+unit	Language.Lask.Elaborate / literal inference (spec 4.3) / infers records from object literals	check::elaborate::infers_records_from_object_literals
+unit	Language.Lask.Elaborate / literal inference (spec 4.3) / types object literals as Map under a Map expectation	check::elaborate::types_object_literals_as_map_under_a_map_expectation
+unit	Language.Lask.Elaborate / literal inference (spec 4.3) / rejects map values not conforming to the expectation	check::elaborate::rejects_map_values_not_conforming_to_the_expectation
+unit	Language.Lask.Elaborate / literal inference (spec 4.3) / checks array elements against the expected element type	check::elaborate::checks_array_elements_against_the_expected_element_type
+unit	Language.Lask.Elaborate / literal inference (spec 4.3) / rejects records with missing expected fields	check::elaborate::rejects_records_with_missing_expected_fields
+unit	Language.Lask.Elaborate / declarations and calls (spec 4.3, 7.5) / types annotated functions	check::elaborate::types_annotated_functions
+unit	Language.Lask.Elaborate / declarations and calls (spec 4.3, 7.5) / makes an unconstrained unannotated parameter a type parameter	check::elaborate::makes_an_unconstrained_unannotated_parameter_a_type_parameter
+unit	Language.Lask.Elaborate / declarations and calls (spec 4.3, 7.5) / infers keyword parameter types from defaults	check::elaborate::infers_keyword_parameter_types_from_defaults
+unit	Language.Lask.Elaborate / declarations and calls (spec 4.3, 7.5) / accepts keyword calls and defaults	check::elaborate::accepts_keyword_calls_and_defaults
+unit	Language.Lask.Elaborate / declarations and calls (spec 4.3, 7.5) / rejects unknown keyword arguments	check::elaborate::rejects_unknown_keyword_arguments
+unit	Language.Lask.Elaborate / declarations and calls (spec 4.3, 7.5) / rejects binding positional parameters by keyword	check::elaborate::rejects_binding_positional_parameters_by_keyword
+unit	Language.Lask.Elaborate / declarations and calls (spec 4.3, 7.5) / rejects duplicate keyword arguments	check::elaborate::rejects_duplicate_keyword_arguments
+unit	Language.Lask.Elaborate / declarations and calls (spec 4.3, 7.5) / accepts a call that gives a required keyword parameter	check::elaborate::accepts_a_call_that_gives_a_required_keyword_parameter
+unit	Language.Lask.Elaborate / declarations and calls (spec 4.3, 7.5) / types an unannotated required keyword parameter as Any	check::elaborate::types_an_unannotated_required_keyword_parameter_as_any
+unit	Language.Lask.Elaborate / declarations and calls (spec 4.3, 7.5) / rejects a call that leaves out a required keyword parameter	check::elaborate::rejects_a_call_that_leaves_out_a_required_keyword_parameter
+unit	Language.Lask.Elaborate / declarations and calls (spec 4.3, 7.5) / rejects a pipe into a function with a required keyword parameter	check::elaborate::rejects_a_pipe_into_a_function_with_a_required_keyword_parameter
+unit	Language.Lask.Elaborate / declarations and calls (spec 4.3, 7.5) / rejects a function with a required keyword parameter as a value	check::elaborate::rejects_a_function_with_a_required_keyword_parameter_as_a_value
+unit	Language.Lask.Elaborate / declarations and calls (spec 4.3, 7.5) / rejects a lambda with a required keyword parameter as a value	check::elaborate::rejects_a_lambda_with_a_required_keyword_parameter_as_a_value
+unit	Language.Lask.Elaborate / declarations and calls (spec 4.3, 7.5) / accepts calling a lambda with a required keyword parameter directly	check::elaborate::accepts_calling_a_lambda_with_a_required_keyword_parameter_directly
+unit	Language.Lask.Elaborate / declarations and calls (spec 4.3, 7.5) / accepts a recursive call that gives a required keyword parameter	check::elaborate::accepts_a_recursive_call_that_gives_a_required_keyword_parameter
+unit	Language.Lask.Elaborate / declarations and calls (spec 4.3, 7.5) / rejects a recursive call that leaves out a required keyword parameter	check::elaborate::rejects_a_recursive_call_that_leaves_out_a_required_keyword_parameter
+unit	Language.Lask.Elaborate / declarations and calls (spec 4.3, 7.5) / accepts a recursive call that gives a keyword parameter with a default	check::elaborate::accepts_a_recursive_call_that_gives_a_keyword_parameter_with_a_default
+unit	Language.Lask.Elaborate / declarations and calls (spec 4.3, 7.5) / accepts one through another declaration of the cycle	check::elaborate::accepts_one_through_another_declaration_of_the_cycle
+unit	Language.Lask.Elaborate / declarations and calls (spec 4.3, 7.5) / accepts one in a binding of a lambda	check::elaborate::accepts_one_in_a_binding_of_a_lambda
+unit	Language.Lask.Elaborate / declarations and calls (spec 4.3, 7.5) / rejects missing positional arguments	check::elaborate::rejects_missing_positional_arguments
+unit	Language.Lask.Elaborate / declarations and calls (spec 4.3, 7.5) / rejects excess arguments without variadic	check::elaborate::rejects_excess_arguments_without_variadic
+unit	Language.Lask.Elaborate / declarations and calls (spec 4.3, 7.5) / collects variadic arguments	check::elaborate::collects_variadic_arguments
+unit	Language.Lask.Elaborate / declarations and calls (spec 4.3, 7.5) / gives variadic functions an array parameter type	check::elaborate::gives_variadic_functions_an_array_parameter_type
+unit	Language.Lask.Elaborate / declarations and calls (spec 4.3, 7.5) / function values take the packed array positionally	check::elaborate::function_values_take_the_packed_array_positionally
+unit	Language.Lask.Elaborate / declarations and calls (spec 4.3, 7.5) / rejects keyword arguments through function values	check::elaborate::rejects_keyword_arguments_through_function_values
+unit	Language.Lask.Elaborate / declarations and calls (spec 4.3, 7.5) / rejects argument type mismatches	check::elaborate::rejects_argument_type_mismatches
+unit	Language.Lask.Elaborate / declarations and calls (spec 4.3, 7.5) / rejects calling non-functions	check::elaborate::rejects_calling_non_functions
+unit	Language.Lask.Elaborate / declarations and calls (spec 4.3, 7.5) / supports recursion with a return annotation	check::elaborate::supports_recursion_with_a_return_annotation
+unit	Language.Lask.Elaborate / declarations and calls (spec 4.3, 7.5) / rejects recursion without a return annotation	check::elaborate::rejects_recursion_without_a_return_annotation
+unit	Language.Lask.Elaborate / inference of parameter types (spec 4.3) / takes the type a parameter is used at	check::elaborate::takes_the_type_a_parameter_is_used_at
+unit	Language.Lask.Elaborate / inference of parameter types (spec 4.3) / takes the greatest type every use conforms to	check::elaborate::takes_the_greatest_type_every_use_conforms_to
+unit	Language.Lask.Elaborate / inference of parameter types (spec 4.3) / rejects uses no one type conforms to, asking for an annotation	check::elaborate::rejects_uses_no_one_type_conforms_to_asking_for_an_annotation
+unit	Language.Lask.Elaborate / inference of parameter types (spec 4.3) / gives a parameter the shape a generic use needs	check::elaborate::gives_a_parameter_the_shape_a_generic_use_needs
+unit	Language.Lask.Elaborate / inference of parameter types (spec 4.3) / makes a parameter used at no type a type parameter	check::elaborate::makes_a_parameter_used_at_no_type_a_type_parameter
+unit	Language.Lask.Elaborate / inference of parameter types (spec 4.3) / instantiates an inferred type parameter at each call	check::elaborate::instantiates_an_inferred_type_parameter_at_each_call
+unit	Language.Lask.Elaborate / inference of parameter types (spec 4.3) / bounds an inferred type parameter by what its uses need	check::elaborate::bounds_an_inferred_type_parameter_by_what_its_uses_need
+unit	Language.Lask.Elaborate / inference of parameter types (spec 4.3) / keeps the stronger of two bounds one entails	check::elaborate::keeps_the_stronger_of_two_bounds_one_entails
+unit	Language.Lask.Elaborate / inference of parameter types (spec 4.3) / joins two bounds neither entails with + (spec 4.2)	check::elaborate::joins_two_bounds_neither_entails_with
+unit	Language.Lask.Elaborate / inference of parameter types (spec 4.3) / takes the type of the values a parameter is joined with, when used at none	check::elaborate::takes_the_type_of_the_values_a_parameter_is_joined_with_when_used_at
+unit	Language.Lask.Elaborate / inference of parameter types (spec 4.3) / takes a comparison with a value as a use at its type	check::elaborate::takes_a_comparison_with_a_value_as_a_use_at_its_type
+unit	Language.Lask.Elaborate / inference of parameter types (spec 4.3) / uses the scrutinee of a case at the type of its value heads	check::elaborate::uses_the_scrutinee_of_a_case_at_the_type_of_its_value_heads
+unit	Language.Lask.Elaborate / inference of parameter types (spec 4.3) / takes the scrutinee of a case with type heads as Any	check::elaborate::takes_the_scrutinee_of_a_case_with_type_heads_as_any
+unit	Language.Lask.Elaborate / inference of parameter types (spec 4.3) / asks for an annotation where the body cannot tell the whole type	check::elaborate::asks_for_an_annotation_where_the_body_cannot_tell_the_whole_type
+unit	Language.Lask.Elaborate / inference of parameter types (spec 4.3) / types a !! parameter as String or String | Null	check::elaborate::types_a_parameter_as_string_or_string_null
+unit	Language.Lask.Elaborate / inference of parameter types (spec 4.3) / infers variadic and required keyword parameters	check::elaborate::infers_variadic_and_required_keyword_parameters
+unit	Language.Lask.Elaborate / inference of parameter types (spec 4.3) / does not let a call decide the type	check::elaborate::does_not_let_a_call_decide_the_type
+unit	Language.Lask.Elaborate / inference of parameter types (spec 4.3) / lets an annotation win over inference	check::elaborate::lets_an_annotation_win_over_inference
+unit	Language.Lask.Elaborate / inference of parameter types (spec 4.3) / checks a recursive call against the inferred types, without making it a use	check::elaborate::checks_a_recursive_call_against_the_inferred_types_without_making_it_a
+unit	Language.Lask.Elaborate / inference of parameter types (spec 4.3) / rejects a cycle of calls through another unannotated declaration	check::elaborate::rejects_a_cycle_of_calls_through_another_unannotated_declaration
+unit	Language.Lask.Elaborate / inference of parameter types (spec 4.3) / infers the parameters of a lambda bound to a name, generically	check::elaborate::infers_the_parameters_of_a_lambda_bound_to_a_name_generically
+unit	Language.Lask.Elaborate / inference of parameter types (spec 4.3) / makes an unconstrained parameter of an unbound lambda Any	check::elaborate::makes_an_unconstrained_parameter_of_an_unbound_lambda_any
+unit	Language.Lask.Elaborate / inference of parameter types (spec 4.3) / names inferred type parameters apart from written ones and aliases	check::elaborate::names_inferred_type_parameters_apart_from_written_ones_and_aliases
+unit	Language.Lask.Elaborate / builtin polymorphism (spec 4.4) / instantiates map per call	check::elaborate::instantiates_map_per_call
+unit	Language.Lask.Elaborate / builtin polymorphism (spec 4.4) / adopts lambda parameter types from instantiation	check::elaborate::adopts_lambda_parameter_types_from_instantiation
+unit	Language.Lask.Elaborate / builtin polymorphism (spec 4.4) / instantiates reduce	check::elaborate::instantiates_reduce
+unit	Language.Lask.Elaborate / builtin polymorphism (spec 4.4) / instantiates from an annotation when referenced as a value	check::elaborate::instantiates_from_an_annotation_when_referenced_as_a_value
+unit	Language.Lask.Elaborate / builtin polymorphism (spec 4.4) / rejects unannotated references to polymorphic builtins	check::elaborate::rejects_unannotated_references_to_polymorphic_builtins
+unit	Language.Lask.Elaborate / builtin polymorphism (spec 4.4) / types cast from the expected type	check::elaborate::types_cast_from_the_expected_type
+unit	Language.Lask.Elaborate / builtin polymorphism (spec 4.4) / rejects cast without a contextual type	check::elaborate::rejects_cast_without_a_contextual_type
+unit	Language.Lask.Elaborate / builtin polymorphism (spec 4.4) / rejects cast to non-data types	check::elaborate::rejects_cast_to_non_data_types
+unit	Language.Lask.Elaborate / builtin polymorphism (spec 4.4) / instantiates from a later argument, not only from the left	check::elaborate::instantiates_from_a_later_argument_not_only_from_the_left
+unit	Language.Lask.Elaborate / builtin polymorphism (spec 4.4) / lets fail stand in an argument a sibling determines (spec 15.7)	check::elaborate::lets_fail_stand_in_an_argument_a_sibling_determines
+unit	Language.Lask.Elaborate / builtin polymorphism (spec 4.4) / refuses an Any argument in a polymorphic position (spec 4.4)	check::elaborate::refuses_an_any_argument_in_a_polymorphic_position
+unit	Language.Lask.Elaborate / builtin polymorphism (spec 4.4) / takes the same value once it has been cast (spec 15.8)	check::elaborate::takes_the_same_value_once_it_has_been_cast
+unit	Language.Lask.Elaborate / builtin polymorphism (spec 4.4) / keeps taking Any where Any is what the position requires	check::elaborate::keeps_taking_any_where_any_is_what_the_position_requires
+unit	Language.Lask.Elaborate / builtin polymorphism (spec 4.4) / still reports an argument nothing can determine	check::elaborate::still_reports_an_argument_nothing_can_determine
+unit	Language.Lask.Elaborate / lambdas with type parameters (spec 6.1) / makes a top-level binding generic, as a function declaration	check::elaborate::makes_a_top_level_binding_generic_as_a_function_declaration
+unit	Language.Lask.Elaborate / lambdas with type parameters (spec 6.1) / keeps the keyword parameters of a top-level binding	check::elaborate::keeps_the_keyword_parameters_of_a_top_level_binding
+unit	Language.Lask.Elaborate / lambdas with type parameters (spec 6.1) / makes a binding in a block generic, instantiated at each reference	check::elaborate::makes_a_binding_in_a_block_generic_instantiated_at_each_reference
+unit	Language.Lask.Elaborate / lambdas with type parameters (spec 6.1) / adds to the type parameters of the declaration it is in	check::elaborate::adds_to_the_type_parameters_of_the_declaration_it_is_in
+unit	Language.Lask.Elaborate / lambdas with type parameters (spec 6.1) / holds a generic local to its bounds	check::elaborate::holds_a_generic_local_to_its_bounds
+unit	Language.Lask.Elaborate / lambdas with type parameters (spec 6.1) / keeps its type parameters opaque in its body	check::elaborate::keeps_its_type_parameters_opaque_in_its_body
+unit	Language.Lask.Elaborate / lambdas with type parameters (spec 6.1) / needs an expected type to reference a generic local as a value	check::elaborate::needs_an_expected_type_to_reference_a_generic_local_as_a_value
+unit	Language.Lask.Elaborate / lambdas with type parameters (spec 6.1) / rejects one that is not bound to a name	check::elaborate::rejects_one_that_is_not_bound_to_a_name
+unit	Language.Lask.Elaborate / lambdas with type parameters (spec 6.1) / rejects an annotation on a binding of one	check::elaborate::rejects_an_annotation_on_a_binding_of_one
+unit	Language.Lask.Elaborate / lambdas with type parameters (spec 6.1) / rejects a type parameter the enclosing declaration has	check::elaborate::rejects_a_type_parameter_the_enclosing_declaration_has
+unit	Language.Lask.Elaborate / lambdas with type parameters (spec 6.1) / takes positional arguments only for a generic local	check::elaborate::takes_positional_arguments_only_for_a_generic_local
+unit	Language.Lask.Elaborate / recursion through a lambda binding (spec 6.1) / takes the lambda's return type as the binding's	check::elaborate::takes_the_lambdas_return_type_as_the_bindings
+unit	Language.Lask.Elaborate / recursion through a lambda binding (spec 6.1) / still needs a type from somewhere	check::elaborate::still_needs_a_type_from_somewhere
+unit	Language.Lask.Elaborate / user type parameters (spec 4.2, 4.4) / instantiates a declaration per call	check::elaborate::instantiates_a_declaration_per_call
+unit	Language.Lask.Elaborate / user type parameters (spec 4.2, 4.4) / requires the arguments to agree on the instantiation	check::elaborate::requires_the_arguments_to_agree_on_the_instantiation
+unit	Language.Lask.Elaborate / user type parameters (spec 4.2, 4.4) / keeps keyword arguments and variadics (spec 7.5)	check::elaborate::keeps_keyword_arguments_and_variadics
+unit	Language.Lask.Elaborate / user type parameters (spec 4.2, 4.4) / treats a type parameter as opaque in the body (rigidity)	check::elaborate::treats_a_type_parameter_as_opaque_in_the_body_rigidity
+unit	Language.Lask.Elaborate / user type parameters (spec 4.2, 4.4) / gives a bounded type parameter what its bound entails (spec 4.4)	check::elaborate::gives_a_bounded_type_parameter_what_its_bound_entails
+unit	Language.Lask.Elaborate / user type parameters (spec 4.2, 4.4) / holds a use to the bounds of what it uses (spec 4.4)	check::elaborate::holds_a_use_to_the_bounds_of_what_it_uses
+unit	Language.Lask.Elaborate / user type parameters (spec 4.2, 4.4) / holds a reference as a value to the bounds, as a call is (spec 4.4)	check::elaborate::holds_a_reference_as_a_value_to_the_bounds_as_a_call_is
+unit	Language.Lask.Elaborate / user type parameters (spec 4.2, 4.4) / checks the bounds of a type alias where it is applied (spec 4.2)	check::elaborate::checks_the_bounds_of_a_type_alias_where_it_is_applied
+unit	Language.Lask.Elaborate / user type parameters (spec 4.2, 4.4) / rejects a malformed bound	check::elaborate::rejects_a_malformed_bound
+unit	Language.Lask.Elaborate / user type parameters (spec 4.2, 4.4) / lets a type parameter be moved around, which is all it can be	check::elaborate::lets_a_type_parameter_be_moved_around_which_is_all_it_can_be
+unit	Language.Lask.Elaborate / user type parameters (spec 4.2, 4.4) / scopes a type parameter over body annotations (spec 6.5)	check::elaborate::scopes_a_type_parameter_over_body_annotations
+unit	Language.Lask.Elaborate / user type parameters (spec 4.2, 4.4) / instantiates a reference as a value only from the expected type	check::elaborate::instantiates_a_reference_as_a_value_only_from_the_expected_type
+unit	Language.Lask.Elaborate / user type parameters (spec 4.2, 4.4) / rejects a type parameter that collides with an alias	check::elaborate::rejects_a_type_parameter_that_collides_with_an_alias
+unit	Language.Lask.Elaborate / user type parameters (spec 4.2, 4.4) / rejects a type parameter named like a type of the grammar	check::elaborate::rejects_a_type_parameter_named_like_a_type_of_the_grammar
+unit	Language.Lask.Elaborate / user type parameters (spec 4.2, 4.4) / allows a type parameter that appears nowhere	check::elaborate::allows_a_type_parameter_that_appears_nowhere
+unit	Language.Lask.Elaborate / user type parameters (spec 4.2, 4.4) / checks a default against the rigid parameter (spec 6.1)	check::elaborate::checks_a_default_against_the_rigid_parameter
+unit	Language.Lask.Elaborate / user type parameters (spec 4.2, 4.4) / supports recursion with a return annotation	check::elaborate::user_type_parameters_supports_recursion_with_a_return_annotation
+unit	Language.Lask.Elaborate / optional record fields (spec 4.2) / lets a literal omit an optional key and no other	check::elaborate::lets_a_literal_omit_an_optional_key_and_no_other
+unit	Language.Lask.Elaborate / optional record fields (spec 4.2) / keeps the key question and the value question apart	check::elaborate::keeps_the_key_question_and_the_value_question_apart
+unit	Language.Lask.Elaborate / optional record fields (spec 4.2) / reads an optional field as T | Null (spec 6.8)	check::elaborate::reads_an_optional_field_as_t_null
+unit	Language.Lask.Elaborate / optional record fields (spec 4.2) / makes optionality part of the type (spec 4.4)	check::elaborate::makes_optionality_part_of_the_type
+unit	Language.Lask.Elaborate / optional record fields (spec 4.2) / never infers an optional field	check::elaborate::never_infers_an_optional_field
+unit	Language.Lask.Elaborate / optional record fields (spec 4.2) / renders the marker on the key	check::elaborate::renders_the_marker_on_the_key
+unit	Language.Lask.Elaborate / parameterised type aliases (spec 4.2) / expands by substituting the type arguments	check::elaborate::expands_by_substituting_the_type_arguments
+unit	Language.Lask.Elaborate / parameterised type aliases (spec 4.2) / gives a name to an optional	check::elaborate::gives_a_name_to_an_optional
+unit	Language.Lask.Elaborate / parameterised type aliases (spec 4.2) / requires the argument count to match	check::elaborate::requires_the_argument_count_to_match
+unit	Language.Lask.Elaborate / parameterised type aliases (spec 4.2) / checks well-formedness after expansion	check::elaborate::checks_well_formedness_after_expansion
+unit	Language.Lask.Elaborate / parameterised type aliases (spec 4.2) / checks an alias that nothing uses	check::elaborate::checks_an_alias_that_nothing_uses
+unit	Language.Lask.Elaborate / parameterised type aliases (spec 4.2) / accepts a well-formed alias that nothing uses	check::elaborate::accepts_a_well_formed_alias_that_nothing_uses
+unit	Language.Lask.Elaborate / parameterised type aliases (spec 4.2) / checks an alias of an imported module that nothing uses	check::elaborate::checks_an_alias_of_an_imported_module_that_nothing_uses
+unit	Language.Lask.Elaborate / unused async handles (spec 6.3, 14.2) / reports a discarded handle	check::elaborate::reports_a_discarded_handle
+unit	Language.Lask.Elaborate / unused async handles (spec 6.3, 14.2) / reports a handle bound to a name nothing refers to	check::elaborate::reports_a_handle_bound_to_a_name_nothing_refers_to
+unit	Language.Lask.Elaborate / unused async handles (spec 6.3, 14.2) / reports the handles of a discarded for over an async body	check::elaborate::reports_the_handles_of_a_discarded_for_over_an_async_body
+unit	Language.Lask.Elaborate / unused async handles (spec 6.3, 14.2) / reports a discarded call that returns a handle	check::elaborate::reports_a_discarded_call_that_returns_a_handle
+unit	Language.Lask.Elaborate / unused async handles (spec 6.3, 14.2) / is only advice: the program stays valid	check::elaborate::is_only_advice_the_program_stays_valid
+unit	Language.Lask.Elaborate / unused async handles (spec 6.3, 14.2) / does not report a handle that is awaited, consumed, passed on or returned	check::elaborate::does_not_report_a_handle_that_is_awaited_consumed_passed_on_or_returned
+unit	Language.Lask.Elaborate / operators (spec 6.2) / types arithmetic as Number	check::elaborate::types_arithmetic_as_number
+unit	Language.Lask.Elaborate / operators (spec 6.2) / rejects string operands of +	check::elaborate::rejects_string_operands_of
+unit	Language.Lask.Elaborate / operators (spec 6.2) / types comparisons as Bool	check::elaborate::types_comparisons_as_bool
+unit	Language.Lask.Elaborate / operators (spec 6.2) / orders strings as well as numbers	check::elaborate::orders_strings_as_well_as_numbers
+unit	Language.Lask.Elaborate / operators (spec 6.2) / orders only one orderable type	check::elaborate::orders_only_one_orderable_type
+unit	Language.Lask.Elaborate / operators (spec 6.2) / gives an operand that needs an expected type the other's	check::elaborate::gives_an_operand_that_needs_an_expected_type_the_others
+unit	Language.Lask.Elaborate / operators (spec 6.2) / infers an ordered parameter from the other operand	check::elaborate::infers_an_ordered_parameter_from_the_other_operand
+unit	Language.Lask.Elaborate / operators (spec 6.2) / types unary minus as Number	check::elaborate::types_unary_minus_as_number
+unit	Language.Lask.Elaborate / operators (spec 6.2) / requires equal comparable types for ==	check::elaborate::requires_equal_comparable_types_for
+unit	Language.Lask.Elaborate / operators (spec 6.2) / rejects == on functions	check::elaborate::rejects_on_functions
+unit	Language.Lask.Elaborate / operators (spec 6.2) / allows == on environments	check::elaborate::allows_on_environments
+unit	Language.Lask.Elaborate / operators (spec 6.2) / types pipes as application	check::elaborate::types_pipes_as_application
+unit	Language.Lask.Elaborate / operators (spec 6.2) / types composition	check::elaborate::types_composition
+unit	Language.Lask.Elaborate / operators (spec 6.2) / composes a function that takes more than the first returns (spec 6.2, 4.4)	check::elaborate::composes_a_function_that_takes_more_than_the_first_returns
+unit	Language.Lask.Elaborate / operators (spec 6.2) / composed functions are callable	check::elaborate::composed_functions_are_callable
+unit	Language.Lask.Elaborate / control structures (spec 6.4, 6.5) / requires Bool conditions	check::elaborate::requires_bool_conditions
+unit	Language.Lask.Elaborate / control structures (spec 6.4, 6.5) / requires matching branch types	check::elaborate::requires_matching_branch_types
+unit	Language.Lask.Elaborate / control structures (spec 6.4, 6.5) / types a conditional as its branches (spec 6.2)	check::elaborate::types_a_conditional_as_its_branches
+unit	Language.Lask.Elaborate / control structures (spec 6.4, 6.5) / requires a Bool condition in a conditional	check::elaborate::requires_a_bool_condition_in_a_conditional
+unit	Language.Lask.Elaborate / control structures (spec 6.4, 6.5) / requires matching branch types in a conditional	check::elaborate::requires_matching_branch_types_in_a_conditional
+unit	Language.Lask.Elaborate / control structures (spec 6.4, 6.5) / propagates an expected union into both branches of a conditional	check::elaborate::propagates_an_expected_union_into_both_branches_of_a_conditional
+unit	Language.Lask.Elaborate / control structures (spec 6.4, 6.5) / lets a context-typed branch of a conditional take the other's type	check::elaborate::lets_a_context_typed_branch_of_a_conditional_take_the_others_type
+unit	Language.Lask.Elaborate / control structures (spec 6.4, 6.5) / types for over arrays as map	check::elaborate::types_for_over_arrays_as_map
+unit	Language.Lask.Elaborate / control structures (spec 6.4, 6.5) / types Void-bodied for as for_each	check::elaborate::types_void_bodied_for_as_for_each
+unit	Language.Lask.Elaborate / control structures (spec 6.4, 6.5) / types do blocks by the last statement	check::elaborate::types_do_blocks_by_the_last_statement
+unit	Language.Lask.Elaborate / control structures (spec 6.4, 6.5) / types empty blocks as Void	check::elaborate::types_empty_blocks_as_void
+unit	Language.Lask.Elaborate / union types (spec 4.2, 4.4) / reduces a union to its canonical form	check::elaborate::reduces_a_union_to_its_canonical_form
+unit	Language.Lask.Elaborate / union types (spec 4.2, 4.4) / accepts a member where the union is required	check::elaborate::accepts_a_member_where_the_union_is_required
+unit	Language.Lask.Elaborate / union types (spec 4.2, 4.4) / rejects the union where a member is required	check::elaborate::rejects_the_union_where_a_member_is_required
+unit	Language.Lask.Elaborate / union types (spec 4.2, 4.4) / lets a container of narrower elements stand where wider ones are wanted (spec 4.4)	check::elaborate::lets_a_container_of_narrower_elements_stand_where_wider_ones_are_wanted
+unit	Language.Lask.Elaborate / union types (spec 4.2, 4.4) / widens the field types of a record, and keeps its fields (spec 4.4)	check::elaborate::widens_the_field_types_of_a_record_and_keeps_its_fields
+unit	Language.Lask.Elaborate / union types (spec 4.2, 4.4) / lets a function that takes more or returns less stand in (spec 4.4)	check::elaborate::lets_a_function_that_takes_more_or_returns_less_stand_in
+unit	Language.Lask.Elaborate / union types (spec 4.2, 4.4) / does not let a Void result stand for a value (spec 4.4)	check::elaborate::does_not_let_a_void_result_stand_for_a_value
+unit	Language.Lask.Elaborate / union types (spec 4.2, 4.4) / lets a function argument take more than its variable (spec 4.4)	check::elaborate::lets_a_function_argument_take_more_than_its_variable
+unit	Language.Lask.Elaborate / union types (spec 4.2, 4.4) / keeps the variable at what the other arguments say, not at the wider (spec 4.4)	check::elaborate::keeps_the_variable_at_what_the_other_arguments_say_not_at_the_wider
+unit	Language.Lask.Elaborate / union types (spec 4.2, 4.4) / does not depend on whether the function argument comes first (spec 4.4)	check::elaborate::does_not_depend_on_whether_the_function_argument_comes_first
+unit	Language.Lask.Elaborate / union types (spec 4.2, 4.4) / takes the greatest type the function arguments all take, where nothing else says (spec 4.4)	check::elaborate::takes_the_greatest_type_the_function_arguments_all_take_where_nothing
+unit	Language.Lask.Elaborate / union types (spec 4.2, 4.4) / still matches value arguments exactly (spec 4.4)	check::elaborate::still_matches_value_arguments_exactly
+unit	Language.Lask.Elaborate / union types (spec 4.2, 4.4) / types branches of conforming types at the wider, in either order (spec 4.3)	check::elaborate::types_branches_of_conforming_types_at_the_wider_in_either_order
+unit	Language.Lask.Elaborate / union types (spec 4.2, 4.4) / lifts the union through a constructor, and not the other way (spec 4.4)	check::elaborate::lifts_the_union_through_a_constructor_and_not_the_other_way
+unit	Language.Lask.Elaborate / union types (spec 4.2, 4.4) / checks a literal element-wise against a union element type	check::elaborate::checks_a_literal_element_wise_against_a_union_element_type
+unit	Language.Lask.Elaborate / union types (spec 4.2, 4.4) / checks an object literal against the one record or map member of a union (spec 4.3)	check::elaborate::checks_an_object_literal_against_the_one_record_or_map_member_of_a_union
+unit	Language.Lask.Elaborate / union types (spec 4.2, 4.4) / infers an object literal against a union with no single object member	check::elaborate::infers_an_object_literal_against_a_union_with_no_single_object_member
+unit	Language.Lask.Elaborate / union types (spec 4.2, 4.4) / propagates an expected union into both branches of an if (spec 4.3)	check::elaborate::propagates_an_expected_union_into_both_branches_of_an_if
+unit	Language.Lask.Elaborate / union types (spec 4.2, 4.4) / still refuses to infer a union from differing branches	check::elaborate::still_refuses_to_infer_a_union_from_differing_branches
+unit	Language.Lask.Elaborate / union types (spec 4.2, 4.4) / compares a union with one of its members (spec 6.2)	check::elaborate::compares_a_union_with_one_of_its_members
+unit	Language.Lask.Elaborate / union types (spec 4.2, 4.4) / refuses to interpolate a union that may be absent (spec 6.6)	check::elaborate::refuses_to_interpolate_a_union_that_may_be_absent
+unit	Language.Lask.Elaborate / union types (spec 4.2, 4.4) / refuses to_string of a union that may be absent (spec 15.3)	check::elaborate::refuses_to_string_of_a_union_that_may_be_absent
+unit	Language.Lask.Elaborate / union types (spec 4.2, 4.4) / interpolates a union all of whose members are stringifiable	check::elaborate::interpolates_a_union_all_of_whose_members_are_stringifiable
+unit	Language.Lask.Elaborate / union types (spec 4.2, 4.4) / rejects a member that is not a data type (spec 4.2)	check::elaborate::rejects_a_member_that_is_not_a_data_type
+unit	Language.Lask.Elaborate / union types (spec 4.2, 4.4) / determines a union from the expected type (spec 4.4)	check::elaborate::determines_a_union_from_the_expected_type
+unit	Language.Lask.Elaborate / union types (spec 4.2, 4.4) / accepts a mixed variadic where the union is written down	check::elaborate::accepts_a_mixed_variadic_where_the_union_is_written_down
+unit	Language.Lask.Elaborate / union types (spec 4.2, 4.4) / casts to a union (spec 15.8)	check::elaborate::casts_to_a_union
+unit	Language.Lask.Elaborate / union types (spec 4.2, 4.4) / instantiates a union return type from an argument (spec 4.4)	check::elaborate::instantiates_a_union_return_type_from_an_argument
+unit	Language.Lask.Elaborate / union types (spec 4.2, 4.4) / rejects an instantiation whose result would be ill-formed	check::elaborate::rejects_an_instantiation_whose_result_would_be_ill_formed
+unit	Language.Lask.Elaborate / case expressions (spec 6.4) / types a case by its arm bodies	check::elaborate::types_a_case_by_its_arm_bodies
+unit	Language.Lask.Elaborate / case expressions (spec 6.4) / types the condition form by its arm bodies	check::elaborate::types_the_condition_form_by_its_arm_bodies
+unit	Language.Lask.Elaborate / case expressions (spec 6.4) / requires an else arm	check::elaborate::requires_an_else_arm
+unit	Language.Lask.Elaborate / case expressions (spec 6.4) / requires the else arm to be last	check::elaborate::requires_the_else_arm_to_be_last
+unit	Language.Lask.Elaborate / case expressions (spec 6.4) / requires arm heads to have the scrutinee type	check::elaborate::requires_arm_heads_to_have_the_scrutinee_type
+unit	Language.Lask.Elaborate / case expressions (spec 6.4) / requires the condition form's heads to be Bool	check::elaborate::requires_the_condition_forms_heads_to_be_bool
+unit	Language.Lask.Elaborate / case expressions (spec 6.4) / requires the arm bodies to agree	check::elaborate::requires_the_arm_bodies_to_agree
+unit	Language.Lask.Elaborate / case expressions (spec 6.4) / rejects a scrutinee that cannot be compared (spec 6.2)	check::elaborate::rejects_a_scrutinee_that_cannot_be_compared
+unit	Language.Lask.Elaborate / case expressions (spec 6.4) / rejects a literal head an earlier arm already matches	check::elaborate::rejects_a_literal_head_an_earlier_arm_already_matches
+unit	Language.Lask.Elaborate / case expressions (spec 6.4) / allows equal heads that are not literals	check::elaborate::allows_equal_heads_that_are_not_literals
+unit	Language.Lask.Elaborate / case expressions (spec 6.4) / takes the arm type from any arm that infers on its own (spec 15.7)	check::elaborate::takes_the_arm_type_from_any_arm_that_infers_on_its_own
+unit	Language.Lask.Elaborate / case expressions (spec 6.4) / checks every arm against an expected type	check::elaborate::checks_every_arm_against_an_expected_type
+unit	Language.Lask.Elaborate / case expressions (spec 6.4) / narrows a union scrutinee in each arm (spec 6.4)	check::elaborate::narrows_a_union_scrutinee_in_each_arm
+unit	Language.Lask.Elaborate / case expressions (spec 6.4) / narrows the else arm by subtracting the matched members	check::elaborate::narrows_the_else_arm_by_subtracting_the_matched_members
+unit	Language.Lask.Elaborate / case expressions (spec 6.4) / subtracts Null for a null value head too	check::elaborate::subtracts_null_for_a_null_value_head_too
+unit	Language.Lask.Elaborate / case expressions (spec 6.4) / does not subtract for a value head that does not exhaust its member	check::elaborate::does_not_subtract_for_a_value_head_that_does_not_exhaust_its_member
+unit	Language.Lask.Elaborate / case expressions (spec 6.4) / does not narrow a scrutinee that is not a plain name	check::elaborate::does_not_narrow_a_scrutinee_that_is_not_a_plain_name
+unit	Language.Lask.Elaborate / case expressions (spec 6.4) / keeps the narrowing inside the arm	check::elaborate::keeps_the_narrowing_inside_the_arm
+unit	Language.Lask.Elaborate / case expressions (spec 6.4) / dispatches on the type of an Any scrutinee (spec 4.4, 6.4)	check::elaborate::dispatches_on_the_type_of_an_any_scrutinee
+unit	Language.Lask.Elaborate / case expressions (spec 6.4) / leaves an Any scrutinee Any in the else arm	check::elaborate::leaves_an_any_scrutinee_any_in_the_else_arm
+unit	Language.Lask.Elaborate / case expressions (spec 6.4) / rejects a type head that is not a member of the union	check::elaborate::rejects_a_type_head_that_is_not_a_member_of_the_union
+unit	Language.Lask.Elaborate / case expressions (spec 6.4) / rejects a type head on a scrutinee that is neither a union nor Any	check::elaborate::rejects_a_type_head_on_a_scrutinee_that_is_neither_a_union_nor_any
+unit	Language.Lask.Elaborate / case expressions (spec 6.4) / rejects a type head that is not a data type	check::elaborate::rejects_a_type_head_that_is_not_a_data_type
+unit	Language.Lask.Elaborate / case expressions (spec 6.4) / rejects a type head in the condition form	check::elaborate::rejects_a_type_head_in_the_condition_form
+unit	Language.Lask.Elaborate / case expressions (spec 6.4) / rejects a type head an earlier arm already matches	check::elaborate::rejects_a_type_head_an_earlier_arm_already_matches
+unit	Language.Lask.Elaborate / case expressions (spec 6.4) / does not require a comparable scrutinee when every head is a type	check::elaborate::does_not_require_a_comparable_scrutinee_when_every_head_is_a_type
+unit	Language.Lask.Elaborate / local binding annotations (spec 6.5) / takes the annotation as the declared type	check::elaborate::takes_the_annotation_as_the_declared_type
+unit	Language.Lask.Elaborate / local binding annotations (spec 6.5) / checks the right-hand side against the annotation	check::elaborate::checks_the_right_hand_side_against_the_annotation
+unit	Language.Lask.Elaborate / local binding annotations (spec 6.5) / gives an expected type to an expression that needs one (spec 15.8)	check::elaborate::gives_an_expected_type_to_an_expression_that_needs_one
+unit	Language.Lask.Elaborate / local binding annotations (spec 6.5) / gives a union to a binding whose right-hand side does not determine it	check::elaborate::gives_a_union_to_a_binding_whose_right_hand_side_does_not_determine_it
+unit	Language.Lask.Elaborate / local binding annotations (spec 6.5) / checks an annotated last statement against what the block owes	check::elaborate::checks_an_annotated_last_statement_against_what_the_block_owes
+unit	Language.Lask.Elaborate / local binding annotations (spec 6.5) / rejects a Void annotation (spec 4.2)	check::elaborate::rejects_a_void_annotation
+unit	Language.Lask.Elaborate / local binding annotations (spec 6.5) / keeps the !! rule on the declared type (spec 6.10)	check::elaborate::keeps_the_rule_on_the_declared_type
+unit	Language.Lask.Elaborate / local binding annotations (spec 6.5) / resolves a named type in the annotation	check::elaborate::resolves_a_named_type_in_the_annotation
+unit	Language.Lask.Elaborate / if without else (spec 6.4) / types it as the block's type or Null	check::elaborate::types_it_as_the_blocks_type_or_null
+unit	Language.Lask.Elaborate / if without else (spec 6.4) / keeps a block that already admits Null as it is	check::elaborate::keeps_a_block_that_already_admits_null_as_it_is
+unit	Language.Lask.Elaborate / if without else (spec 6.4) / types it as Void for a Void block	check::elaborate::types_it_as_void_for_a_void_block
+unit	Language.Lask.Elaborate / if without else (spec 6.4) / checks the block against an expected type that admits Null	check::elaborate::checks_the_block_against_an_expected_type_that_admits_null
+unit	Language.Lask.Elaborate / if without else (spec 6.4) / rejects an expected type that does not admit Null	check::elaborate::rejects_an_expected_type_that_does_not_admit_null
+unit	Language.Lask.Elaborate / if without else (spec 6.4) / ends a Void function	check::elaborate::ends_a_void_function
+unit	Language.Lask.Elaborate / if without else (spec 6.4) / lets a context-typed block stand as a statement	check::elaborate::lets_a_context_typed_block_stand_as_a_statement
+unit	Language.Lask.Elaborate / if without else (spec 6.4) / accepts a block of any type when the value is discarded	check::elaborate::accepts_a_block_of_any_type_when_the_value_is_discarded
+unit	Language.Lask.Elaborate / if without else (spec 6.4) / rejects a block that is not a data type where the value is used	check::elaborate::rejects_a_block_that_is_not_a_data_type_where_the_value_is_used
+unit	Language.Lask.Elaborate / if without else (spec 6.4) / still requires a Bool condition	check::elaborate::still_requires_a_bool_condition
+unit	Language.Lask.Elaborate / if without else (spec 6.4) / leaves no return to write (spec 6.5)	check::elaborate::leaves_no_return_to_write
+unit	Language.Lask.Elaborate / if without else (spec 6.4) / is typed as the if with else { null } it is sugar for (spec 4.3)	check::elaborate::is_typed_as_the_if_with_else_null_it_is_sugar_for
+unit	Language.Lask.Elaborate / join with Null (spec 4.3) / joins an if whose else is null	check::elaborate::joins_an_if_whose_else_is_null
+unit	Language.Lask.Elaborate / join with Null (spec 4.3) / joins an if whose then is null	check::elaborate::joins_an_if_whose_then_is_null
+unit	Language.Lask.Elaborate / join with Null (spec 4.3) / joins a conditional expression (spec 6.2)	check::elaborate::joins_a_conditional_expression
+unit	Language.Lask.Elaborate / join with Null (spec 4.3) / joins the arms of a case, wherever the null arm is (spec 6.4)	check::elaborate::joins_the_arms_of_a_case_wherever_the_null_arm_is
+unit	Language.Lask.Elaborate / join with Null (spec 4.3) / joins the body and the catch block of a try (spec 6.9)	check::elaborate::joins_the_body_and_the_catch_block_of_a_try
+unit	Language.Lask.Elaborate / join with Null (spec 4.3) / keeps a type that already admits Null	check::elaborate::keeps_a_type_that_already_admits_null
+unit	Language.Lask.Elaborate / join with Null (spec 4.3) / is absorbed by Any	check::elaborate::is_absorbed_by_any
+unit	Language.Lask.Elaborate / join with Null (spec 4.3) / types branches that are all null as Null	check::elaborate::types_branches_that_are_all_null_as_null
+unit	Language.Lask.Elaborate / join with Null (spec 4.3) / still lets a context-typed branch take the type of the others	check::elaborate::still_lets_a_context_typed_branch_take_the_type_of_the_others
+unit	Language.Lask.Elaborate / join with Null (spec 4.3) / rejects branches whose types differ otherwise	check::elaborate::rejects_branches_whose_types_differ_otherwise
+unit	Language.Lask.Elaborate / join with Null (spec 4.3) / rejects a join whose other branch is not a data type	check::elaborate::rejects_a_join_whose_other_branch_is_not_a_data_type
+unit	Language.Lask.Elaborate / join with Null (spec 4.3) / accepts any branch type when the value is discarded	check::elaborate::accepts_any_branch_type_when_the_value_is_discarded
+unit	Language.Lask.Elaborate / join with Null (spec 4.3) / still requires discarded branches to agree otherwise	check::elaborate::still_requires_discarded_branches_to_agree_otherwise
+unit	Language.Lask.Elaborate / join with Null (spec 4.3) / plays no part under an expected type	check::elaborate::plays_no_part_under_an_expected_type
+unit	Language.Lask.Elaborate / join with Null (spec 4.3) / gives a union that has to be narrowed before use	check::elaborate::gives_a_union_that_has_to_be_narrowed_before_use
+unit	Language.Lask.Elaborate / accessors (spec 6.8) / types record field access	check::elaborate::types_record_field_access
+unit	Language.Lask.Elaborate / accessors (spec 6.8) / rejects unknown record fields	check::elaborate::rejects_unknown_record_fields
+unit	Language.Lask.Elaborate / accessors (spec 6.8) / rejects dot access on maps	check::elaborate::rejects_dot_access_on_maps
+unit	Language.Lask.Elaborate / accessors (spec 6.8) / types record access via string-literal index	check::elaborate::types_record_access_via_string_literal_index
+unit	Language.Lask.Elaborate / accessors (spec 6.8) / rejects non-literal record indexes	check::elaborate::rejects_non_literal_record_indexes
+unit	Language.Lask.Elaborate / accessors (spec 6.8) / types array indexing	check::elaborate::types_array_indexing
+unit	Language.Lask.Elaborate / accessors (spec 6.8) / requires Number indexes for arrays (spec 6.8)	check::elaborate::requires_number_indexes_for_arrays
+unit	Language.Lask.Elaborate / accessors (spec 6.8) / requires String indexes for maps (spec 6.8)	check::elaborate::requires_string_indexes_for_maps
+unit	Language.Lask.Elaborate / accessors (spec 6.8) / keeps a mismatch inside an index expression a mismatch	check::elaborate::keeps_a_mismatch_inside_an_index_expression_a_mismatch
+unit	Language.Lask.Elaborate / accessors (spec 6.8) / types map indexing	check::elaborate::types_map_indexing
+unit	Language.Lask.Elaborate / commands and environments (spec 6.6, 6.7) / types $ as String	check::elaborate::types_as_string
+unit	Language.Lask.Elaborate / commands and environments (spec 6.6, 6.7) / types $*[#local] as CommandResult	check::elaborate::types_local_as_commandresult
+unit	Language.Lask.Elaborate / commands and environments (spec 6.6, 6.7) / accepts Environment-typed command environments	check::elaborate::accepts_environment_typed_command_environments
+unit	Language.Lask.Elaborate / commands and environments (spec 6.6, 6.7) / rejects non-Environment command environments	check::elaborate::rejects_non_environment_command_environments
+unit	Language.Lask.Elaborate / commands and environments (spec 6.6, 6.7) / accepts environment constructors	check::elaborate::accepts_environment_constructors
+unit	Language.Lask.Elaborate / commands and environments (spec 6.6, 6.7) / rejects the removed #docker(...) form	check::elaborate::rejects_the_removed_docker_form
+unit	Language.Lask.Elaborate / commands and environments (spec 6.6, 6.7) / reads #docker as the image docker	check::elaborate::reads_docker_as_the_image_docker
+unit	Language.Lask.Elaborate / commands and environments (spec 6.6, 6.7) / rejects unknown docker options	check::elaborate::rejects_unknown_docker_options
+unit	Language.Lask.Elaborate / commands and environments (spec 6.6, 6.7) / rejects positional arguments to a head	check::elaborate::rejects_positional_arguments_to_a_head
+unit	Language.Lask.Elaborate / commands and environments (spec 6.6, 6.7) / rejects an argument list on #local	check::elaborate::rejects_an_argument_list_on_local
+unit	Language.Lask.Elaborate / commands and environments (spec 6.6, 6.7) / accepts a recipe head with its image options	check::elaborate::accepts_a_recipe_head_with_its_image_options
+unit	Language.Lask.Elaborate / commands and environments (spec 6.6, 6.7) / rejects recipe options on a registry reference	check::elaborate::rejects_recipe_options_on_a_registry_reference
+unit	Language.Lask.Elaborate / commands and environments (spec 6.6, 6.7) / types #head{...} and runnable(...) as Runnable	check::elaborate::types_head_and_runnable_as_runnable
+unit	Language.Lask.Elaborate / commands and environments (spec 6.6, 6.7) / lets an Environment stand where a Runnable is expected	check::elaborate::lets_an_environment_stand_where_a_runnable_is_expected
+unit	Language.Lask.Elaborate / commands and environments (spec 6.6, 6.7) / takes an Environment only, so options are given once	check::elaborate::takes_an_environment_only_so_options_are_given_once
+unit	Language.Lask.Elaborate / commands and environments (spec 6.6, 6.7) / rejects run options in a head's parentheses	check::elaborate::rejects_run_options_in_a_heads_parentheses
+unit	Language.Lask.Elaborate / commands and environments (spec 6.6, 6.7) / accepts base_mount and base_access, as a mode or a table (spec 10.2)	check::elaborate::accepts_base_mount_and_base_access_as_a_mode_or_a_table
+unit	Language.Lask.Elaborate / commands and environments (spec 6.6, 6.7) / rejects a base_mount that is not an absolute, normalized path inside the container's own tree	check::elaborate::rejects_a_base_mount_that_is_not_an_absolute_normalized_path_inside_the
+unit	Language.Lask.Elaborate / commands and environments (spec 6.6, 6.7) / rejects a base_access that gives no mode, or a table without "." or with a path outside the base directory	check::elaborate::rejects_a_base_access_that_gives_no_mode_or_a_table_without_or_with_a
+unit	Language.Lask.Elaborate / commands and environments (spec 6.6, 6.7) / rejects a base_mount given with base_access "none", which mounts nothing	check::elaborate::rejects_a_base_mount_given_with_base_access_none_which_mounts_nothing
+unit	Language.Lask.Elaborate / commands and environments (spec 6.6, 6.7) / rejects image options given to runnable	check::elaborate::rejects_image_options_given_to_runnable
+unit	Language.Lask.Elaborate / commands and environments (spec 6.6, 6.7) / rejects a positional run option	check::elaborate::rejects_a_positional_run_option
+unit	Language.Lask.Elaborate / commands and environments (spec 6.6, 6.7) / rejects run options on #local	check::elaborate::rejects_run_options_on_local
+unit	Language.Lask.Elaborate / commands and environments (spec 6.6, 6.7) / no longer calls an environment value	check::elaborate::no_longer_calls_an_environment_value
+unit	Language.Lask.Elaborate / commands and environments (spec 6.6, 6.7) / accepts a literal platform on a head	check::elaborate::accepts_a_literal_platform_on_a_head
+unit	Language.Lask.Elaborate / commands and environments (spec 6.6, 6.7) / rejects a platform that is not a literal	check::elaborate::rejects_a_platform_that_is_not_a_literal
+unit	Language.Lask.Elaborate / commands and environments (spec 6.6, 6.7) / rejects a build argument that is not a literal	check::elaborate::rejects_a_build_argument_that_is_not_a_literal
+unit	Language.Lask.Elaborate / commands and environments (spec 6.6, 6.7) / accepts a registry reference without a tag	check::elaborate::accepts_a_registry_reference_without_a_tag
+unit	Language.Lask.Elaborate / commands and environments (spec 6.6, 6.7) / rejects giving both an image reference and a recipe	check::elaborate::rejects_giving_both_an_image_reference_and_a_recipe
+unit	Language.Lask.Elaborate / commands and environments (spec 6.6, 6.7) / rejects a recipe path escaping the module tree	check::elaborate::rejects_a_recipe_path_escaping_the_module_tree
+unit	Language.Lask.Elaborate / commands and environments (spec 6.6, 6.7) / rejects a non-literal context	check::elaborate::rejects_a_non_literal_context
+unit	Language.Lask.Elaborate / commands and environments (spec 6.6, 6.7) / accepts the container options of 10.2	check::elaborate::accepts_the_container_options_of_10_2
+unit	Language.Lask.Elaborate / commands and environments (spec 6.6, 6.7) / accepts null for a container option, and in the elements of a list or table	check::elaborate::accepts_null_for_a_container_option_and_in_the_elements_of_a_list_or
+unit	Language.Lask.Elaborate / commands and environments (spec 6.6, 6.7) / accepts a list or table of strings that is not a literal	check::elaborate::accepts_a_list_or_table_of_strings_that_is_not_a_literal
+unit	Language.Lask.Elaborate / commands and environments (spec 6.6, 6.7) / still rejects a list of anything but strings	check::elaborate::still_rejects_a_list_of_anything_but_strings
+unit	Language.Lask.Elaborate / commands and environments (spec 6.6, 6.7) / accepts build arguments on a recipe	check::elaborate::accepts_build_arguments_on_a_recipe
+unit	Language.Lask.Elaborate / commands and environments (spec 6.6, 6.7) / rejects build arguments that are not literals, since they decide the image	check::elaborate::rejects_build_arguments_that_are_not_literals_since_they_decide_the
+unit	Language.Lask.Elaborate / commands and environments (spec 6.6, 6.7) / accepts the inputs of a recipe	check::elaborate::accepts_the_inputs_of_a_recipe
+unit	Language.Lask.Elaborate / commands and environments (spec 6.6, 6.7) / rejects inputs that are not literals, or that lead out of the context	check::elaborate::rejects_inputs_that_are_not_literals_or_that_lead_out_of_the_context
+unit	Language.Lask.Elaborate / commands and environments (spec 6.6, 6.7) / rejects inputs on a registry reference	check::elaborate::rejects_inputs_on_a_registry_reference
+unit	Language.Lask.Elaborate / commands and environments (spec 6.6, 6.7) / rejects build arguments on a registry reference	check::elaborate::rejects_build_arguments_on_a_registry_reference
+unit	Language.Lask.Elaborate / commands and environments (spec 6.6, 6.7) / rejects a container option of the wrong type	check::elaborate::rejects_a_container_option_of_the_wrong_type
+unit	Language.Lask.Elaborate / commands and environments (spec 6.6, 6.7) / rejects interpolating non-stringifiable values	check::elaborate::rejects_interpolating_non_stringifiable_values
+unit	Language.Lask.Elaborate / command imports and exports (spec ch. 5) / dispatches an imported command word	check::elaborate::dispatches_an_imported_command_word
+unit	Language.Lask.Elaborate / command imports and exports (spec ch. 5) / keeps the words of one imported declaration on one environment	check::elaborate::keeps_the_words_of_one_imported_declaration_on_one_environment
+unit	Language.Lask.Elaborate / command imports and exports (spec ch. 5) / brings in only the words it names	check::elaborate::brings_in_only_the_words_it_names
+unit	Language.Lask.Elaborate / command imports and exports (spec ch. 5) / brings in no command word through a namespace import	check::elaborate::brings_in_no_command_word_through_a_namespace_import
+unit	Language.Lask.Elaborate / command imports and exports (spec ch. 5) / rejects a word the module does not export	check::elaborate::rejects_a_word_the_module_does_not_export
+unit	Language.Lask.Elaborate / command imports and exports (spec ch. 5) / does not export a word the module itself imported	check::elaborate::does_not_export_a_word_the_module_itself_imported
+unit	Language.Lask.Elaborate / command imports and exports (spec ch. 5) / passes a word on through a re-export	check::elaborate::passes_a_word_on_through_a_re_export
+unit	Language.Lask.Elaborate / command imports and exports (spec ch. 5) / treats one declaration reached along two paths as one	check::elaborate::treats_one_declaration_reached_along_two_paths_as_one
+unit	Language.Lask.Elaborate / command imports and exports (spec ch. 5) / rejects a word both declared and imported	check::elaborate::rejects_a_word_both_declared_and_imported
+unit	Language.Lask.Elaborate / command imports and exports (spec ch. 5) / names an environment through a namespace member	check::elaborate::names_an_environment_through_a_namespace_member
+unit	Language.Lask.Elaborate / command imports and exports (spec ch. 5) / names an environment through a call into another module	check::elaborate::names_an_environment_through_a_call_into_another_module
+unit	Language.Lask.Elaborate / namespace members that a module re-exports (spec 5, 7.2) / calls a re-exported function, keyword arguments included	check::elaborate::calls_a_re_exported_function_keyword_arguments_included
+unit	Language.Lask.Elaborate / namespace members that a module re-exports (spec 5, 7.2) / reads a re-exported value	check::elaborate::reads_a_re_exported_value
+unit	Language.Lask.Elaborate / namespace members that a module re-exports (spec 5, 7.2) / follows a chain of re-exports	check::elaborate::follows_a_chain_of_re_exports
+unit	Language.Lask.Elaborate / namespace members that a module re-exports (spec 5, 7.2) / follows a re-export that renames	check::elaborate::follows_a_re_export_that_renames
+unit	Language.Lask.Elaborate / namespace members that a module re-exports (spec 5, 7.2) / names a re-exported type through the namespace	check::elaborate::names_a_re_exported_type_through_the_namespace
+unit	Language.Lask.Elaborate / namespace members that a module re-exports (spec 5, 7.2) / backs a command declaration with a re-exported function	check::elaborate::backs_a_command_declaration_with_a_re_exported_function
+unit	Language.Lask.Elaborate / namespace members that a module re-exports (spec 5, 7.2) / still rejects a name the module does not publish	check::elaborate::still_rejects_a_name_the_module_does_not_publish
+unit	Language.Lask.Elaborate / async and errors (spec 6.3, 6.9) / types async as AsyncHandle	check::elaborate::types_async_as_asynchandle
+unit	Language.Lask.Elaborate / async and errors (spec 6.3, 6.9) / types await as the resolved type	check::elaborate::types_await_as_the_resolved_type
+unit	Language.Lask.Elaborate / async and errors (spec 6.3, 6.9) / rejects await on non-handles	check::elaborate::rejects_await_on_non_handles
+unit	Language.Lask.Elaborate / async and errors (spec 6.3, 6.9) / types spawn and all	check::elaborate::types_spawn_and_all
+unit	Language.Lask.Elaborate / async and errors (spec 6.3, 6.9) / types try/catch with matching branches	check::elaborate::types_try_catch_with_matching_branches
+unit	Language.Lask.Elaborate / async and errors (spec 6.3, 6.9) / gives catch variables the Error type	check::elaborate::gives_catch_variables_the_error_type
+unit	Language.Lask.Elaborate / async and errors (spec 6.3, 6.9) / rejects mismatched catch types	check::elaborate::rejects_mismatched_catch_types
+unit	Language.Lask.Elaborate / async and errors (spec 6.3, 6.9) / types try/finally by the body	check::elaborate::types_try_finally_by_the_body
+unit	Language.Lask.Elaborate / command declarations and dispatch (spec ch. 5, 10.9) / takes the environment from the command word	check::elaborate::takes_the_environment_from_the_command_word
+unit	Language.Lask.Elaborate / command declarations and dispatch (spec ch. 5, 10.9) / accepts a top-level binding of an environment expression	check::elaborate::accepts_a_top_level_binding_of_an_environment_expression
+unit	Language.Lask.Elaborate / command declarations and dispatch (spec ch. 5, 10.9) / lets neutral words stand alongside a declared command	check::elaborate::lets_neutral_words_stand_alongside_a_declared_command
+unit	Language.Lask.Elaborate / command declarations and dispatch (spec ch. 5, 10.9) / skips assignment words before the command word	check::elaborate::skips_assignment_words_before_the_command_word
+unit	Language.Lask.Elaborate / command declarations and dispatch (spec ch. 5, 10.9) / rejects a command string that names no declared command	check::elaborate::rejects_a_command_string_that_names_no_declared_command
+unit	Language.Lask.Elaborate / command declarations and dispatch (spec ch. 5, 10.9) / rejects a bare command with no declarations at all	check::elaborate::rejects_a_bare_command_with_no_declarations_at_all
+unit	Language.Lask.Elaborate / command declarations and dispatch (spec ch. 5, 10.9) / rejects a command word that cannot be determined statically	check::elaborate::rejects_a_command_word_that_cannot_be_determined_statically
+unit	Language.Lask.Elaborate / command declarations and dispatch (spec ch. 5, 10.9) / rejects a command string that could not be segmented	check::elaborate::rejects_a_command_string_that_could_not_be_segmented
+unit	Language.Lask.Elaborate / command declarations and dispatch (spec ch. 5, 10.9) / rejects two different environments in one command string	check::elaborate::rejects_two_different_environments_in_one_command_string
+unit	Language.Lask.Elaborate / command declarations and dispatch (spec ch. 5, 10.9) / treats #local as an environment like any other	check::elaborate::treats_local_as_an_environment_like_any_other
+unit	Language.Lask.Elaborate / command declarations and dispatch (spec ch. 5, 10.9) / does not conflict when two declarations name the same environment	check::elaborate::does_not_conflict_when_two_declarations_name_the_same_environment
+unit	Language.Lask.Elaborate / command declarations and dispatch (spec ch. 5, 10.9) / does not conflict when the same options are written in a different order	check::elaborate::does_not_conflict_when_the_same_options_are_written_in_a_different_order
+unit	Language.Lask.Elaborate / command declarations and dispatch (spec ch. 5, 10.9) / accepts an environment whose options are literal lists and tables	check::elaborate::accepts_an_environment_whose_options_are_literal_lists_and_tables
+unit	Language.Lask.Elaborate / command declarations and dispatch (spec ch. 5, 10.9) / accepts an environment computed from other values	check::elaborate::accepts_an_environment_computed_from_other_values
+unit	Language.Lask.Elaborate / command declarations and dispatch (spec ch. 5, 10.9) / accepts an environment produced by a call	check::elaborate::accepts_an_environment_produced_by_a_call
+unit	Language.Lask.Elaborate / command declarations and dispatch (spec ch. 5, 10.9) / accepts an environment that reads a variable of the process	check::elaborate::accepts_an_environment_that_reads_a_variable_of_the_process
+unit	Language.Lask.Elaborate / command declarations and dispatch (spec ch. 5, 10.9) / rejects an environment that can run a command	check::elaborate::rejects_an_environment_that_can_run_a_command
+unit	Language.Lask.Elaborate / command declarations and dispatch (spec ch. 5, 10.9) / rejects an environment that reads the standard input	check::elaborate::rejects_an_environment_that_reads_the_standard_input
+unit	Language.Lask.Elaborate / command declarations and dispatch (spec ch. 5, 10.9) / rejects an environment that waits (spec 15.7)	check::elaborate::rejects_an_environment_that_waits
+unit	Language.Lask.Elaborate / command declarations and dispatch (spec ch. 5, 10.9) / rejects an environment that touches the filesystem	check::elaborate::rejects_an_environment_that_touches_the_filesystem
+unit	Language.Lask.Elaborate / command declarations and dispatch (spec ch. 5, 10.9) / rejects an environment that dispatches a command of its own module	check::elaborate::rejects_an_environment_that_dispatches_a_command_of_its_own_module
+unit	Language.Lask.Elaborate / command declarations and dispatch (spec ch. 5, 10.9) / rejects an environment that is not an Environment	check::elaborate::rejects_an_environment_that_is_not_an_environment
+unit	Language.Lask.Elaborate / command declarations and dispatch (spec ch. 5, 10.9) / leaves an explicit environment specification alone	check::elaborate::leaves_an_explicit_environment_specification_alone
+unit	Language.Lask.Elaborate / command declarations and dispatch (spec ch. 5, 10.9) / agrees on two declarations naming one binding	check::elaborate::agrees_on_two_declarations_naming_one_binding
+unit	Language.Lask.Elaborate / command declarations and dispatch (spec ch. 5, 10.9) / agrees on the words of one declaration whose environment is a call	check::elaborate::agrees_on_the_words_of_one_declaration_whose_environment_is_a_call
+unit	Language.Lask.Elaborate / command declarations and dispatch (spec ch. 5, 10.9) / does not take two calls for one environment	check::elaborate::does_not_take_two_calls_for_one_environment
+unit	Language.Lask.Elaborate / command declarations and dispatch (spec ch. 5, 10.9) / rejects the command words without braces, saying how to write them	check::elaborate::rejects_the_command_words_without_braces_saying_how_to_write_them
+unit	Language.Lask.Elaborate / command declarations and dispatch (spec ch. 5, 10.9) / rejects a name that could never be a command word	check::elaborate::rejects_a_name_that_could_never_be_a_command_word
+unit	Language.Lask.Elaborate / command declarations and dispatch (spec ch. 5, 10.9) / rejects a duplicate command word	check::elaborate::rejects_a_duplicate_command_word
+unit	Language.Lask.Elaborate / shell syntax of a command string (spec 6.6) / rejects a region left open, whatever gives the environment	check::elaborate::rejects_a_region_left_open_whatever_gives_the_environment
+unit	Language.Lask.Elaborate / shell syntax of a command string (spec 6.6) / rejects an operator with no command on one side	check::elaborate::rejects_an_operator_with_no_command_on_one_side
+unit	Language.Lask.Elaborate / shell syntax of a command string (spec 6.6) / rejects a redirection with no target, an unmatched ')' and an empty group	check::elaborate::rejects_a_redirection_with_no_target_an_unmatched_and_an_empty_group
+unit	Language.Lask.Elaborate / shell syntax of a command string (spec 6.6) / accepts what it cannot read past	check::elaborate::accepts_what_it_cannot_read_past
+unit	Language.Lask.Elaborate / shell syntax of a command string (spec 6.6) / accepts an escaped hole as one word	check::elaborate::accepts_an_escaped_hole_as_one_word
+unit	Language.Lask.Elaborate / command schemas (spec ch. 5) / accepts invocations the schema describes	check::elaborate::accepts_invocations_the_schema_describes
+unit	Language.Lask.Elaborate / command schemas (spec ch. 5) / rejects an unknown option or subcommand of a closed schema	check::elaborate::rejects_an_unknown_option_or_subcommand_of_a_closed_schema
+unit	Language.Lask.Elaborate / command schemas (spec ch. 5) / rejects a missing value, a value where none is taken, and a value not listed	check::elaborate::rejects_a_missing_value_a_value_where_none_is_taken_and_a_value_not
+unit	Language.Lask.Elaborate / command schemas (spec ch. 5) / reads the gnu style: clusters, long names and attached values	check::elaborate::reads_the_gnu_style_clusters_long_names_and_attached_values
+unit	Language.Lask.Elaborate / command schemas (spec ch. 5) / leaves what follows an option with stops to the program it names	check::elaborate::leaves_what_follows_an_option_with_stops_to_the_program_it_names
+unit	Language.Lask.Elaborate / command schemas (spec ch. 5) / reads an abbreviated long option where the spec allows it	check::elaborate::reads_an_abbreviated_long_option_where_the_spec_allows_it
+unit	Language.Lask.Elaborate / command schemas (spec ch. 5) / reads an option whose value follows its name in the same word	check::elaborate::reads_an_option_whose_value_follows_its_name_in_the_same_word
+unit	Language.Lask.Elaborate / command schemas (spec ch. 5) / reads a two-dash name of a single-dash program as itself, and otherwise as one dash	check::elaborate::reads_a_two_dash_name_of_a_single_dash_program_as_itself_and_otherwise
+unit	Language.Lask.Elaborate / command schemas (spec ch. 5) / reads a +word as an option named with '+', before the subcommand	check::elaborate::reads_a_word_as_an_option_named_with_before_the_subcommand
+unit	Language.Lask.Elaborate / command schemas (spec ch. 5) / reads a word that names no subcommand as an argument where the subcommand may be omitted	check::elaborate::reads_a_word_that_names_no_subcommand_as_an_argument_where_the
+unit	Language.Lask.Elaborate / command schemas (spec ch. 5) / rejects a prefix option that takes no value	check::elaborate::rejects_a_prefix_option_that_takes_no_value
+unit	Language.Lask.Elaborate / command schemas (spec ch. 5) / stops at what it cannot read	check::elaborate::stops_at_what_it_cannot_read
+unit	Language.Lask.Elaborate / command schemas (spec ch. 5) / checks only commands whose environment dispatch selected	check::elaborate::checks_only_commands_whose_environment_dispatch_selected
+unit	Language.Lask.Elaborate / command schemas (spec ch. 5) / advises instead of rejecting when the schema is not closed	check::elaborate::advises_instead_of_rejecting_when_the_schema_is_not_closed
+unit	Language.Lask.Elaborate / command schemas (spec ch. 5) / carries a schema with an imported command word	check::elaborate::carries_a_schema_with_an_imported_command_word
+unit	Language.Lask.Elaborate / command schemas (spec ch. 5) / takes a schema from a binding in another module	check::elaborate::takes_a_schema_from_a_binding_in_another_module
+unit	Language.Lask.Elaborate / command schemas (spec ch. 5) / rejects a schema that is computed	check::elaborate::rejects_a_schema_that_is_computed
+unit	Language.Lask.Elaborate / command schemas (spec ch. 5) / rejects a schema for a word the declaration does not have	check::elaborate::rejects_a_schema_for_a_word_the_declaration_does_not_have
+unit	Language.Lask.Elaborate / command schemas (spec ch. 5) / rejects what the type of a schema cannot say	check::elaborate::rejects_what_the_type_of_a_schema_cannot_say
+unit	Language.Lask.Elaborate / command schemas (spec ch. 5) / needs a binding of a schema to be annotated, records having no width subtyping	check::elaborate::needs_a_binding_of_a_schema_to_be_annotated_records_having_no_width
+unit	Language.Lask.Elaborate / command schemas (spec ch. 5) / keeps the schema type names for the built-in aliases	check::elaborate::keeps_the_schema_type_names_for_the_built_in_aliases
+unit	Language.Lask.Elaborate / dispatched command words (spec ch. 5) / records the words each declaration dispatches through, with the table they are in	check::elaborate::records_the_words_each_declaration_dispatches_through_with_the_table
+unit	Language.Lask.Elaborate / holes the shell parses (spec 6.6) / types a #!{e} hole as any other hole	check::elaborate::types_a_e_hole_as_any_other_hole
+unit	Language.Lask.Elaborate / holes the shell parses (spec 6.6) / has no function raw	check::elaborate::has_no_function_raw
+unit	Language.Lask.Elaborate / holes the shell parses (spec 6.6) / keeps #!{ an ordinary piece of text outside a command	check::elaborate::keeps_an_ordinary_piece_of_text_outside_a_command
+unit	Language.Lask.Elaborate / namespace re-export (spec 5) / reaches a member through two namespaces, keyword arguments included	check::elaborate::reaches_a_member_through_two_namespaces_keyword_arguments_included
+unit	Language.Lask.Elaborate / namespace re-export (spec 5) / imports a re-exported namespace by name	check::elaborate::imports_a_re_exported_namespace_by_name
+unit	Language.Lask.Elaborate / namespace re-export (spec 5) / uses the namespace in the module that re-exports it	check::elaborate::uses_the_namespace_in_the_module_that_re_exports_it
+unit	Language.Lask.Elaborate / namespace re-export (spec 5) / checks a command against a schema reached through namespaces, ignoring the words it does not declare	check::elaborate::checks_a_command_against_a_schema_reached_through_namespaces_ignoring
+unit	Language.Lask.Elaborate / namespace re-export (spec 5) / still rejects a word a written map gives that the declaration lacks	check::elaborate::still_rejects_a_word_a_written_map_gives_that_the_declaration_lacks
+unit	Language.Lask.Elaborate / namespace re-export (spec 5) / rejects a namespace written as a value, a missing member and a non-public one	check::elaborate::rejects_a_namespace_written_as_a_value_a_missing_member_and_a_non
+unit	Language.Lask.Elaborate / the text of diagnostics (spec 4.3, 14.3) / names a written type parameter as it is written	check::elaborate::names_a_written_type_parameter_as_it_is_written
+unit	Language.Lask.Elaborate / the text of diagnostics (spec 4.3, 14.3) / names an inferred type parameter T, as help shows it	check::elaborate::names_an_inferred_type_parameter_t_as_help_shows_it
+unit	Language.Lask.Elaborate / the text of diagnostics (spec 4.3, 14.3) / writes a union in canonical form (4.2)	check::elaborate::writes_a_union_in_canonical_form_4_2
+unit	Language.Lask.Elaborate / misc / types stdin as String	check::elaborate::types_stdin_as_string
+unit	Language.Lask.Elaborate / misc / rejects Array<Void> annotations	check::elaborate::rejects_array_void_annotations
+unit	Language.Lask.Elaborate / secret bindings (spec 6.10) / accepts !! on String bindings of every kind	check::elaborate::accepts_on_string_bindings_of_every_kind
+unit	Language.Lask.Elaborate / secret bindings (spec 6.10) / leaves the binding's type unchanged (no distinct secret type)	check::elaborate::leaves_the_bindings_type_unchanged_no_distinct_secret_type
+unit	Language.Lask.Elaborate / secret bindings (spec 6.10) / accepts !! on String | Null bindings of every kind (spec 6.10)	check::elaborate::accepts_on_string_null_bindings_of_every_kind
+unit	Language.Lask.Elaborate / secret bindings (spec 6.10) / rejects !! on a union other than String | Null	check::elaborate::rejects_on_a_union_other_than_string_null
+unit	Language.Lask.Elaborate / secret bindings (spec 6.10) / rejects mark_secret of anything outside its bound String | Null	check::elaborate::rejects_mark_secret_of_anything_outside_its_bound_string_null
+unit	Language.Lask.Elaborate / secret bindings (spec 6.10) / rejects !! on a non-String value declaration	check::elaborate::rejects_on_a_non_string_value_declaration
+unit	Language.Lask.Elaborate / secret bindings (spec 6.10) / rejects !! on a non-String inferred bind statement	check::elaborate::rejects_on_a_non_string_inferred_bind_statement
+unit	Language.Lask.Elaborate / secret bindings (spec 6.10) / rejects !! on non-String parameters	check::elaborate::rejects_on_non_string_parameters
+unit	Language.Lask.Elaborate / secret bindings (spec 6.10) / rejects !! on a function-typed binding	check::elaborate::rejects_on_a_function_typed_binding
+unit	Language.Lask.Elaborate / secret bindings (spec 6.10) / resolves imported declarations with types	check::elaborate::resolves_imported_declarations_with_types
+unit	Language.Lask.Elaborate / secret bindings (spec 6.10) / namespace member calls check keyword arguments	check::elaborate::namespace_member_calls_check_keyword_arguments
+unit	Language.Lask.Elaborate / secret bindings (spec 6.10) / expands a namespace-qualified type reference (spec 4.2 QualifiedNamedType)	check::elaborate::expands_a_namespace_qualified_type_reference
 unit	Language.Lask.Embed / reification / produces the Core the elaborator produces for the same program, up to spans and bound names	edsl
 unit	Language.Lask.Embed / reification / records the command words the program uses, with their environments	edsl
 unit	Language.Lask.Embed / static analysis / sees every environment a task can reach, including those of commands chosen by run-time output	edsl
@@ -1123,6 +1622,59 @@ unit	Language.Lask.Lexer.Layout / Layout: the where of a refinement (spec 4.7) /
 unit	Language.Lask.Lexer.Layout / Layout: any token list / keeps every token but newlines, in order	syntax::layout::keeps_every_token_but_newlines_in_order
 unit	Language.Lask.Lexer.Layout / Layout: any token list / leaves no newline at either end and none next to another	syntax::layout::leaves_no_newline_at_either_end_and_none_next_to_another
 unit	Language.Lask.Lexer.Layout / Layout: any token list / changes nothing the second time	syntax::layout::changes_nothing_the_second_time
+unit	Language.Lask.Module.Loader / local imports (spec chapter 5) / resolves ./ relative to the importing module	check::loader::resolves_relative_to_the_importing_module
+unit	Language.Lask.Module.Loader / local imports (spec chapter 5) / resolves ../ upwards from the importing module	check::loader::resolves_upwards_from_the_importing_module
+unit	Language.Lask.Module.Loader / local imports (spec chapter 5) / gives ../ and direct paths the same module identity	check::loader::gives_and_direct_paths_the_same_module_identity
+unit	Language.Lask.Module.Loader / external imports (spec chapter 5) / resolves a single-file dependency by name	check::loader::resolves_a_single_file_dependency_by_name
+unit	Language.Lask.Module.Loader / external imports (spec chapter 5) / rejects submodule paths into single-file dependencies	check::loader::rejects_submodule_paths_into_single_file_dependencies
+unit	Language.Lask.Module.Loader / external imports (spec chapter 5) / rejects a path inside a tree dependency (entry module only)	check::loader::rejects_a_path_inside_a_tree_dependency_entry_module_only
+unit	Language.Lask.Module.Loader / external imports (spec chapter 5) / resolves a bare tree name to main.lask (entry-point convention)	check::loader::resolves_a_bare_tree_name_to_main_lask_entry_point_convention
+unit	Language.Lask.Module.Loader / external imports (spec chapter 5) / reports a bare name without main.lask as E-MODULE-UNRESOLVED	check::loader::reports_a_bare_name_without_main_lask_as_e_module_unresolved
+unit	Language.Lask.Module.Loader / external imports (spec chapter 5) / reports undeclared dependency names as E-MODULE-UNRESOLVED	check::loader::reports_undeclared_dependency_names_as_e_module_unresolved
+unit	Language.Lask.Module.Loader / external imports (spec chapter 5) / reports uncached dependencies as E-MODULE-UNRESOLVED (no network)	check::loader::reports_uncached_dependencies_as_e_module_unresolved_no_network
+unit	Language.Lask.Module.Loader / external imports (spec chapter 5) / resolves ./ imports inside an external tree	check::loader::resolves_imports_inside_an_external_tree
+unit	Language.Lask.Module.Loader / external imports (spec chapter 5) / refuses a local import that leaves the dependency's tree	check::loader::refuses_a_local_import_that_leaves_the_dependencys_tree
+unit	Language.Lask.Module.Loader / external imports (spec chapter 5) / refuses a local import from a single-file dependency	check::loader::refuses_a_local_import_from_a_single_file_dependency
+unit	Language.Lask.Module.Loader / external imports (spec chapter 5) / reports a cache entry that does not hold what the lock pins as unresolved	check::loader::reports_a_cache_entry_that_does_not_hold_what_the_lock_pins_as
+unit	Language.Lask.Module.Loader / transitive dependencies (spec chapter 5) / resolves bare imports of an external tree against its own dependency file	check::loader::resolves_bare_imports_of_an_external_tree_against_its_own_dependency
+unit	Language.Lask.Module.Loader / transitive dependencies (spec chapter 5) / does not leak the root scope into external trees	check::loader::does_not_leak_the_root_scope_into_external_trees
+unit	Language.Lask.Module.Loader / transitive dependencies (spec chapter 5) / names the modules of a cycle in the order they import one another	check::loader::names_the_modules_of_a_cycle_in_the_order_they_import_one_another
+unit	Language.Lask.Module.Loader / transitive dependencies (spec chapter 5) / detects cycles inside external trees	check::loader::detects_cycles_inside_external_trees
+unit	Language.Lask.Module.Resolve / module loading / loads a two-module program	check::resolve::loads_a_two_module_program
+unit	Language.Lask.Module.Resolve / module loading / detects circular imports	check::resolve::detects_circular_imports
+unit	Language.Lask.Module.Resolve / module loading / reports unknown import symbols	check::resolve::reports_unknown_import_symbols
+unit	Language.Lask.Module.Resolve / module loading / reports unreadable modules	check::resolve::reports_unreadable_modules
+unit	Language.Lask.Module.Resolve / top-level collisions / rejects duplicate top-level declarations	check::resolve::rejects_duplicate_top_level_declarations
+unit	Language.Lask.Module.Resolve / top-level collisions / allows shadowing core functions (spec 7.2, 7.6)	check::resolve::allows_shadowing_core_functions
+unit	Language.Lask.Module.Resolve / top-level collisions / rejects binding stdin	check::resolve::rejects_binding_stdin
+unit	Language.Lask.Module.Resolve / top-level collisions / allows shadowing plain builtins	check::resolve::allows_shadowing_plain_builtins
+unit	Language.Lask.Module.Resolve / top-level collisions / rejects import names colliding with top-level declarations	check::resolve::rejects_import_names_colliding_with_top_level_declarations
+unit	Language.Lask.Module.Resolve / top-level collisions / rejects redefining builtin type aliases	check::resolve::rejects_redefining_builtin_type_aliases
+unit	Language.Lask.Module.Resolve / top-level collisions / rejects a type alias named like a type of the grammar	check::resolve::rejects_a_type_alias_named_like_a_type_of_the_grammar
+unit	Language.Lask.Module.Resolve / namespace imports / resolves namespace member references	check::resolve::resolves_namespace_member_references
+unit	Language.Lask.Module.Resolve / namespace imports / reports missing namespace members	check::resolve::reports_missing_namespace_members
+unit	Language.Lask.Module.Resolve / namespace imports / local bindings shadow namespaces in accessor position	check::resolve::local_bindings_shadow_namespaces_in_accessor_position
+unit	Language.Lask.Module.Resolve / references and scopes / reports undefined names	check::resolve::reports_undefined_names
+unit	Language.Lask.Module.Resolve / references and scopes / resolves builtins and stdin	check::resolve::resolves_builtins_and_stdin
+unit	Language.Lask.Module.Resolve / references and scopes / does not treat choose as referenceable	check::resolve::does_not_treat_choose_as_referenceable
+unit	Language.Lask.Module.Resolve / references and scopes / allows parameters to shadow top-level names	check::resolve::allows_parameters_to_shadow_top_level_names
+unit	Language.Lask.Module.Resolve / references and scopes / rejects duplicate parameters	check::resolve::rejects_duplicate_parameters
+unit	Language.Lask.Module.Resolve / references and scopes / allows core names as parameters	check::resolve::allows_core_names_as_parameters
+unit	Language.Lask.Module.Resolve / references and scopes / keyword defaults see preceding parameters	check::resolve::keyword_defaults_see_preceding_parameters
+unit	Language.Lask.Module.Resolve / references and scopes / reports use before binding in do blocks	check::resolve::reports_use_before_binding_in_do_blocks
+unit	Language.Lask.Module.Resolve / references and scopes / rejects rebinding in the same do block	check::resolve::rejects_rebinding_in_the_same_do_block
+unit	Language.Lask.Module.Resolve / references and scopes / allows inner blocks to shadow outer bindings	check::resolve::allows_inner_blocks_to_shadow_outer_bindings
+unit	Language.Lask.Module.Resolve / references and scopes / scopes for variables to the body	check::resolve::scopes_for_variables_to_the_body
+unit	Language.Lask.Module.Resolve / references and scopes / scopes catch variables to the handler	check::resolve::scopes_catch_variables_to_the_handler
+unit	Language.Lask.Module.Resolve / types / reports undefined type names	check::resolve::reports_undefined_type_names
+unit	Language.Lask.Module.Resolve / types / resolves builtin type aliases	check::resolve::resolves_builtin_type_aliases
+unit	Language.Lask.Module.Resolve / types / resolves imported type aliases	check::resolve::resolves_imported_type_aliases
+unit	Language.Lask.Module.Resolve / types / rejects recursive type aliases	check::resolve::rejects_recursive_type_aliases
+unit	Language.Lask.Module.Resolve / types / rejects mutually recursive type aliases	check::resolve::rejects_mutually_recursive_type_aliases
+unit	Language.Lask.Module.Resolve / types / resolves namespace-qualified type references	check::resolve::resolves_namespace_qualified_type_references
+unit	Language.Lask.Module.Resolve / types / reports missing namespace type aliases	check::resolve::reports_missing_namespace_type_aliases
+unit	Language.Lask.Module.Resolve / types / reports a qualified type reference through an unbound namespace	check::resolve::reports_a_qualified_type_reference_through_an_unbound_namespace
+unit	Language.Lask.Module.Resolve / types / rejects a qualified reference to an internal type alias	check::resolve::rejects_a_qualified_reference_to_an_internal_type_alias
 unit	Language.Lask.Suggest / edit distance / counts a swapped pair as one edit	syntax::suggest::counts_a_swapped_pair_as_one_edit
 unit	Language.Lask.Suggest / edit distance / counts insertions, deletions and substitutions	syntax::suggest::counts_insertions_deletions_and_substitutions
 unit	Language.Lask.Suggest / choosing candidates (spec 14.3) / keeps candidates within max(1, length / 3)	syntax::suggest::keeps_candidates_within_a_third_of_the_length
