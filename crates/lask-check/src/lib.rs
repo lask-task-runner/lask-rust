@@ -10,6 +10,8 @@ pub mod elaborate;
 pub mod lint;
 pub mod loader;
 pub mod paths;
+pub mod prove;
+pub mod prover;
 pub mod regex;
 pub mod resolve;
 pub mod shell;

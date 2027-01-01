@@ -120,3 +120,33 @@ fn color(s: &str) -> Option<&str> {
         .trim_start_matches(|c: char| c.is_ascii_digit() || c == ';' || c == ':')
         .strip_prefix('m')
 }
+
+/// A string as an interpreted literal of the language writes it (spec
+/// 3): quotes and backslashes escaped, the escapes the language has for a
+/// newline, a return and a tab, `\\u{...}` for any other control
+/// character, and the `#` of a `#{` escaped, so that it does not read as
+/// an interpolation.
+///
+/// ```
+/// use lask_syntax::text::quote_string;
+/// let quoted = quote_string("a\"b\\c\n日\0#{x}");
+/// assert_eq!(quoted, r##""a\"b\\c\n日\u{0}\u{23}{x}""##);
+/// ```
+pub fn quote_string(s: &str) -> String {
+    let mut out = String::from("\"");
+    let mut chars = s.chars().peekable();
+    while let Some(c) = chars.next() {
+        match c {
+            '#' if chars.peek() == Some(&'{') => out.push_str("\\u{23}"),
+            '"' => out.push_str("\\\""),
+            '\\' => out.push_str("\\\\"),
+            '\n' => out.push_str("\\n"),
+            '\r' => out.push_str("\\r"),
+            '\t' => out.push_str("\\t"),
+            '\0'..' ' | '\x7f' => out.push_str(&format!("\\u{{{:x}}}", u32::from(c))),
+            _ => out.push(c),
+        }
+    }
+    out.push('"');
+    out
+}

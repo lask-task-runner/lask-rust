@@ -193,8 +193,10 @@ version = "0.26.0"
 dependencies = [
  "lask-syntax",
  "lask-testing",
+ "lask-z3",
  "num-bigint",
  "num-integer",
+ "num-rational",
  "num-traits",
  "sha2",
 ]
@@ -219,6 +221,10 @@ dependencies = [
  "libtest-mimic",
  "num-bigint",
 ]
+
+[[package]]
+name = "lask-z3"
+version = "0.26.0"
 
 [[package]]
 name = "libc"

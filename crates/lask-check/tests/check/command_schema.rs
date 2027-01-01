@@ -152,7 +152,10 @@ fn ls() -> Schema {
         opt(&["-l"], &[]),
         opt(&["-a", "--all"], &[]),
         opt(&["-w", "--width"], &[("value", text("required"))]),
-        opt(&["--color"], &[("value", text("optional")), ("values", colors)]),
+        opt(
+            &["--color"],
+            &[("value", text("optional")), ("values", colors)],
+        ),
     ];
     valid(schema(spec(&options, &[("closed", flag(true))]), &[]))
 }
@@ -164,15 +167,27 @@ fn go() -> Schema {
     let options = [
         opt(&["-v"], &[]),
         opt(&["-run"], &[("value", text("required"))]),
-        opt(&["-covermode"], &[("value", text("required")), ("values", modes)]),
+        opt(
+            &["-covermode"],
+            &[("value", text("required")), ("values", modes)],
+        ),
     ];
     let root = obj(&[closed(), ("style", text("single-dash"))]);
-    valid(schema(root, &[
-        ("test", spec(&options, &[closed(), ("intermixed", flag(true))])),
-        ("run", obj(&[closed(), ("stop_at_first_positional", flag(true))])),
-        ("mod", obj(&[closed()])),
-        ("mod tidy", spec(&[opt(&["-v"], &[])], &[closed()])),
-    ]))
+    valid(schema(
+        root,
+        &[
+            (
+                "test",
+                spec(&options, &[closed(), ("intermixed", flag(true))]),
+            ),
+            (
+                "run",
+                obj(&[closed(), ("stop_at_first_positional", flag(true))]),
+            ),
+            ("mod", obj(&[closed()])),
+            ("mod tidy", spec(&[opt(&["-v"], &[])], &[closed()])),
+        ],
+    ))
 }
 
 /// java, whose options have a prefix.
@@ -226,26 +241,53 @@ fn has_the_style_gnu_or_single_dash() {
 
 #[test]
 fn has_the_value_none_required_or_optional() {
-    accepted(schema(spec(&[opt(&["-o"], &[("value", text("none"))])], &[]), &[]));
-    rejected_for("value", schema(spec(&[opt(&["-o"], &[("value", text("maybe"))])], &[]), &[]));
+    accepted(schema(
+        spec(&[opt(&["-o"], &[("value", text("none"))])], &[]),
+        &[],
+    ));
+    rejected_for(
+        "value",
+        schema(spec(&[opt(&["-o"], &[("value", text("maybe"))])], &[]), &[]),
+    );
 }
 
 #[test]
 fn gives_an_option_at_least_one_name() {
-    rejected_for("at least one name", schema(spec(&[opt(&[], &[])], &[]), &[]));
+    rejected_for(
+        "at least one name",
+        schema(spec(&[opt(&[], &[])], &[]), &[]),
+    );
 }
 
 #[test]
 fn begins_each_name_with_or_with_when_it_has_prefix() {
-    rejected_for("is not an option name", schema(spec(&[opt(&["v"], &[])], &[]), &[]));
+    rejected_for(
+        "is not an option name",
+        schema(spec(&[opt(&["v"], &[])], &[]), &[]),
+    );
     rejected_for("'+'", schema(spec(&[opt(&["+v"], &[])], &[]), &[]));
-    accepted(schema(spec(&[opt(&["+"], &[("value", text("required")), ("prefix", flag(true))])], &[]), &[]));
+    accepted(schema(
+        spec(
+            &[opt(
+                &["+"],
+                &[("value", text("required")), ("prefix", flag(true))],
+            )],
+            &[],
+        ),
+        &[],
+    ));
 }
 
 #[test]
 fn is_neither_nor_as_a_name() {
-    rejected_for("is not an option name", schema(spec(&[opt(&["-"], &[])], &[]), &[]));
-    rejected_for("is not an option name", schema(spec(&[opt(&["--"], &[])], &[]), &[]));
+    rejected_for(
+        "is not an option name",
+        schema(spec(&[opt(&["-"], &[])], &[]), &[]),
+    );
+    rejected_for(
+        "is not an option name",
+        schema(spec(&[opt(&["--"], &[])], &[]), &[]),
+    );
 }
 
 #[test]
@@ -258,7 +300,13 @@ fn has_no_whitespace_or_quotation_character_in_a_name() {
 
 #[test]
 fn names_no_option_twice_in_one_spec() {
-    rejected_for("given twice", schema(spec(&[opt(&["-v"], &[]), opt(&["-x", "-v"], &[])], &[]), &[]));
+    rejected_for(
+        "given twice",
+        schema(
+            spec(&[opt(&["-v"], &[]), opt(&["-x", "-v"], &[])], &[]),
+            &[],
+        ),
+    );
 }
 
 #[test]
@@ -276,14 +324,44 @@ fn names_no_option_twice_together_with_the_global_options_of_its_ancestors() {
 
 #[test]
 fn lists_at_least_one_value_and_none_for_an_option_that_takes_no_value() {
-    rejected_for("at least one value", schema(spec(&[opt(&["-o"], &[("value", text("required")), ("values", arr(&[]))])], &[]), &[]));
-    rejected_for("takes no value", schema(spec(&[opt(&["-o"], &[("values", arr(&[text("a")]))])], &[]), &[]));
-    accepted(schema(spec(&[opt(&["-o"], &[("value", text("optional")), ("values", arr(&[text("a")]))])], &[]), &[]));
+    rejected_for(
+        "at least one value",
+        schema(
+            spec(
+                &[opt(
+                    &["-o"],
+                    &[("value", text("required")), ("values", arr(&[]))],
+                )],
+                &[],
+            ),
+            &[],
+        ),
+    );
+    rejected_for(
+        "takes no value",
+        schema(
+            spec(&[opt(&["-o"], &[("values", arr(&[text("a")]))])], &[]),
+            &[],
+        ),
+    );
+    accepted(schema(
+        spec(
+            &[opt(
+                &["-o"],
+                &[("value", text("optional")), ("values", arr(&[text("a")]))],
+            )],
+            &[],
+        ),
+        &[],
+    ));
 }
 
 #[test]
 fn gives_an_option_with_prefix_a_value() {
-    rejected_for("prefix", schema(spec(&[opt(&["-W"], &[("prefix", flag(true))])], &[]), &[]));
+    rejected_for(
+        "prefix",
+        schema(spec(&[opt(&["-W"], &[("prefix", flag(true))])], &[]), &[]),
+    );
 }
 
 #[test]
@@ -297,8 +375,14 @@ fn writes_a_subcommand_path_as_words_separated_by_single_spaces_none() {
 
 #[test]
 fn has_the_parent_path_of_a_subcommand_among_the_keys() {
-    rejected_for("needs its parent", schema(obj(&[]), &[("mod tidy", obj(&[]))]));
-    rejected_for("needs its parent 'a b'", schema(obj(&[]), &[("a", obj(&[])), ("a b c", obj(&[]))]));
+    rejected_for(
+        "needs its parent",
+        schema(obj(&[]), &[("mod tidy", obj(&[]))]),
+    );
+    rejected_for(
+        "needs its parent 'a b'",
+        schema(obj(&[]), &[("a", obj(&[])), ("a b c", obj(&[]))]),
+    );
 }
 
 // reading the words (appendix A)
@@ -307,7 +391,15 @@ fn has_the_parent_path_of_a_subcommand_among_the_keys() {
 fn reads_a_value_after_an_option_that_requires_one_whatever_it_is() {
     assert_eq!(findings(&go(), &words("test -run -v")), OK);
     assert_eq!(findings(&go(), &words("test -run --")), OK);
-    reads(&go(), &words("test -run -v"), &[("test", "subcommand test"), ("-run", "option -run in test"), ("-v", "value of -run in test")]);
+    reads(
+        &go(),
+        &words("test -run -v"),
+        &[
+            ("test", "subcommand test"),
+            ("-run", "option -run in test"),
+            ("-v", "value of -run in test"),
+        ],
+    );
 }
 
 #[test]
@@ -315,17 +407,35 @@ fn checks_a_literal_value_against_the_values_listed_and_not_a_value_with_a() {
     assert_eq!(findings(&go(), &words("test -covermode count")), OK);
     assert_eq!(findings(&go(), &words("test -covermode fast")), [true]);
     assert_eq!(findings(&go(), &words("test -covermode=fast")), [true]);
-    assert_eq!(findings(&go(), &[lit("test"), lit("-covermode"), holed("c")]), OK);
+    assert_eq!(
+        findings(&go(), &[lit("test"), lit("-covermode"), holed("c")]),
+        OK
+    );
 }
 
 #[test]
 fn says_which_values_the_option_takes() {
-    assert_eq!(message(&go(), &words("test -covermode fast")), "the option '-covermode' of 'tool test' takes one of 'set', 'count', 'atomic', not 'fast'");
+    assert_eq!(
+        message(&go(), &words("test -covermode fast")),
+        "the option '-covermode' of 'tool test' takes one of 'set', 'count', 'atomic', not 'fast'"
+    );
 }
 
 #[test]
 fn ends_at_an_option_with_stops_once_it_and_its_value_are_read() {
-    let py = valid(schema(spec(&[opt(&["-m"], &[("value", text("required")), ("stops", flag(true))]), opt(&["-u"], &[])], &[("closed", flag(true))]), &[]));
+    let py = valid(schema(
+        spec(
+            &[
+                opt(
+                    &["-m"],
+                    &[("value", text("required")), ("stops", flag(true))],
+                ),
+                opt(&["-u"], &[]),
+            ],
+            &[("closed", flag(true))],
+        ),
+        &[],
+    ));
     assert_eq!(findings(&py, &words("-u -m pytest -k smoke --bogus")), OK);
     assert_eq!(findings(&py, &words("--bogus -m pytest")), [true]);
 }
@@ -363,7 +473,15 @@ fn reads_name_and_name_value_as_a_long_option() {
 
 #[test]
 fn reads_abc_as_single_letter_options_the_first_that_takes_a_value_taking() {
-    reads(&ls(), &words("-law80"), &[("-law80", "option -l"), ("-law80", "option -a"), ("-law80", "option -w")]);
+    reads(
+        &ls(),
+        &words("-law80"),
+        &[
+            ("-law80", "option -l"),
+            ("-law80", "option -a"),
+            ("-law80", "option -w"),
+        ],
+    );
     assert_eq!(findings(&ls(), &words("-lw")), [true]);
     assert_eq!(findings(&ls(), &words("-lx")), [true]);
 }
@@ -378,7 +496,11 @@ fn rejects_value_for_an_option_that_takes_no_value_whatever_the_spec_says() {
 #[test]
 fn takes_an_optional_value_only_after() {
     assert_eq!(findings(&ls(), &words("--color dir")), OK);
-    reads(&ls(), &words("--color dir"), &[("--color", "option --color"), ("dir", "argument")]);
+    reads(
+        &ls(),
+        &words("--color dir"),
+        &[("--color", "option --color"), ("dir", "argument")],
+    );
     assert_eq!(findings(&ls(), &words("--color=always")), [true]);
 }
 
@@ -404,59 +526,147 @@ fn reads_name_and_name_value_as_an_option() {
 #[test]
 fn reads_name_as_name_unless_an_option_has_the_two_dash_name() {
     assert_eq!(findings(&go(), &words("test --run X --v")), OK);
-    let java = valid(schema(spec(&[opt(&["-cp"], &[("value", text("required"))]), opt(&["--class-path"], &[("value", text("required"))])], &[("closed", flag(true)), ("style", text("single-dash"))]), &[]));
-    reads(&java, &words("--class-path a --cp b"), &[("--class-path", "option --class-path"), ("a", "value of --class-path"), ("--cp", "option -cp"), ("b", "value of -cp")]);
+    let java = valid(schema(
+        spec(
+            &[
+                opt(&["-cp"], &[("value", text("required"))]),
+                opt(&["--class-path"], &[("value", text("required"))]),
+            ],
+            &[("closed", flag(true)), ("style", text("single-dash"))],
+        ),
+        &[],
+    ));
+    reads(
+        &java,
+        &words("--class-path a --cp b"),
+        &[
+            ("--class-path", "option --class-path"),
+            ("a", "value of --class-path"),
+            ("--cp", "option -cp"),
+            ("b", "value of -cp"),
+        ],
+    );
 }
 
 #[test]
 fn does_not_intermix_by_default_and_does_where_the_spec_says_so() {
-    let sd = valid(schema(spec(&[opt(&["-v"], &[])], &[("closed", flag(true)), ("style", text("single-dash"))]), &[]));
+    let sd = valid(schema(
+        spec(
+            &[opt(&["-v"], &[])],
+            &[("closed", flag(true)), ("style", text("single-dash"))],
+        ),
+        &[],
+    ));
     assert_eq!(findings(&sd, &words("file -bogus")), OK);
     assert_eq!(findings(&go(), &words("test ./... -bogus")), [true]);
 }
 
 #[test]
 fn inherits_the_style_of_its_parent() {
-    reads(&go(), &words("mod tidy -v"), &[("mod", "subcommand mod"), ("tidy", "subcommand mod tidy"), ("-v", "option -v in mod tidy")]);
+    reads(
+        &go(),
+        &words("mod tidy -v"),
+        &[
+            ("mod", "subcommand mod"),
+            ("tidy", "subcommand mod tidy"),
+            ("-v", "option -v in mod tidy"),
+        ],
+    );
 }
 
 // options with prefix (appendix A)
 
 #[test]
 fn reads_a_word_that_names_no_option_but_begins_with_the_name_of_one() {
-    assert_eq!(findings(&java(), &words("-Dapp.env=prod -Xmx2g -version")), OK);
+    assert_eq!(
+        findings(&java(), &words("-Dapp.env=prod -Xmx2g -version")),
+        OK
+    );
     assert_eq!(findings(&java(), &words("-Ymx2g")), [true]);
 }
 
 #[test]
 fn takes_the_longest_of_several_names_a_word_begins_with() {
-    reads(&java(), &words("-XX:+UseG1GC"), &[("-XX:+UseG1GC", "option -XX:")]);
+    reads(
+        &java(),
+        &words("-XX:+UseG1GC"),
+        &[("-XX:+UseG1GC", "option -XX:")],
+    );
 }
 
 #[test]
 fn prefers_an_option_the_word_names_exactly() {
-    reads(&java(), &words("-version"), &[("-version", "option -version")]);
+    reads(
+        &java(),
+        &words("-version"),
+        &[("-version", "option -version")],
+    );
 }
 
 #[test]
 fn reads_a_word_as_the_option_named_with_and_otherwise_as_an_argument() {
-    let rustup = valid(schema(spec(&[opt(&["+"], &[("value", text("required")), ("prefix", flag(true))])], &[("closed", flag(true))]), &[("show", obj(&[("closed", flag(true))]))]));
-    reads(&rustup, &words("+nightly show"), &[("+nightly", "option +"), ("show", "subcommand show")]);
+    let rustup = valid(schema(
+        spec(
+            &[opt(
+                &["+"],
+                &[("value", text("required")), ("prefix", flag(true))],
+            )],
+            &[("closed", flag(true))],
+        ),
+        &[("show", obj(&[("closed", flag(true))]))],
+    ));
+    reads(
+        &rustup,
+        &words("+nightly show"),
+        &[("+nightly", "option +"), ("show", "subcommand show")],
+    );
     let plain = valid(schema(obj(&[("closed", flag(true))]), &[]));
     reads(&plain, &words("+x"), &[("+x", "argument")]);
 }
 
 #[test]
 fn reads_a_gnu_style_word_that_begins_with_a_prefix_option_of_several() {
-    let cc = valid(schema(spec(&[opt(&["-isystem"], &[("value", text("required")), ("prefix", flag(true))]), opt(&["-c"], &[])], &[("closed", flag(true))]), &[]));
+    let cc = valid(schema(
+        spec(
+            &[
+                opt(
+                    &["-isystem"],
+                    &[("value", text("required")), ("prefix", flag(true))],
+                ),
+                opt(&["-c"], &[]),
+            ],
+            &[("closed", flag(true))],
+        ),
+        &[],
+    ));
     assert_eq!(findings(&cc, &words("-isystem/usr/include -c")), OK);
-    reads(&cc, &words("-isystem/usr/include"), &[("-isystem/usr/include", "option -isystem")]);
+    reads(
+        &cc,
+        &words("-isystem/usr/include"),
+        &[("-isystem/usr/include", "option -isystem")],
+    );
 }
 
 #[test]
 fn reads_a_gnu_style_word_as_the_prefix_option_of_several_letters_even() {
-    let cc = valid(schema(spec(&[opt(&["-isystem"], &[("value", text("required")), ("prefix", flag(true))]), opt(&["-i"], &[])], &[("closed", flag(true))]), &[]));
-    reads(&cc, &words("-isystem/usr/include"), &[("-isystem/usr/include", "option -isystem")]);
+    let cc = valid(schema(
+        spec(
+            &[
+                opt(
+                    &["-isystem"],
+                    &[("value", text("required")), ("prefix", flag(true))],
+                ),
+                opt(&["-i"], &[]),
+            ],
+            &[("closed", flag(true))],
+        ),
+        &[],
+    ));
+    reads(
+        &cc,
+        &words("-isystem/usr/include"),
+        &[("-isystem/usr/include", "option -isystem")],
+    );
     reads(&cc, &words("-i"), &[("-i", "option -i")]);
 }
 
@@ -466,7 +676,10 @@ fn reads_a_gnu_style_word_as_the_prefix_option_of_several_letters_even() {
 fn selects_a_subcommand_by_the_first_positional_argument() {
     assert_eq!(findings(&go(), &words("test -v")), OK);
     assert_eq!(findings(&go(), &words("tset")), [true]);
-    assert_eq!(message(&go(), &words("tset")), "'tool' has no subcommand 'tset'; did you mean 'test'?");
+    assert_eq!(
+        message(&go(), &words("tset")),
+        "'tool' has no subcommand 'tset'; did you mean 'test'?"
+    );
 }
 
 #[test]
@@ -478,14 +691,34 @@ fn selects_a_nested_subcommand_by_its_path() {
 
 #[test]
 fn reads_the_words_after_a_positional_argument_as_arguments_not_subcommands() {
-    let tool = valid(schema(obj(&[("closed", flag(true)), ("subcommand_optional", flag(true))]), &[("a", obj(&[("closed", flag(true))]))]));
-    reads(&tool, &words("x a"), &[("x", "argument"), ("a", "argument")]);
-    reads(&tool, &words("a x"), &[("a", "subcommand a"), ("x", "argument in a")]);
+    let tool = valid(schema(
+        obj(&[("closed", flag(true)), ("subcommand_optional", flag(true))]),
+        &[("a", obj(&[("closed", flag(true))]))],
+    ));
+    reads(
+        &tool,
+        &words("x a"),
+        &[("x", "argument"), ("a", "argument")],
+    );
+    reads(
+        &tool,
+        &words("a x"),
+        &[("a", "subcommand a"), ("x", "argument in a")],
+    );
 }
 
 #[test]
 fn gives_a_subcommand_the_global_options_of_its_ancestors_and_not_their_own() {
-    let tool = valid(schema(spec(&[opt(&["-g"], &[("global", flag(true))]), opt(&["-r"], &[])], &[("closed", flag(true))]), &[("sub", obj(&[("closed", flag(true))])), ("sub deep", obj(&[("closed", flag(true))]))]));
+    let tool = valid(schema(
+        spec(
+            &[opt(&["-g"], &[("global", flag(true))]), opt(&["-r"], &[])],
+            &[("closed", flag(true))],
+        ),
+        &[
+            ("sub", obj(&[("closed", flag(true))])),
+            ("sub deep", obj(&[("closed", flag(true))])),
+        ],
+    ));
     assert_eq!(findings(&tool, &words("sub deep -g")), OK);
     assert_eq!(findings(&tool, &words("sub -r")), [true]);
     assert_eq!(findings(&tool, &words("-r -g sub")), OK);
@@ -493,8 +726,15 @@ fn gives_a_subcommand_the_global_options_of_its_ancestors_and_not_their_own() {
 
 #[test]
 fn takes_an_argument_that_names_no_subcommand_where_the_subcommand_is() {
-    let grype = valid(schema(obj(&[("closed", flag(true)), ("subcommand_optional", flag(true))]), &[("db", obj(&[("closed", flag(true))]))]));
-    reads(&grype, &words("alpine:3.20"), &[("alpine:3.20", "argument")]);
+    let grype = valid(schema(
+        obj(&[("closed", flag(true)), ("subcommand_optional", flag(true))]),
+        &[("db", obj(&[("closed", flag(true))]))],
+    ));
+    reads(
+        &grype,
+        &words("alpine:3.20"),
+        &[("alpine:3.20", "argument")],
+    );
     reads(&grype, &words("db"), &[("db", "subcommand db")]);
 }
 
@@ -514,7 +754,13 @@ fn is_an_advisory_for_an_unknown_option_or_subcommand_of_a_spec_that_is() {
 #[test]
 fn is_an_advisory_for_an_ambiguous_abbreviation_of_a_spec_that_is_not() {
     assert_eq!(findings(&open(), &words("--d")), [false]);
-    let closed = valid(schema(spec(&[opt(&["--dry-run"], &[]), opt(&["--debug"], &[])], &[("abbreviations", flag(true)), ("closed", flag(true))]), &[]));
+    let closed = valid(schema(
+        spec(
+            &[opt(&["--dry-run"], &[]), opt(&["--debug"], &[])],
+            &[("abbreviations", flag(true)), ("closed", flag(true))],
+        ),
+        &[],
+    ));
     assert_eq!(findings(&closed, &words("--d")), [true]);
 }
 
@@ -527,13 +773,26 @@ fn is_an_error_for_a_missing_value_whatever_the_spec_says() {
 
 #[test]
 fn reads_a_unique_prefix_of_a_long_name_where_the_spec_allows_it() {
-    reads(&mk(&[("abbreviations", flag(true))]), &words("--dry"), &[("--dry", "option --dry-run")]);
-    assert_eq!(findings(&mk(&[("abbreviations", flag(true))]), &words("--deb=x --dr")), OK);
+    reads(
+        &mk(&[("abbreviations", flag(true))]),
+        &words("--dry"),
+        &[("--dry", "option --dry-run")],
+    );
+    assert_eq!(
+        findings(
+            &mk(&[("abbreviations", flag(true))]),
+            &words("--deb=x --dr")
+        ),
+        OK
+    );
 }
 
 #[test]
 fn rejects_a_prefix_of_several() {
-    assert_eq!(message(&mk(&[("abbreviations", flag(true))]), &words("--d")), "'--d' of 'tool' is ambiguous: it begins '--dry-run', '--debug'");
+    assert_eq!(
+        message(&mk(&[("abbreviations", flag(true))]), &words("--d")),
+        "'--d' of 'tool' is ambiguous: it begins '--dry-run', '--debug'"
+    );
 }
 
 #[test]
@@ -543,5 +802,8 @@ fn reads_none_by_default() {
 
 #[test]
 fn inherits_the_setting_of_the_parent() {
-    assert_eq!(findings(&mk(&[("abbreviations", flag(true))]), &words("sub --dry")), OK);
+    assert_eq!(
+        findings(&mk(&[("abbreviations", flag(true))]), &words("sub --dry")),
+        OK
+    );
 }

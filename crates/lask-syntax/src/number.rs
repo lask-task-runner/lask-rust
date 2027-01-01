@@ -339,6 +339,32 @@ impl Number {
         }
     }
 
+    /// `mod(a, b)` of a divisor that is not zero (spec 15.2): this less
+    /// `b * floor(a / b)`, exactly.
+    pub fn remainder(&self, divisor: &Number) -> Number {
+        let quotient = self.to_rational() / divisor.to_rational();
+        self - &(divisor * &Number::from(quotient.floor().to_integer()))
+    }
+
+    /// A rational as the decimal it is, when that ends.
+    pub fn exactly(r: &BigRational) -> Option<Number> {
+        ending(r)
+    }
+
+    /// The whole number nearest to a rational, a half to the even one.
+    pub fn round_ratio(r: &BigRational) -> BigInt {
+        half_even(r)
+    }
+
+    /// A rational rounded to so many significant digits, half to even.
+    pub fn rounded(r: &BigRational, digits: i64) -> Number {
+        if r.is_zero() {
+            return Number::zero();
+        }
+        let shift = leading(&r.abs()) - digits + 1;
+        Number::new(half_even(&(r * ten_to(-shift))), shift)
+    }
+
     /// The nearest whole number, a half to the even one.
     ///
     /// ```
@@ -481,10 +507,8 @@ fn ending(r: &BigRational) -> Option<Number> {
         .then(|| Number::new(r.numer() * (pow10(k) / r.denom()), -k))
 }
 
-/// A nonzero rational rounded to the significant digits, half to even.
 fn significant(r: &BigRational) -> Number {
-    let shift = leading(&r.abs()) - SIGNIFICANT_DIGITS + 1;
-    Number::new(half_even(&(r * ten_to(-shift))), shift)
+    Number::rounded(r, SIGNIFICANT_DIGITS)
 }
 
 /// The exponent of the leading digit of a positive rational.

@@ -1,0 +1,11 @@
+[package]
+name = "lask-z3"
+description = "The part of Z3 that Lask calls: evaluating a script of SMT-LIB 2"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+links = "z3"
+
+[lints]
+workspace = true

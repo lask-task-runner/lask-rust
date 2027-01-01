@@ -26,6 +26,7 @@ sha2 = "0.11"
 lask-check = { path = "crates/lask-check" }
 lask-syntax = { path = "crates/lask-syntax" }
 lask-testing = { path = "crates/lask-testing" }
+lask-z3 = { path = "crates/lask-z3" }
 
 # The type checker and the tests are run from debug builds all day:
 # optimizing the dependencies costs one build and speeds up every run.
