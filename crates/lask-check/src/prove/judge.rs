@@ -489,7 +489,7 @@ impl<'p> Judge<'p> {
                     .iter()
                     .map(|t| format!("(<= {} (* 1000.0 {TINY}))", magnitude(t)));
                 let small: Vec<String> = learned.iter().cloned().chain(small).collect();
-                let extra = [&[self.failing.clone()], &small[..]].concat();
+                let extra = [std::slice::from_ref(&self.failing), &small[..]].concat();
                 if let Answer::Sat(near) = ask(&self.script(bounds, &extra), &self.terms()) {
                     candidates.push(self.settle(&small, bounds, ask, &near, &numeric));
                 }

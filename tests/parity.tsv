@@ -524,9 +524,520 @@ unit	Command.Lask.Fmt / formatting to a fixed point (spec 11.11) / formats the b
 unit	Command.Lask.Fmt / formatting to a fixed point (spec 11.11) / formats the block at doc/spec.md:6214 to a fixed point	format_files::formats the block at doc/spec.md:6214 to a fixed point
 unit	Command.Lask.Fmt / formatting to a fixed point (spec 11.11) / formats the block at doc/spec.md:6309 to a fixed point	format_files::formats the block at doc/spec.md:6309 to a fixed point
 unit	Command.Lask.Fmt / formatting to a fixed point (spec 11.11) / formats the block at doc/spec.md:6396 to a fixed point	format_files::formats the block at doc/spec.md:6396 to a fixed point
+unit	Language.Lask.Access / egress entries (spec 10.12, Entries) / an entry covers itself	check::access_laws::an_entry_covers_itself
+unit	Language.Lask.Access / egress entries (spec 10.12, Entries) / covers transitively, over every name and wildcard of up to three labels	check::access_laws::covers_transitively
+unit	Language.Lask.Access / egress entries (spec 10.12, Entries) / no entry covers one on another port	check::access_laws::no_entry_covers_one_on_another_port
+unit	Language.Lask.Access / egress entries (spec 10.12, Entries) / a wildcard never covers its own domain	check::access_laws::a_wildcard_never_covers_its_own_domain
+unit	Language.Lask.Access / egress entries (spec 10.12, Entries) / what is rendered reads back as the same entry	check::access_laws::what_is_written_reads_back_as_the_same_entry
+unit	Language.Lask.Access / egress entries (spec 10.12, Entries) / reads a name in any case and with a final dot as the same name	check::access_laws::reads_a_name_in_any_case_and_with_a_final_dot_as_the_same_name
+unit	Language.Lask.Access / inbound entries (spec 10.11) / what is rendered reads back as the same entry	check::access_laws::what_is_written_reads_back_as_the_same_entry_of_inbound
+unit	Language.Lask.Access / host-equivalent paths (spec 10.11, Access sets) / a path written with ., .. and // means the path it resolves to	check::access_laws::a_path_written_with_dots_means_the_path_it_resolves_to
+unit	Language.Lask.Access / host-equivalent paths (spec 10.11, Access sets) / what is under /proc, /sys or /dev, or under an engine's state, is the host	check::access_laws::what_is_under_the_kernels_trees_or_an_engines_state_is_the_host
+unit	Language.Lask.Access / host-equivalent paths (spec 10.11, Access sets) / is the host for every directory that holds a fixed path of an engine or of the host	check::access_laws::every_directory_that_holds_a_path_of_an_engine_or_the_host_is_the_host
+unit	Language.Lask.Access / host-equivalent paths (spec 10.11, Access sets) / a path ending in an engine's socket is the host, wherever it is	check::access_laws::a_path_ending_in_an_engines_socket_is_the_host_wherever_it_is
+unit	Language.Lask.Access / host-equivalent paths (spec 10.11, Access sets) / is the host for the directory a rootless engine keeps its socket in	check::access_laws::the_directory_a_rootless_engine_keeps_its_socket_in_is_the_host
+unit	Language.Lask.Access / checking a use against a constraint (spec 10.11, Constraints) / no constraint finds nothing	check::access_laws::no_constraint_finds_nothing
+unit	Language.Lask.Access / checking a use against a constraint (spec 10.11, Constraints) / the host exceeds every component a constraint gives but secrets	check::access_laws::the_host_exceeds_every_component_a_constraint_gives_but_secrets
+unit	Language.Lask.Access / checking a use against a constraint (spec 10.11, Constraints) / a narrower constraint never admits what a wider one does not	check::access_laws::a_narrower_constraint_never_admits_what_a_wider_one_does_not
+unit	Language.Lask.Access / checking a use against a constraint (spec 10.11, Constraints) / a use that reaches more is never admitted where a use that reaches less is not	check::access_laws::a_use_that_reaches_more_is_never_admitted_where_one_that_reaches_less_is_not
+unit	Language.Lask.Access / checking a use against a constraint (spec 10.11, Constraints) / an outbound class admits every narrower one	check::access_laws::an_outbound_class_admits_every_narrower_one
+unit	Language.Lask.Access / checking a use against a constraint (spec 10.11, Constraints) / an egress bound admits a use whose entries it covers, and no other	check::access_laws::an_egress_bound_admits_a_use_whose_entries_it_covers_and_no_other
+unit	Language.Lask.Access / checking a use against a constraint (spec 10.11, Constraints) / judges a volume by the path it resolves to, not by how it is written	check::access_laws::judges_a_volume_by_the_path_it_resolves_to_not_by_how_it_is_written
+unit	Language.Lask.AccessImplies / implies / is exact: it fails only where the first admits a use the second does not	check::access_laws::implies_exactly_where_the_first_admits_no_use_the_second_does_not
+unit	Language.Lask.AccessImplies / implies / is sound on any use	check::access_laws::implies_soundly_on_any_use
+unit	Language.Lask.AccessImplies / implies / is reflexive and transitive	check::access_laws::implies_reflexively_and_transitively
+unit	Language.Lask.AccessImplies / implies / compares secrets by the names they give	check::access_laws::compares_secrets_by_the_names_they_give
+unit	Language.Lask.AccessImplies / admitsNothing / holds of terms no single use fits	check::access_laws::nothing_is_admitted_by_terms_no_single_use_fits
+unit	Language.Lask.AccessImplies / admitsNothing / agrees with the uses that fit every term	check::access_laws::nothing_is_admitted_exactly_where_no_use_fits_every_term
+unit	Language.Lask.AccessParse / modes (spec 10.2) / reads the three modes, ordered by what they permit	check::access_forms::reads_the_three_modes_ordered_by_what_they_permit
+unit	Language.Lask.AccessParse / modes (spec 10.2) / refuses anything else, naming the three	check::access_forms::refuses_any_other_mode_naming_the_three
+unit	Language.Lask.AccessParse / modes (spec 10.2) / writes each back as it is read	check::access_forms::writes_each_mode_back_as_it_is_read
+unit	Language.Lask.AccessParse / base_mount (spec 10.2) / accepts an absolute, normalized path	check::access_forms::accepts_an_absolute_normalized_path
+unit	Language.Lask.AccessParse / base_mount (spec 10.2) / refuses a relative path	check::access_forms::refuses_a_relative_path
+unit	Language.Lask.AccessParse / base_mount (spec 10.2) / refuses the root	check::access_forms::refuses_the_root
+unit	Language.Lask.AccessParse / base_mount (spec 10.2) / refuses an empty, '.' or '..' component and a trailing '/'	check::access_forms::refuses_a_path_that_is_not_normalized
+unit	Language.Lask.AccessParse / base_mount (spec 10.2) / refuses /proc, /sys and /dev, and what is under them	check::access_forms::refuses_the_trees_the_engine_provides
+unit	Language.Lask.AccessParse / base_mount (spec 10.2) / refuses a comma, which would split the field of --mount	check::access_forms::refuses_a_comma_which_would_split_the_field_of_mount
+unit	Language.Lask.AccessParse / base_access tables (spec 10.2) / orders the keys shortest first, so that a longer one is mounted over	check::access_forms::orders_the_keys_shortest_first_so_that_a_longer_one_is_mounted_over
+unit	Language.Lask.AccessParse / base_access tables (spec 10.2) / requires "."	check::access_forms::requires_a_mode_for_the_base_directory_itself
+unit	Language.Lask.AccessParse / base_access tables (spec 10.2) / refuses a key outside the base directory or not normalized	check::access_forms::refuses_a_key_outside_the_base_directory_or_not_normalized
+unit	Language.Lask.AccessParse / base_access tables (spec 10.2) / refuses a key with a comma	check::access_forms::refuses_a_key_with_a_comma
+unit	Language.Lask.AccessParse / base_access tables (spec 10.2) / refuses a mode that is not one	check::access_forms::refuses_a_mode_that_is_not_one
+unit	Language.Lask.AccessParse / base_access tables (spec 10.2) / gives a path the mode of the longest key that is it or holds it	check::access_forms::gives_a_path_the_mode_of_the_longest_key_that_is_it_or_holds_it
+unit	Language.Lask.AccessParse / base_access tables (spec 10.2) / reads the mode alone as the table of "."	check::access_forms::reads_the_mode_alone_as_the_table_of_the_base_directory
+unit	Language.Lask.AccessParse / base_access tables (spec 10.2) / splits a key into its components, none for "."	check::access_forms::compares_keys_by_their_components
+unit	Language.Lask.AccessParse / volumes, as --volume reads them (spec 10.11) / reads a host path, a named volume and the mode	check::access_forms::reads_a_host_path_a_named_volume_and_the_mode
+unit	Language.Lask.AccessParse / volumes, as --volume reads them (spec 10.11) / reads an anonymous volume as holding nothing of the host	check::access_forms::reads_an_anonymous_volume_as_holding_nothing_of_the_host
+unit	Language.Lask.AccessParse / volumes, as --volume reads them (spec 10.11) / reads a source beginning with '.' as a host path relative to the base directory, normalized	check::access_forms::reads_a_source_with_a_leading_dot_as_relative_to_the_base_directory
+unit	Language.Lask.AccessParse / volumes, as --volume reads them (spec 10.11) / reads a host path normalized	check::access_forms::reads_a_host_path_normalized
+unit	Language.Lask.AccessParse / the network's class (spec 10.11) / reads none, the default, a named network and the host	check::access_forms::reads_none_the_default_a_named_network_and_the_host
+unit	Language.Lask.AccessParse / the network's class (spec 10.11) / reads another container's or namespace's network as the host	check::access_forms::reads_the_network_of_another_container_or_namespace_as_the_host
+unit	Language.Lask.AccessParse / the network's class (spec 10.11) / writes each class back	check::access_forms::writes_each_class_back
+unit	Language.Lask.AccessParse / egress entries (spec 10.12) / reads a name without regard to case or a trailing dot	check::access_forms::reads_a_name_without_regard_to_case_or_a_trailing_dot
+unit	Language.Lask.AccessParse / egress entries (spec 10.12) / reads a wildcard over a domain	check::access_forms::reads_a_wildcard_over_a_domain
+unit	Language.Lask.AccessParse / egress entries (spec 10.12) / refuses a wildcard anywhere but the leftmost label, or alone	check::access_forms::refuses_a_wildcard_anywhere_but_the_leftmost_label_or_alone
+unit	Language.Lask.AccessParse / egress entries (spec 10.12) / reads IPv4 and bracketed IPv6 addresses	check::access_forms::reads_ipv4_and_bracketed_ipv6_addresses
+unit	Language.Lask.AccessParse / egress entries (spec 10.12) / writes IPv6 in its shortest form: the longest run of zeroes, the first of equal ones, never a single group	check::access_forms::writes_ipv6_in_its_shortest_form
+unit	Language.Lask.AccessParse / egress entries (spec 10.12) / reads an IPv6 address that ends in an IPv4 one	check::access_forms::reads_an_ipv6_address_that_ends_in_an_ipv4_one
+unit	Language.Lask.AccessParse / egress entries (spec 10.12) / refuses an IPv6 address that is not in brackets	check::access_forms::refuses_an_ipv6_address_that_is_not_in_brackets
+unit	Language.Lask.AccessParse / egress entries (spec 10.12) / refuses a malformed IPv6 address	check::access_forms::refuses_a_malformed_ipv6_address
+unit	Language.Lask.AccessParse / egress entries (spec 10.12) / refuses a port that is missing, out of range, signed, padded or a range	check::access_forms::refuses_a_port_that_is_missing_out_of_range_signed_padded_or_a_range
+unit	Language.Lask.AccessParse / egress entries (spec 10.12) / refuses an address range, a scheme, a path or a user	check::access_forms::refuses_an_address_range_a_scheme_a_path_or_a_user
+unit	Language.Lask.AccessParse / egress entries (spec 10.12) / refuses a label that starts or ends with a hyphen, or is empty or too long	check::access_forms::refuses_a_label_that_starts_or_ends_with_a_hyphen_or_is_empty_or_too_long
+unit	Language.Lask.AccessParse / egress entries (spec 10.12) / refuses a name longer than 253 characters	check::access_forms::refuses_a_name_longer_than_253_characters
+unit	Language.Lask.AccessParse / egress entries (spec 10.12) / names in its message what it could not read	check::access_forms::says_what_it_could_not_read
+unit	Language.Lask.AccessParse / egress coverage (spec 10.12) / covers the same host on the same port, compared as read	check::access_forms::covers_the_same_host_on_the_same_port_compared_as_read
+unit	Language.Lask.AccessParse / egress coverage (spec 10.12) / covers addresses only by the same address	check::access_forms::covers_addresses_only_by_the_same_address
+unit	Language.Lask.AccessParse / egress coverage (spec 10.12) / does not cover an address by a name, or the reverse	check::access_forms::does_not_cover_an_address_by_a_name_or_the_reverse
+unit	Language.Lask.AccessParse / egress coverage (spec 10.12) / does not cover a name that only ends in the same letters	check::access_forms::does_not_cover_a_name_that_only_ends_in_the_same_letters
+unit	Language.Lask.AccessParse / published ports, as --publish reads them (spec 10.11) / reads an address, a host port and a container port	check::access_forms::reads_an_address_a_host_port_and_a_container_port
+unit	Language.Lask.AccessParse / published ports, as --publish reads them (spec 10.11) / reads an entry that names no address as every interface of both families	check::access_forms::reads_an_entry_that_names_no_address_as_every_interface_of_both_families
+unit	Language.Lask.AccessParse / published ports, as --publish reads them (spec 10.11) / reads ports the engine chooses where no host port is named	check::access_forms::reads_ports_the_engine_chooses_where_no_host_port_is_named
+unit	Language.Lask.AccessParse / published ports, as --publish reads them (spec 10.11) / reads a port range	check::access_forms::reads_a_port_range
+unit	Language.Lask.AccessParse / published ports, as --publish reads them (spec 10.11) / reads what it cannot read as every port on every interface	check::access_forms::reads_what_it_cannot_read_as_every_port_on_every_interface
+unit	Language.Lask.AccessParse / inbound entries (spec 10.11) / reads an address alone, either family, an IPv6 one with or without brackets	check::access_forms::reads_an_address_alone_of_either_family
+unit	Language.Lask.AccessParse / inbound entries (spec 10.11) / reads an address with a port or a range	check::access_forms::reads_an_address_with_a_port_or_a_range
+unit	Language.Lask.AccessParse / inbound entries (spec 10.11) / refuses an IPv6 address with a port and no brackets, a name, or a bad port	check::access_forms::refuses_any_other_entry_of_inbound
+unit	Language.Lask.AccessParse / what a constraint admits of published ports (spec 10.11) / admits a port on a listed address, with no port or a port range holding it	check::access_forms::admits_a_port_on_a_listed_address
+unit	Language.Lask.AccessParse / what a constraint admits of published ports (spec 10.11) / does not admit a range wider than the listed one	check::access_forms::does_not_admit_a_range_wider_than_the_listed_one
+unit	Language.Lask.AccessParse / what a constraint admits of published ports (spec 10.11) / admits a port the engine chooses only by an address listed with no port	check::access_forms::admits_a_port_the_engine_chooses_only_by_an_address_listed_with_no_port
+unit	Language.Lask.AccessParse / what a constraint admits of published ports (spec 10.11) / admits an entry with no address only when both 0.0.0.0 and :: are listed	check::access_forms::admits_an_entry_with_no_address_only_when_both_families_are_listed
+unit	Language.Lask.AccessParse / what a constraint admits of published ports (spec 10.11) / compares addresses as addresses, not as they are written	check::access_forms::compares_addresses_as_addresses_not_as_they_are_written
+unit	Language.Lask.AccessParse / what a constraint admits of published ports (spec 10.11) / does not take 0.0.0.0 to admit 127.0.0.1, nor the reverse	check::access_forms::does_not_take_every_interface_to_admit_one_nor_the_reverse
+unit	Language.Lask.AccessParse / what a constraint admits of published ports (spec 10.11) / admits nothing with false, and anything with true	check::access_forms::admits_no_port_with_false_and_any_with_true
+unit	Language.Lask.AccessParse / what a constraint admits of published ports (spec 10.11) / names where the port is opened	check::access_forms::names_where_the_port_is_opened
+unit	Language.Lask.AccessParse / what a constraint admits of the network (spec 10.11, 10.12) / admits egress by a list that covers every entry	check::access_forms::admits_egress_by_a_list_that_covers_every_entry
+unit	Language.Lask.AccessParse / what a constraint admits of the network (spec 10.11, 10.12) / admits egress with true, and an empty egress with false	check::access_forms::admits_egress_with_true_and_an_empty_egress_with_false
+unit	Language.Lask.AccessParse / what a constraint admits of the network (spec 10.11, 10.12) / does not admit the default network by a list, but admits none	check::access_forms::does_not_admit_the_default_network_by_a_list_but_admits_none
+unit	Language.Lask.AccessParse / what a constraint admits of the network (spec 10.11, 10.12) / does not admit the host's network by true	check::access_forms::does_not_admit_the_hosts_network_by_true
+unit	Language.Lask.AccessParse / constraints written back (spec 10.11) / writes nothing for within {}	check::access_forms::writes_nothing_for_a_constraint_without_fields
+unit	Language.Lask.AccessParse / constraints written back (spec 10.11) / writes every field in its order	check::access_forms::writes_every_field_in_its_order
+unit	Language.Lask.AccessParse / constraints written back (spec 10.11) / writes true and false where they are meant	check::access_forms::writes_true_and_false_where_they_are_meant
+unit	Language.Lask.AccessParse / constraints written back (spec 10.11) / writes an empty egress list as false	check::access_forms::writes_an_empty_egress_list_as_false
+unit	Language.Lask.AccessParse / profiles (spec 10.11) / reads local and container, and nothing else	check::access_forms::reads_local_and_container_and_no_other_profile
+unit	Language.Lask.AccessParse / profiles (spec 10.11) / counts a constraint that gives any field as bounding	check::access_forms::counts_a_constraint_that_gives_any_field_as_bounding
 unit	Language.Lask.Builtins.Doc / builtinDocs / documents every builtin value	check::builtins::every_builtin_is_documented
 unit	Language.Lask.Builtins.Doc / builtinDocs / documents nothing that is not a builtin	check::builtins::only_stdin_is_no_function
 unit	Language.Lask.Builtins.Doc / builtinDocs / gives every entry a body	check::builtins::every_builtin_is_documented
+unit	Language.Lask.Builtins.Format / json (spec 13.1, 15.8) / refuses an object that has a key twice, at any depth	eval::format::refuses_an_object_that_has_a_key_twice_at_any_depth
+unit	Language.Lask.Builtins.Format / json (spec 13.1, 15.8) / takes the same key in different objects	eval::format::takes_the_same_key_in_different_objects
+unit	Language.Lask.Builtins.Format / yaml (spec 15.8) / decodes scalars by the same rules as JSON	eval::format::decodes_scalars_by_the_same_rules_as_json
+unit	Language.Lask.Builtins.Format / yaml (spec 15.8) / decodes nested structure	eval::format::decodes_nested_structure
+unit	Language.Lask.Builtins.Format / yaml (spec 15.8) / round-trips through encode	eval::format::round_trips_through_encode
+unit	Language.Lask.Builtins.Format / yaml (spec 15.8) / reports malformed input as E-IO-DATA-DECODE	eval::format::reports_malformed_input_as_e_io_data_decode
+unit	Language.Lask.Builtins.Format / toml / decodes a table	eval::format::decodes_a_table
+unit	Language.Lask.Builtins.Format / toml / decodes a nested table and an array	eval::format::decodes_a_nested_table_and_an_array
+unit	Language.Lask.Builtins.Format / toml / round-trips through encode	eval::format::toml_round_trips_through_encode
+unit	Language.Lask.Builtins.Format / toml / writes a whole number of 64 bits exactly, past what a double holds	eval::format::writes_a_whole_number_of_64_bits_exactly_past_what_a_double_holds
+unit	Language.Lask.Builtins.Format / toml / refuses a top level that is not an object	eval::format::refuses_a_top_level_that_is_not_an_object
+unit	Language.Lask.Builtins.Format / toml / reports malformed input as E-IO-DATA-DECODE	eval::format::toml_reports_malformed_input_as_e_io_data_decode
+unit	Language.Lask.Builtins.Format / csv / uses the first row as the header and every value as a String	eval::format::uses_the_first_row_as_the_header_and_every_value_as_a_string
+unit	Language.Lask.Builtins.Format / csv / honours quoted cells containing separators and newlines	eval::format::honours_quoted_cells_containing_separators_and_newlines
+unit	Language.Lask.Builtins.Format / csv / unescapes a doubled quote	eval::format::unescapes_a_doubled_quote
+unit	Language.Lask.Builtins.Format / csv / encodes with a header and quotes what needs it	eval::format::encodes_with_a_header_and_quotes_what_needs_it
+unit	Language.Lask.Builtins.Format / csv / refuses rows whose fields disagree	eval::format::refuses_rows_whose_fields_disagree
+unit	Language.Lask.Builtins.Format / csv / decodes empty input as an empty array	eval::format::decodes_empty_input_as_an_empty_array
+unit	Language.Lask.Builtins.Format / dotenv / decodes NAME=value lines	eval::format::decodes_name_value_lines
+unit	Language.Lask.Builtins.Format / dotenv / ignores blank lines and comments	eval::format::ignores_blank_lines_and_comments
+unit	Language.Lask.Builtins.Format / dotenv / strips one layer of quoting	eval::format::strips_one_layer_of_quoting
+unit	Language.Lask.Builtins.Format / dotenv / keeps a value containing = intact	eval::format::keeps_a_value_containing_intact
+unit	Language.Lask.Builtins.Format / dotenv / encodes, quoting a value that needs it	eval::format::encodes_quoting_a_value_that_needs_it
+unit	Language.Lask.Builtins.Format / dotenv / refuses a non-string value	eval::format::refuses_a_non_string_value
+unit	Language.Lask.Builtins.Format / unsupported formats / are rejected by both directions	eval::format::are_rejected_by_both_directions
+unit	Language.Lask.Builtins.Impl / the table of built-ins (spec 15) / has an example for every built-in	builtin_examples::has an example for every built-in
+unit	Language.Lask.Builtins.Impl / the table of built-ins (spec 15) / names only built-ins	builtin_examples::names only built-ins
+unit	Language.Lask.Builtins.Impl / the table of built-ins (spec 15) / lists the same built-ins as the signatures do	builtin_examples::lists the same built-ins as the signatures do
+unit	Language.Lask.Builtins.Impl / the table of built-ins (spec 15) / calls the built-in each example is for	builtin_examples::calls the built-in each example is for
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / add: add(1, 2)	builtin_examples::add: add(1, 2)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / add: add(-1.5, 0.5) == -1	builtin_examples::add: add(-1.5, 0.5) == -1
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / sub: sub(1, 3)	builtin_examples::sub: sub(1, 3)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / mul: mul(-2, 3)	builtin_examples::mul: mul(-2, 3)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / div: div(10, 4)	builtin_examples::div: div(10, 4)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / div: div(1, 0)	builtin_examples::div: div(1, 0)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / add: add(0.1, 0.2) == 0.1 + 0.2	builtin_examples::add: add(0.1, 0.2) == 0.1 + 0.2
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / mul: mul(0.1, 3) == 0.1 * 3	builtin_examples::mul: mul(0.1, 3) == 0.1 * 3
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / div: div(10, 3) == 10 / 3	builtin_examples::div: div(10, 3) == 10 / 3
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / div: div(10, 3)	builtin_examples::div: div(10, 3)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / mul: mul(to_number("1e308"), 10)	builtin_examples::mul: mul(to_number("1e308"), 10)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / add: add(to_number("1.7e308"), to_number("1e308"))	builtin_examples::add: add(to_number("1.7e308"), to_number("1e308"))
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / sub: sub(0, to_number("1.7e308")) - to_number("1e308")	builtin_examples::sub: sub(0, to_number("1.7e308")) - to_number("1e308")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / div: div(to_number("1e308"), 0.1)	builtin_examples::div: div(to_number("1e308"), 0.1)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / sum: sum([to_number("1e308"), to_number("1e308")])	builtin_examples::sum: sum([to_number("1e308"), to_number("1e308")])
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / mul: mul(to_number("1e-200"), to_number("1e-200"))	builtin_examples::mul: mul(to_number("1e-200"), to_number("1e-200"))
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / mul: mul(to_number("1e300"), 1000)	builtin_examples::mul: mul(to_number("1e300"), 1000)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / mod: mod(7, 3)	builtin_examples::mod: mod(7, 3)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / mod: mod(7.5, 2)	builtin_examples::mod: mod(7.5, 2)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / mod: mod(1, 0)	builtin_examples::mod: mod(1, 0)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / mod: mod(0 - 7, 3)	builtin_examples::mod: mod(0 - 7, 3)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / mod: mod(7, 0 - 3)	builtin_examples::mod: mod(7, 0 - 3)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / mod: mod(12345678901234567891, 10)	builtin_examples::mod: mod(12345678901234567891, 10)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / mod: mod(9007199254740993, 2)	builtin_examples::mod: mod(9007199254740993, 2)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / mod: mod(0.3, 0.1)	builtin_examples::mod: mod(0.3, 0.1)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / mod: mod(1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, 7)	builtin_examples::mod: mod(1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, 7)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / is_integer: is_integer(3)	builtin_examples::is_integer: is_integer(3)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / is_integer: is_integer(3.0)	builtin_examples::is_integer: is_integer(3.0)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / is_integer: is_integer(0 - 2)	builtin_examples::is_integer: is_integer(0 - 2)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / is_integer: is_integer(2.5)	builtin_examples::is_integer: is_integer(2.5)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / is_integer: is_integer(1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000)	builtin_examples::is_integer: is_integer(1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / is_integer: is_integer(9007199254740993.5)	builtin_examples::is_integer: is_integer(9007199254740993.5)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / abs: abs(-3.5)	builtin_examples::abs: abs(-3.5)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / abs: abs(0)	builtin_examples::abs: abs(0)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / floor: floor(-1.5)	builtin_examples::floor: floor(-1.5)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / floor: floor(2)	builtin_examples::floor: floor(2)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / ceil: ceil(-1.5)	builtin_examples::ceil: ceil(-1.5)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / ceil: ceil(1.2)	builtin_examples::ceil: ceil(1.2)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / round: round(2.4)	builtin_examples::round: round(2.4)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / round: round(-2.6)	builtin_examples::round: round(-2.6)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / min: min(1, -1)	builtin_examples::min: min(1, -1)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / max: max(1, -1)	builtin_examples::max: max(1, -1)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / sum: sum([1, 2, 3])	builtin_examples::sum: sum([1, 2, 3])
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / sum: sum(none)	builtin_examples::sum: sum(none)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / pow: pow(2, 10)	builtin_examples::pow: pow(2, 10)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / pow: pow(0, 0)	builtin_examples::pow: pow(0, 0)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / pow: pow(2, -1)	builtin_examples::pow: pow(2, -1)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / pow: pow(4, 0.5)	builtin_examples::pow: pow(4, 0.5)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / pow: pow(-2, 3)	builtin_examples::pow: pow(-2, 3)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / pow: pow(-8, 0.5)	builtin_examples::pow: pow(-8, 0.5)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / pow: pow(0, -1)	builtin_examples::pow: pow(0, -1)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / sqrt: sqrt(16)	builtin_examples::sqrt: sqrt(16)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / round: round(2.5)	builtin_examples::round: round(2.5)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / round: round(3.5)	builtin_examples::round: round(3.5)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / round: round(2.5000000000000001)	builtin_examples::round: round(2.5000000000000001)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / pow: pow(1.1, 30)	builtin_examples::pow: pow(1.1, 30)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / pow: pow(9007199254740993, 1)	builtin_examples::pow: pow(9007199254740993, 1)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / pow: pow(3, -1)	builtin_examples::pow: pow(3, -1)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / pow: pow(2, 0.5)	builtin_examples::pow: pow(2, 0.5)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / pow: pow(16, 0.25)	builtin_examples::pow: pow(16, 0.25)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / pow: pow(10, 0.3)	builtin_examples::pow: pow(10, 0.3)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / pow: pow(0.5, 1100)	builtin_examples::pow: pow(0.5, 1100)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / pow: pow(2, 1100)	builtin_examples::pow: pow(2, 1100)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / sqrt: sqrt(0.0625)	builtin_examples::sqrt: sqrt(0.0625)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / sqrt: sqrt(2)	builtin_examples::sqrt: sqrt(2)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / sqrt: sqrt(2) == pow(2, 0.5)	builtin_examples::sqrt: sqrt(2) == pow(2, 0.5)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / sqrt: sqrt(-1)	builtin_examples::sqrt: sqrt(-1)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / clamp: clamp(5, 1, 3)	builtin_examples::clamp: clamp(5, 1, 3)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / clamp: clamp(0, 1, 3)	builtin_examples::clamp: clamp(0, 1, 3)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / clamp: clamp(2, 1, 3)	builtin_examples::clamp: clamp(2, 1, 3)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / clamp: clamp(2, 3, 1)	builtin_examples::clamp: clamp(2, 3, 1)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / length: length("é👍")	builtin_examples::length: length("é👍")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / length: length("")	builtin_examples::length: length("")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / concat: concat("a", "")	builtin_examples::concat: concat("a", "")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / concat: concat("é", "👍")	builtin_examples::concat: concat("é", "👍")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / trim: trim("\t a b \n")	builtin_examples::trim: trim("\t a b \n")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / to_lower: to_lower("ÄbC")	builtin_examples::to_lower: to_lower("ÄbC")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / to_upper: to_upper("äbc")	builtin_examples::to_upper: to_upper("äbc")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / split: split("a,b,", ",")	builtin_examples::split: split("a,b,", ",")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / split: split("abc", "")	builtin_examples::split: split("abc", "")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / split: split("", "")	builtin_examples::split: split("", "")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / split: split("é👍", "")	builtin_examples::split: split("é👍", "")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / join: join(["a", "b"], ", ")	builtin_examples::join: join(["a", "b"], ", ")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / join: join(no_strings, ",")	builtin_examples::join: join(no_strings, ",")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / join: join(["a", "b"], "")	builtin_examples::join: join(["a", "b"], "")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / replace: replace("aaa", "a", "b")	builtin_examples::replace: replace("aaa", "a", "b")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / contains: contains("abc", "bc")	builtin_examples::contains: contains("abc", "bc")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / contains: contains("abc", "")	builtin_examples::contains: contains("abc", "")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / contains: contains("", "a")	builtin_examples::contains: contains("", "a")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / starts_with: starts_with("abc", "ab")	builtin_examples::starts_with: starts_with("abc", "ab")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / starts_with: starts_with("abc", "")	builtin_examples::starts_with: starts_with("abc", "")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / ends_with: ends_with("abc", "bc")	builtin_examples::ends_with: ends_with("abc", "bc")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / ends_with: ends_with("", "")	builtin_examples::ends_with: ends_with("", "")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / index_of: index_of("héllo", "l")	builtin_examples::index_of: index_of("héllo", "l")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / index_of: index_of("👍a", "a")	builtin_examples::index_of: index_of("👍a", "a")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / index_of: index_of("abc", "")	builtin_examples::index_of: index_of("abc", "")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / index_of: index_of("abc", "x")	builtin_examples::index_of: index_of("abc", "x")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / substring: substring("héllo", 1, 3)	builtin_examples::substring: substring("héllo", 1, 3)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / substring: substring("héllo", -3, 2)	builtin_examples::substring: substring("héllo", -3, 2)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / substring: substring("abc", 2, 1)	builtin_examples::substring: substring("abc", 2, 1)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / substring: substring("abc", 1, 99)	builtin_examples::substring: substring("abc", 1, 99)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / substring: substring("abc", 0.9, 2.9)	builtin_examples::substring: substring("abc", 0.9, 2.9)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / substring: substring("👍a", 0, 1)	builtin_examples::substring: substring("👍a", 0, 1)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / pad_start: pad_start("5", 3, "0")	builtin_examples::pad_start: pad_start("5", 3, "0")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / pad_start: pad_start("5", 4, "ab")	builtin_examples::pad_start: pad_start("5", 4, "ab")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / pad_start: pad_start("é", 3, "👍")	builtin_examples::pad_start: pad_start("é", 3, "👍")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / pad_start: pad_start("abc", 2, "x")	builtin_examples::pad_start: pad_start("abc", 2, "x")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / pad_start: pad_start("a", 3, "")	builtin_examples::pad_start: pad_start("a", 3, "")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / pad_end: pad_end("a", 4, "xy")	builtin_examples::pad_end: pad_end("a", 4, "xy")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / pad_end: pad_end("abc", -1, "x")	builtin_examples::pad_end: pad_end("abc", -1, "x")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / repeat: repeat("ab", 2)	builtin_examples::repeat: repeat("ab", 2)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / repeat: repeat("ab", 2.7)	builtin_examples::repeat: repeat("ab", 2.7)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / repeat: repeat("ab", -1)	builtin_examples::repeat: repeat("ab", -1)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / repeat: repeat("", 5)	builtin_examples::repeat: repeat("", 5)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / lines: lines("a\r\nb\n")	builtin_examples::lines: lines("a\r\nb\n")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / lines: lines("a\n\nb")	builtin_examples::lines: lines("a\n\nb")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / lines: lines("")	builtin_examples::lines: lines("")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / lines: lines("\n")	builtin_examples::lines: lines("\n")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / to_string: to_string(3.0)	builtin_examples::to_string: to_string(3.0)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / to_string: to_string(-0.5)	builtin_examples::to_string: to_string(-0.5)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / to_string: to_string(true)	builtin_examples::to_string: to_string(true)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / to_string: to_string("s")	builtin_examples::to_string: to_string("s")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / to_string: to_string(from_json("null"))	builtin_examples::to_string: to_string(from_json("null"))
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / to_string: to_string(from_json("[1]"))	builtin_examples::to_string: to_string(from_json("[1]"))
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / to_number: to_number(" 1.5e2 ")	builtin_examples::to_number: to_number(" 1.5e2 ")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / to_number: to_number("-0")	builtin_examples::to_number: to_number("-0")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / to_number: to_number("")	builtin_examples::to_number: to_number("")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / to_number: to_number("01")	builtin_examples::to_number: to_number("01")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / to_number: to_number("+1")	builtin_examples::to_number: to_number("+1")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / to_number: to_number(".5")	builtin_examples::to_number: to_number(".5")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / to_number: to_number("1.")	builtin_examples::to_number: to_number("1.")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / to_number: to_number("0x10")	builtin_examples::to_number: to_number("0x10")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / to_number: to_number("NaN")	builtin_examples::to_number: to_number("NaN")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / to_number: to_number("1e1000000000")	builtin_examples::to_number: to_number("1e1000000000")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / to_number: to_number("-1e309")	builtin_examples::to_number: to_number("-1e309")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / to_number: to_number("1e-1000000000")	builtin_examples::to_number: to_number("1e-1000000000")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / regex_test: regex_test("a1", '\d')	builtin_examples::regex_test: regex_test("a1", '\d')
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / regex_test: regex_test("a1", "[[:digit:]]")	builtin_examples::regex_test: regex_test("a1", "[[:digit:]]")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / regex_test: regex_test("abc", "^b")	builtin_examples::regex_test: regex_test("abc", "^b")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / regex_test: regex_test("a", "(")	builtin_examples::regex_test: regex_test("a", "(")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / regex_test: regex_test("1\nx", "^[0-9]+$")	builtin_examples::regex_test: regex_test("1\nx", "^[0-9]+$")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / regex_full_test: regex_full_test("v1.2", 'v\d+\.\d+')	builtin_examples::regex_full_test: regex_full_test("v1.2", 'v\d+\.\d+')
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / regex_full_test: regex_full_test("v1.2-x", 'v\d+\.\d+')	builtin_examples::regex_full_test: regex_full_test("v1.2-x", 'v\d+\.\d+')
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / regex_full_test: regex_full_test("1\nx", "^[0-9]+$")	builtin_examples::regex_full_test: regex_full_test("1\nx", "^[0-9]+$")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / regex_full_test: regex_full_test("ab", "a|ab")	builtin_examples::regex_full_test: regex_full_test("ab", "a|ab")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / regex_full_test: regex_full_test("", "a*")	builtin_examples::regex_full_test: regex_full_test("", "a*")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / regex_full_test: regex_full_test("a", "(")	builtin_examples::regex_full_test: regex_full_test("a", "(")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / regex_match: regex_match("ab", "a|ab")	builtin_examples::regex_match: regex_match("ab", "a|ab")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / regex_match: regex_match("x", "(a)?x")	builtin_examples::regex_match: regex_match("x", "(a)?x")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / regex_match: regex_match("abc", "(x)|(b)")	builtin_examples::regex_match: regex_match("abc", "(x)|(b)")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / regex_match: regex_match("abc", "z")	builtin_examples::regex_match: regex_match("abc", "z")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / regex_replace: regex_replace("abc", "(b)", "[$1$$]")	builtin_examples::regex_replace: regex_replace("abc", "(b)", "[$1$$]")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / regex_replace: regex_replace("a1b22", '\d+', "#")	builtin_examples::regex_replace: regex_replace("a1b22", '\d+', "#")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / regex_replace: regex_replace("abc", "x*", "-")	builtin_examples::regex_replace: regex_replace("abc", "x*", "-")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / map: map([1, 2], \(x: Number) -> x * 2)	builtin_examples::map: map([1, 2], \(x: Number) -> x * 2)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / map: map(none, \(x: Number) -> x * 2)	builtin_examples::map: map(none, \(x: Number) -> x * 2)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / filter: filter([1, 2, 3], \(x: Number) -> x > 1)	builtin_examples::filter: filter([1, 2, 3], \(x: Number) -> x > 1)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / reduce: reduce(["a", "b"], "", \(acc: String, x: String) -> concat(acc, x))	builtin_examples::reduce: reduce(["a", "b"], "", \(acc: String, x: String) -> concat(acc, x))
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / reduce: reduce(none, 7, \(acc: Number, x: Number) -> acc + x)	builtin_examples::reduce: reduce(none, 7, \(acc: Number, x: Number) -> acc + x)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / for_each: for_each([1], \(x: Number) -> x)	builtin_examples::for_each: for_each([1], \(x: Number) -> x)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / append: append([1], 2)	builtin_examples::append: append([1], 2)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / append: append(none, 2)	builtin_examples::append: append(none, 2)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / concat_array: concat_array([1], [2, 3])	builtin_examples::concat_array: concat_array([1], [2, 3])
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / get: get(m, "a")	builtin_examples::get: get(m, "a")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / get: get(m, "z")	builtin_examples::get: get(m, "z")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / has_key: has_key(m, "a")	builtin_examples::has_key: has_key(m, "a")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / has_key: has_key(m, "")	builtin_examples::has_key: has_key(m, "")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / keys: keys(m)	builtin_examples::keys: keys(m)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / values: values(m)	builtin_examples::values: values(m)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / size: size([1, 2])	builtin_examples::size: size([1, 2])
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / size: size(none)	builtin_examples::size: size(none)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / is_empty: is_empty(none)	builtin_examples::is_empty: is_empty(none)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / is_empty: is_empty([0])	builtin_examples::is_empty: is_empty([0])
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / first: first([1, 2])	builtin_examples::first: first([1, 2])
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / first: first(none)	builtin_examples::first: first(none)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / last: last([1, 2])	builtin_examples::last: last([1, 2])
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / last: last(none)	builtin_examples::last: last(none)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / slice: slice([1, 2, 3], 1, 2)	builtin_examples::slice: slice([1, 2, 3], 1, 2)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / slice: slice([1, 2, 3], -1, 10)	builtin_examples::slice: slice([1, 2, 3], -1, 10)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / slice: slice([1, 2, 3], 2, 1)	builtin_examples::slice: slice([1, 2, 3], 2, 1)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / take: take([1, 2], 5)	builtin_examples::take: take([1, 2], 5)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / take: take([1, 2], -1)	builtin_examples::take: take([1, 2], -1)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / drop: drop([1, 2], -1)	builtin_examples::drop: drop([1, 2], -1)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / drop: drop([1, 2], 5)	builtin_examples::drop: drop([1, 2], 5)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / reverse: reverse([1, 2, 3])	builtin_examples::reverse: reverse([1, 2, 3])
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / reverse: reverse(none)	builtin_examples::reverse: reverse(none)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / sort: sort([3, -1, 2])	builtin_examples::sort: sort([3, -1, 2])
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / sort: sort(["b", "a", "B", "é"])	builtin_examples::sort: sort(["b", "a", "B", "é"])
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / sort: sort(none)	builtin_examples::sort: sort(none)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / sort_by: map(sort_by([{n: 2, k: "a"}, {n: 1, k: "b"}, {n: 2, k: "c"}], \(r: Record<n: Number, k: String>) -> r.n), \(r: Record<n: Number, k: String>) -> r.k)	builtin_examples::sort_by: map(sort_by([{n: 2, k: "a"}, {n: 1, k: "b"}, {n: 2, k: "c"}], \(r: Record<n: Number, k: String>) -> r.n), \(r: Record<n: Number, k: String>) -> r.k)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / compare: [compare(1, 2), compare("b", "a"), compare(3, 3)]	builtin_examples::compare: [compare(1, 2), compare("b", "a"), compare(3, 3)]
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / contains_array: contains_array([[1], [2]], [2])	builtin_examples::contains_array: contains_array([[1], [2]], [2])
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / contains_array: contains_array(none, 1)	builtin_examples::contains_array: contains_array(none, 1)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / index_of_array: index_of_array([1, 2, 1], 1)	builtin_examples::index_of_array: index_of_array([1, 2, 1], 1)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / index_of_array: index_of_array([1, 2], 3)	builtin_examples::index_of_array: index_of_array([1, 2], 3)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / find: find([1, 0], \(x: Number) -> 1 / x > 0)	builtin_examples::find: find([1, 0], \(x: Number) -> 1 / x > 0)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / find: find([1, 2], \(x: Number) -> x > 5)	builtin_examples::find: find([1, 2], \(x: Number) -> x > 5)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / find_index: find_index([5, 6], \(x: Number) -> x > 5)	builtin_examples::find_index: find_index([5, 6], \(x: Number) -> x > 5)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / find_index: find_index([1, 2], \(x: Number) -> x > 5)	builtin_examples::find_index: find_index([1, 2], \(x: Number) -> x > 5)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / every: every(none, \(x: Number) -> false)	builtin_examples::every: every(none, \(x: Number) -> false)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / every: every([1, 0], \(x: Number) -> 1 / x < 0)	builtin_examples::every: every([1, 0], \(x: Number) -> 1 / x < 0)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / any: any(none, \(x: Number) -> true)	builtin_examples::any: any(none, \(x: Number) -> true)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / any: any([1, 0], \(x: Number) -> 1 / x > 0)	builtin_examples::any: any([1, 0], \(x: Number) -> 1 / x > 0)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / flatten: flatten([[1], [2, 3]])	builtin_examples::flatten: flatten([[1], [2, 3]])
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / flatten: flatten([[[1]]])	builtin_examples::flatten: flatten([[[1]]])
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / flat_map: flat_map([1, 2], \(x: Number) -> [x, x])	builtin_examples::flat_map: flat_map([1, 2], \(x: Number) -> [x, x])
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / zip: zip([1, 2, 3], ["a"])	builtin_examples::zip: zip([1, 2, 3], ["a"])
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / zip: zip(none, [1])	builtin_examples::zip: zip(none, [1])
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / unique: unique([1, 1, 2, 1])	builtin_examples::unique: unique([1, 1, 2, 1])
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / unique: unique([[1], [1]])	builtin_examples::unique: unique([[1], [1]])
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / range: range(-2, 1)	builtin_examples::range: range(-2, 1)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / range: range(3, 1)	builtin_examples::range: range(3, 1)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / range: range(0.5, 2)	builtin_examples::range: range(0.5, 2)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / enumerate: enumerate(["a"])	builtin_examples::enumerate: enumerate(["a"])
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / set: set(m, "a", 9)	builtin_examples::set: set(m, "a", 9)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / set: set(m, "c", 3)	builtin_examples::set: set(m, "c", 3)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / set: do {   n = set(m, "a", 9)   get(m, "a") == 1 }	builtin_examples::set: do {   n = set(m, "a", 9)   get(m, "a") == 1 }
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / remove: remove(m, "a")	builtin_examples::remove: remove(m, "a")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / remove: remove(m, "z")	builtin_examples::remove: remove(m, "z")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / merge: merge(m, set(m, "a", 5))	builtin_examples::merge: merge(m, set(m, "a", 5))
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / get_or: get_or(m, "z", 0)	builtin_examples::get_or: get_or(m, "z", 0)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / get_or: get_or(m, "a", 0)	builtin_examples::get_or: get_or(m, "a", 0)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / entries: entries(m)	builtin_examples::entries: entries(m)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / from_entries: from_entries([{key: "a", value: 1}, {key: "a", value: 2}])	builtin_examples::from_entries: from_entries([{key: "a", value: 1}, {key: "a", value: 2}])
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / from_entries: from_entries(entries(m)) == m	builtin_examples::from_entries: from_entries(entries(m)) == m
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / map_values: map_values(m, \(v: Number) -> v * 10)	builtin_examples::map_values: map_values(m, \(v: Number) -> v * 10)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / run: run(#local, "echo hi").stdout	builtin_examples::run: run(#local, "echo hi").stdout
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / run: run(#local, "boom").code	builtin_examples::run: run(#local, "boom").code
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / run: run(#local, "unreachable")	builtin_examples::run: run(#local, "unreachable")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / runnable: runnable(#local) == #local	builtin_examples::runnable: runnable(#local) == #local
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / runnable: to_json(runnable(#alpine:3.20, memory = "1g"))	builtin_examples::runnable: to_json(runnable(#alpine:3.20, memory = "1g"))
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / shell_quote: shell_quote("it's")	builtin_examples::shell_quote: shell_quote("it's")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / shell_quote: shell_quote("")	builtin_examples::shell_quote: shell_quote("")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / with_container: with_container(#local, \(s) -> run(s, "echo a").stdout)	builtin_examples::with_container: with_container(#local, \(s) -> run(s, "echo a").stdout)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / spawn: await spawn(\() -> 1)	builtin_examples::spawn: await spawn(\() -> 1)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / all: all([spawn(\() -> 1), spawn(\() -> 2)])	builtin_examples::all: all([spawn(\() -> 1), spawn(\() -> 2)])
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / all: all(no_handles)	builtin_examples::all: all(no_handles)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / race: race([spawn(\() -> 1)])	builtin_examples::race: race([spawn(\() -> 1)])
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / race: race(no_handles)	builtin_examples::race: race(no_handles)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / recover: recover(\(): Number -> fail(error(2, "x")), \(e: Error) -> e.code)	builtin_examples::recover: recover(\(): Number -> fail(error(2, "x")), \(e: Error) -> e.code)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / recover: recover(\() -> 1, \(e: Error) -> 0)	builtin_examples::recover: recover(\() -> 1, \(e: Error) -> 0)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / fail: try { fail(error(5, "boom")) } catch (e) { e.message }	builtin_examples::fail: try { fail(error(5, "boom")) } catch (e) { e.message }
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / error: error(1, "m")	builtin_examples::error: error(1, "m")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / retry: retry([0, 0], \() -> 1)	builtin_examples::retry: retry([0, 0], \() -> 1)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / retry: try { retry([0], \(): Number -> fail(error(3, "x"))) } catch (e) { e.code }	builtin_examples::retry: try { retry([0], \(): Number -> fail(error(3, "x"))) } catch (e) { e.code }
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / retry: retry([-1], \() -> 1)	builtin_examples::retry: retry([-1], \() -> 1)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / retry_if: try { retry_if([0, 0], \(e: Error) -> false, \(): Number -> fail(error(4, "y"))) } catch (e) { e.code }	builtin_examples::retry_if: try { retry_if([0, 0], \(e: Error) -> false, \(): Number -> fail(error(4, "y"))) } catch (e) { e.code }
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / until: until([0], \(v: Number) -> v == 1, \() -> 1)	builtin_examples::until: until([0], \(v: Number) -> v == 1, \() -> 1)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / until: until([0], \(v: Number) -> v == 2, \() -> 1)	builtin_examples::until: until([0], \(v: Number) -> v == 2, \() -> 1)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / timeout: timeout(5, \() -> 2)	builtin_examples::timeout: timeout(5, \() -> 2)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / timeout: timeout(0, \() -> 1)	builtin_examples::timeout: timeout(0, \() -> 1)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / timeout: timeout(0.05, \() -> run(#local, "hang"))	builtin_examples::timeout: timeout(0.05, \() -> run(#local, "hang"))
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / backoff_fixed: backoff_fixed(2, 3)	builtin_examples::backoff_fixed: backoff_fixed(2, 3)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / backoff_fixed: backoff_fixed(2, 0)	builtin_examples::backoff_fixed: backoff_fixed(2, 0)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / backoff_fixed: backoff_fixed(-1, 1)	builtin_examples::backoff_fixed: backoff_fixed(-1, 1)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / backoff_fixed: backoff_fixed(1, 1.5)	builtin_examples::backoff_fixed: backoff_fixed(1, 1.5)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / backoff_linear: backoff_linear(1, 2, 3)	builtin_examples::backoff_linear: backoff_linear(1, 2, 3)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / backoff_exponential: backoff_exponential(1, 2, 4)	builtin_examples::backoff_exponential: backoff_exponential(1, 2, 4)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / backoff_exponential: backoff_exponential(1, 10, 400)	builtin_examples::backoff_exponential: backoff_exponential(1, 10, 400)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / to_json: to_json({b: 1, a: [true, null]})	builtin_examples::to_json: to_json({b: 1, a: [true, null]})
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / to_json: to_json("é\u{1}\"")	builtin_examples::to_json: to_json("é\u{1}\"")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / from_json: from_json(" 1 ")	builtin_examples::from_json: from_json(" 1 ")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / to_json: to_json(1.5 - 0.5)	builtin_examples::to_json: to_json(1.5 - 0.5)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / encode: encode(1.5 - 0.5, "yaml")	builtin_examples::encode: encode(1.5 - 0.5, "yaml")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / from_json: from_json("")	builtin_examples::from_json: from_json("")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / from_json: from_json("{\"a\": [1e1000000000]}")	builtin_examples::from_json: from_json("{\"a\": [1e1000000000]}")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / decode: decode("a: 1e400", "yaml")	builtin_examples::decode: decode("a: 1e400", "yaml")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / decode: decode("a = inf", "toml")	builtin_examples::decode: decode("a = inf", "toml")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / decode: decode("a = 0.1", "toml")	builtin_examples::decode: decode("a = 0.1", "toml")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / encode: encode({a: 1}, "json")	builtin_examples::encode: encode({a: 1}, "json")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / encode: encode({b: [1, true], a: null}, "yaml")	builtin_examples::encode: encode({b: [1, true], a: null}, "yaml")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / encode: encode({a: 1}, "toml")	builtin_examples::encode: encode({a: 1}, "toml")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / encode: encode({a: "x y"}, "dotenv")	builtin_examples::encode: encode({a: "x y"}, "dotenv")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / encode: encode(1, "toml")	builtin_examples::encode: encode(1, "toml")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / encode: encode({a: 1}, "dotenv")	builtin_examples::encode: encode({a: 1}, "dotenv")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / encode: encode([{a: "1"}, {b: "2"}], "csv")	builtin_examples::encode: encode([{a: "1"}, {b: "2"}], "csv")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / encode: encode({a: 1}, "xml")	builtin_examples::encode: encode({a: 1}, "xml")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / decode: decode("a,b\n1,2\n", "csv")	builtin_examples::decode: decode("a,b\n1,2\n", "csv")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / decode: decode("x = 1\nd = 1979-05-27\n", "toml")	builtin_examples::decode: decode("x = 1\nd = 1979-05-27\n", "toml")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / decode: decode("- 1\n- yes\n- null\n", "yaml")	builtin_examples::decode: decode("- 1\n- yes\n- null\n", "yaml")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / decode: decode("A=b=c\n# x\nB='z'\n", "dotenv")	builtin_examples::decode: decode("A=b=c\n# x\nB='z'\n", "dotenv")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / decode: decode("{", "json")	builtin_examples::decode: decode("{", "json")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / decode: decode("{}", "xml")	builtin_examples::decode: decode("{}", "xml")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / cast: do {   r: Map<String, Number> = cast(from_json("{\"a\": 1}"))   get(r, "a") == 1 }	builtin_examples::cast: do {   r: Map<String, Number> = cast(from_json("{\"a\": 1}"))   get(r, "a") == 1 }
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / cast: do {   n: Number = cast(from_json("\"s\""))   n }	builtin_examples::cast: do {   n: Number = cast(from_json("\"s\""))   n }
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / base64_encode: base64_encode("é")	builtin_examples::base64_encode: base64_encode("é")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / base64_encode: base64_encode("")	builtin_examples::base64_encode: base64_encode("")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / base64_decode: base64_decode("aGk=")	builtin_examples::base64_decode: base64_decode("aGk=")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / base64_decode: base64_decode("aGk")	builtin_examples::base64_decode: base64_decode("aGk")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / base64_decode: base64_decode("Pz8-")	builtin_examples::base64_decode: base64_decode("Pz8-")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / base64_decode: base64_decode("!!!")	builtin_examples::base64_decode: base64_decode("!!!")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / base64_decode: base64_decode("/w==")	builtin_examples::base64_decode: base64_decode("/w==")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / sha256: sha256("abc")	builtin_examples::sha256: sha256("abc")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / sha256: sha256("")	builtin_examples::sha256: sha256("")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / md5: md5("abc")	builtin_examples::md5: md5("abc")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / md5: md5("")	builtin_examples::md5: md5("")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / get_env: length(get_env("PATH")) > 0	builtin_examples::get_env: length(get_env("PATH")) > 0
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / get_env: get_env(unset)	builtin_examples::get_env: get_env(unset)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / find_env: find_env(unset)	builtin_examples::find_env: find_env(unset)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / find_env: find_env("PATH") == get_env("PATH")	builtin_examples::find_env: find_env("PATH") == get_env("PATH")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / has_env: has_env(unset)	builtin_examples::has_env: has_env(unset)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / has_env: has_env("PATH")	builtin_examples::has_env: has_env("PATH")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / get_env_or: get_env_or(unset, "fallback")	builtin_examples::get_env_or: get_env_or(unset, "fallback")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / get_env_or: get_env_or("PATH", "") == get_env("PATH")	builtin_examples::get_env_or: get_env_or("PATH", "") == get_env("PATH")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / mark_secret: mark_secret("impl-spec-value")	builtin_examples::mark_secret: mark_secret("impl-spec-value")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / mark_secret: mark_secret(null)	builtin_examples::mark_secret: mark_secret(null)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / path_join: path_join(["a", "/b", "c"])	builtin_examples::path_join: path_join(["a", "/b", "c"])
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / path_join: path_join(["a", "", "b"])	builtin_examples::path_join: path_join(["a", "", "b"])
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / path_join: path_join(no_strings)	builtin_examples::path_join: path_join(no_strings)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / path_join: path_join(["a/", "./b", ".."])	builtin_examples::path_join: path_join(["a/", "./b", ".."])
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / dirname: dirname("a/b/c")	builtin_examples::dirname: dirname("a/b/c")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / dirname: dirname("abc")	builtin_examples::dirname: dirname("abc")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / dirname: dirname("/a")	builtin_examples::dirname: dirname("/a")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / dirname: dirname("a/")	builtin_examples::dirname: dirname("a/")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / dirname: dirname("/")	builtin_examples::dirname: dirname("/")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / dirname: dirname("//")	builtin_examples::dirname: dirname("//")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / basename: basename("a/b/c.txt")	builtin_examples::basename: basename("a/b/c.txt")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / basename: basename("a/b/")	builtin_examples::basename: basename("a/b/")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / basename: basename("/")	builtin_examples::basename: basename("/")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / extname: extname("a/b/c.tar.gz")	builtin_examples::extname: extname("a/b/c.tar.gz")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / extname: extname(".env")	builtin_examples::extname: extname(".env")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / extname: extname("a.b/c")	builtin_examples::extname: extname("a.b/c")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / extname: extname("a/.b.c")	builtin_examples::extname: extname("a/.b.c")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / extname: extname("a.")	builtin_examples::extname: extname("a.")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / extname: extname("a/..")	builtin_examples::extname: extname("a/..")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / normalize_path: normalize_path("/../a/./b//c/..")	builtin_examples::normalize_path: normalize_path("/../a/./b//c/..")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / normalize_path: normalize_path("../a/..")	builtin_examples::normalize_path: normalize_path("../a/..")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / normalize_path: normalize_path("a/../..")	builtin_examples::normalize_path: normalize_path("a/../..")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / normalize_path: normalize_path("./a")	builtin_examples::normalize_path: normalize_path("./a")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / normalize_path: normalize_path("/..")	builtin_examples::normalize_path: normalize_path("/..")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / is_absolute_path: is_absolute_path("/a")	builtin_examples::is_absolute_path: is_absolute_path("/a")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / is_absolute_path: is_absolute_path("a")	builtin_examples::is_absolute_path: is_absolute_path("a")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / is_absolute_path: is_absolute_path("")	builtin_examples::is_absolute_path: is_absolute_path("")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / read_file: read_file("greeting.txt", #local)	builtin_examples::read_file: read_file("greeting.txt", #local)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / read_file: read_file("missing.txt", #local)	builtin_examples::read_file: read_file("missing.txt", #local)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / write_file: write_file("out.txt", "x", #local)	builtin_examples::write_file: write_file("out.txt", "x", #local)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / file_exists: file_exists("greeting.txt", #local)	builtin_examples::file_exists: file_exists("greeting.txt", #local)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / file_exists: file_exists("missing.txt", #local)	builtin_examples::file_exists: file_exists("missing.txt", #local)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / remove_file: remove_file("out.txt", #local)	builtin_examples::remove_file: remove_file("out.txt", #local)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / make_dir: make_dir("d", #local)	builtin_examples::make_dir: make_dir("d", #local)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / list_dir: list_dir(".", #local)	builtin_examples::list_dir: list_dir(".", #local)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / glob: glob("src/*.lask", #local)	builtin_examples::glob: glob("src/*.lask", #local)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / log: log("x")	builtin_examples::log: log("x")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / uuid: regex_test(uuid(), "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$")	builtin_examples::uuid: regex_test(uuid(), "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / uuid: uuid() != uuid()	builtin_examples::uuid: uuid() != uuid()
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / random_string: regex_test(random_string(16), "^[0-9a-z]{16}$")	builtin_examples::random_string: regex_test(random_string(16), "^[0-9a-z]{16}$")
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / random_string: random_string(0)	builtin_examples::random_string: random_string(0)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / random_string: random_string(-1)	builtin_examples::random_string: random_string(-1)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / random_string: random_string(1.5)	builtin_examples::random_string: random_string(1.5)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / backoff_jitter: every(zip(backoff_jitter([1, 2, 0]), [1, 2, 0]), \(p) -> p.first >= 0 && p.first <= p.second)	builtin_examples::backoff_jitter: every(zip(backoff_jitter([1, 2, 0]), [1, 2, 0]), \(p) -> p.first >= 0 && p.first <= p.second)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / backoff_jitter: backoff_jitter(none)	builtin_examples::backoff_jitter: backoff_jitter(none)
+unit	Language.Lask.Builtins.Impl / built-ins (spec 15) / backoff_jitter: backoff_jitter([-1])	builtin_examples::backoff_jitter: backoff_jitter([-1])
+unit	Language.Lask.Builtins.Path / path_join (spec 15.10) / joins with a single separator	eval::path::joins_with_a_single_separator
+unit	Language.Lask.Builtins.Path / path_join (spec 15.10) / drops empty parts	eval::path::drops_empty_parts
+unit	Language.Lask.Builtins.Path / path_join (spec 15.10) / lets an absolute part discard what came before	eval::path::lets_an_absolute_part_discard_what_came_before
+unit	Language.Lask.Builtins.Path / path_join (spec 15.10) / normalizes the result	eval::path::normalizes_the_result
+unit	Language.Lask.Builtins.Path / dirname / returns the parent	eval::path::returns_the_parent
+unit	Language.Lask.Builtins.Path / dirname / returns . when there is no separator	eval::path::returns_when_there_is_no_separator
+unit	Language.Lask.Builtins.Path / dirname / returns / for a child of the root	eval::path::returns_for_a_child_of_the_root
+unit	Language.Lask.Builtins.Path / dirname / ignores trailing separators	eval::path::ignores_trailing_separators
+unit	Language.Lask.Builtins.Path / basename / returns the final component	eval::path::returns_the_final_component
+unit	Language.Lask.Builtins.Path / basename / ignores trailing separators	eval::path::basename_ignores_trailing_separators
+unit	Language.Lask.Builtins.Path / extname / returns the final extension with its dot	eval::path::returns_the_final_extension_with_its_dot
+unit	Language.Lask.Builtins.Path / extname / is empty without an extension	eval::path::is_empty_without_an_extension
+unit	Language.Lask.Builtins.Path / extname / treats a dotfile as having no extension	eval::path::treats_a_dotfile_as_having_no_extension
+unit	Language.Lask.Builtins.Path / normalize_path / collapses separators and dot components	eval::path::collapses_separators_and_dot_components
+unit	Language.Lask.Builtins.Path / normalize_path / resolves .. lexically	eval::path::resolves_lexically
+unit	Language.Lask.Builtins.Path / normalize_path / keeps a leading .. of a relative path	eval::path::keeps_a_leading_of_a_relative_path
+unit	Language.Lask.Builtins.Path / normalize_path / cannot ascend past the root	eval::path::cannot_ascend_past_the_root
+unit	Language.Lask.Builtins.Path / normalize_path / keeps the root and the current directory representable	eval::path::keeps_the_root_and_the_current_directory_representable
+unit	Language.Lask.Builtins.Path / is_absolute_path / is true only for a leading separator	eval::path::is_true_only_for_a_leading_separator
+unit	Language.Lask.Builtins.Regex / regex_test (spec 15.3) / matches anywhere in the subject	check::regex::matches_anywhere_in_the_text
+unit	Language.Lask.Builtins.Regex / regex_full_test (spec 15.3) / matches only the whole subject	check::regex::matches_only_the_whole_text
+unit	Language.Lask.Builtins.Regex / regex_full_test (spec 15.3) / does not take one line for the whole	check::regex::does_not_take_one_line_for_the_whole
+unit	Language.Lask.Builtins.Regex / regex_full_test (spec 15.3) / tries every alternative, not the first that matches	check::regex::tries_every_alternative_not_the_first_that_matches
+unit	Language.Lask.Builtins.Regex / regex_full_test (spec 15.3) / matches the empty subject with a pattern that matches empty	check::regex::matches_the_empty_text_with_a_pattern_that_matches_empty
+unit	Language.Lask.Builtins.Regex / regex_match / returns the whole match followed by each group	check::regex::returns_the_whole_match_followed_by_each_group
+unit	Language.Lask.Builtins.Regex / regex_match / returns an empty array when there is no match	check::regex::returns_an_empty_array_when_there_is_no_match
+unit	Language.Lask.Builtins.Regex / regex_replace / replaces every match	check::regex::replaces_every_match
+unit	Language.Lask.Builtins.Regex / regex_replace / expands group references	check::regex::expands_group_references
+unit	Language.Lask.Builtins.Regex / regex_replace / expands $$ as a literal dollar	check::regex::expands_two_dollars_as_one
+unit	Language.Lask.Builtins.Regex / regex_replace / leaves a subject with no match alone	check::regex::leaves_a_text_with_no_match_alone
+unit	Language.Lask.Builtins.Regex / the escapes POSIX lacks (translate) / rewrites \d, \w and \s into the classes they stand for	check::regex::reads_the_escapes_of_digits_words_and_spaces_as_the_classes_they_stand_for
+unit	Language.Lask.Builtins.Regex / the escapes POSIX lacks (translate) / negates them	check::regex::negates_them
+unit	Language.Lask.Builtins.Regex / the escapes POSIX lacks (translate) / matches with them	check::regex::matches_with_them
+unit	Language.Lask.Builtins.Regex / the escapes POSIX lacks (translate) / expands them inside a character class	check::regex::reads_them_inside_a_character_class
+unit	Language.Lask.Builtins.Regex / the escapes POSIX lacks (translate) / rejects a negated escape inside a character class	check::regex::rejects_a_negated_escape_inside_a_character_class
+unit	Language.Lask.Builtins.Regex / the escapes POSIX lacks (translate) / passes an escaped metacharacter through	check::regex::keeps_an_escaped_metacharacter_literal
+unit	Language.Lask.Builtins.Regex / the escapes POSIX lacks (translate) / keeps a leading ] and ^ literal inside a class	check::regex::keeps_a_leading_bracket_and_caret_literal_inside_a_class
+unit	Language.Lask.Builtins.Regex / malformed patterns / are rejected rather than matched	check::regex::rejects_malformed_patterns
 unit	Language.Lask.Builtins.Shell / Language.Lask.Builtins.Shell (spec 6.6, 15.5) / quotes a value outside quotes as one word that expands to it	check::shell::quotes_a_value_outside_quotes_as_one_word_that_expands_to_it
 unit	Language.Lask.Builtins.Shell / Language.Lask.Builtins.Shell (spec 6.6, 15.5) / escapes a value inside single quotes so that they expand to it	check::shell::escapes_a_value_inside_single_quotes_so_that_they_expand_to_it
 unit	Language.Lask.Builtins.Shell / Language.Lask.Builtins.Shell (spec 6.6, 15.5) / escapes a value inside double quotes so that they expand to it	check::shell::escapes_a_value_inside_double_quotes_so_that_they_expand_to_it
@@ -621,6 +1132,27 @@ unit	Language.Lask.CommandSchema / abbreviations (appendix A) / reads none by de
 unit	Language.Lask.CommandSchema / abbreviations (appendix A) / inherits the setting of the parent	check::command_schema::inherits_the_setting_of_the_parent
 unit	Language.Lask.Core.Lint / Language.Lask.Core.Lint / finds nothing in any example program the elaborator accepts	check::lint::finds_nothing_in_any_example_program_the_elaborator_accepts
 unit	Language.Lask.Core.Lint / Language.Lask.Core.Lint / reports an unbound local, a missing declaration, a missing built-in and arity errors	check::lint::reports_an_unbound_local_a_missing_declaration_a_missing_built_in_and_arity_errors
+unit	Language.Lask.Core.Prove / proveDecl / proves only what holds of every value, and refutes only what holds of none	eval::prover::proves_only_what_holds_of_every_value_and_refutes_only_what_holds_of_none
+unit	Language.Lask.Core.Prove / proveDecl / proves only what holds of every array built, and refutes only what holds of none	eval::prover::proves_only_what_holds_of_every_array_built
+unit	Language.Lask.Core.Prove / proveDecl / proves of a reduce only what holds of every array reduced	eval::prover::proves_of_a_reduce_only_what_holds_of_every_array_reduced
+unit	Language.Lask.Core.Prove / proveDecl / knows of the string and array built-ins only what holds when run	eval::prover::knows_of_the_string_and_array_builtins_only_what_holds_when_run
+unit	Language.Lask.Core.Prove / proveDecl / shows only values under which the check fails when run	eval::prover::shows_only_values_under_which_the_check_fails_when_run
+unit	Language.Lask.Core.Prove / proveDecl / gives values under which an unproven result breaks	eval::prover::gives_values_under_which_an_unproven_result_breaks
+unit	Language.Lask.Core.Prove / proveDecl / shows a number briefly when a brief one breaks it too	eval::prover::shows_a_number_briefly_when_a_brief_one_breaks_it_too
+unit	Language.Lask.Core.Prove / proveDecl / shows a very small number with an exponent	eval::prover::shows_a_very_small_number_with_an_exponent
+unit	Language.Lask.Core.Prove / proveDecl / decides a floor of a product within seconds	eval::prover::decides_a_floor_of_a_product_within_seconds
+unit	Language.Lask.Core.Prove / proveDecl / shows no values that break only a quotient left unknown	eval::prover::shows_no_values_that_break_only_a_quotient_left_unknown
+unit	Language.Lask.Core.Prove / proveDecl / knows a quotient of a literal divisor of twos and fives exactly (spec 6.2)	eval::prover::knows_a_quotient_of_a_literal_divisor_of_twos_and_fives_exactly
+unit	Language.Lask.Core.Prove / proveDecl / knows a quotient of any other literal divisor within its 34 significant digits	eval::prover::knows_a_quotient_of_any_other_literal_divisor_within_its_digits
+unit	Language.Lask.Core.Prove / proveDecl / shows values that a quotient leads to, as division gives it	eval::prover::shows_values_that_a_quotient_leads_to_as_division_gives_it
+unit	Language.Lask.Core.Prove / proveDecl / looks again for values when division is exact at those found first	eval::prover::looks_again_for_values_when_division_is_exact_at_those_found_first
+unit	Language.Lask.Core.Prove / proveDecl / shows a whole number so large that a quotient of it rounds to 1	eval::prover::shows_a_whole_number_so_large_that_a_quotient_of_it_rounds_to_1
+unit	Language.Lask.Core.Prove / proveDecl / shows no values a remainder of a divisor not a literal only seems to reach	eval::prover::shows_no_values_a_remainder_of_a_divisor_not_a_literal_only_seems_to_reach
+unit	Language.Lask.Core.Prove / proveDecl / compares values of more cases than are compared case by case	eval::prover::compares_values_of_more_cases_than_are_compared_case_by_case
+unit	Language.Lask.Core.Prove / proveDecl / shows values under which a quotient breaks the check	eval::prover::shows_values_under_which_a_quotient_breaks_the_check
+unit	Language.Lask.Core.Prove / proveDecl / proves the parity of products of whole numbers	eval::prover::proves_the_parity_of_products_of_whole_numbers
+unit	Language.Lask.Core.Prove / proveDecl / proves no more of whole numbers than holds of them	eval::prover::proves_no_more_of_whole_numbers_than_holds_of_them
+unit	Language.Lask.Core.Prove / proveDecl / refutes what no value of the parameters it reads satisfies, whatever the others are	eval::prover::refutes_what_no_value_of_the_parameters_it_reads_satisfies
 unit	Language.Lask.Corpus / test/unit/corpus / holds cases	corpus::finds the cases
 unit	Language.Lask.Corpus / test/unit/corpus / commands/hole-placement.lask	corpus::commands/hole-placement.lask
 unit	Language.Lask.Corpus / test/unit/corpus / commands/misspelt-beside-declared.lask	corpus::commands/misspelt-beside-declared.lask
@@ -1675,6 +2207,411 @@ unit	Language.Lask.Module.Resolve / types / resolves namespace-qualified type re
 unit	Language.Lask.Module.Resolve / types / reports missing namespace type aliases	check::resolve::reports_missing_namespace_type_aliases
 unit	Language.Lask.Module.Resolve / types / reports a qualified type reference through an unbound namespace	check::resolve::reports_a_qualified_type_reference_through_an_unbound_namespace
 unit	Language.Lask.Module.Resolve / types / rejects a qualified reference to an internal type alias	check::resolve::rejects_a_qualified_reference_to_an_internal_type_alias
+unit	Language.Lask.Prover.Affix / Language.Lask.Prover.Affix / ends with a literal exactly when the joined string does	check::affix::ends_with_a_literal_exactly_when_the_joined_string_does
+unit	Language.Lask.Prover.Affix / Language.Lask.Prover.Affix / begins with a literal exactly when the joined string does	check::affix::begins_with_a_literal_exactly_when_the_joined_string_does
+unit	Language.Lask.Prover.Affix / Language.Lask.Prover.Affix / contains a literal exactly when the joined string does	check::affix::contains_a_literal_exactly_when_the_joined_string_does
+unit	Language.Lask.Runtime.CancelScope / cancellation scopes / cancels what was started inside it	eval::cancellation::cancels_what_was_started_inside_it
+unit	Language.Lask.Runtime.CancelScope / cancellation scopes / cancels what a computation started inside it started in turn	eval::cancellation::cancels_what_a_computation_started_inside_it_started_in_turn
+unit	Language.Lask.Runtime.CancelScope / cancellation scopes / leaves alone what was started outside it	eval::cancellation::leaves_alone_what_was_started_outside_it
+unit	Language.Lask.Runtime.CancelScope / cancellation scopes / cancels an inner scope's members with the outer one, and not the reverse	eval::cancellation::cancels_an_inner_scopes_members_with_the_outer_one_and_not_the_reverse
+unit	Language.Lask.Runtime.CancelScope / cancellation scopes / has no members once it is closed	eval::cancellation::has_no_members_once_it_is_closed
+unit	Language.Lask.Runtime.CancelScope / cancellation scopes / lets a member that has finished be cancelled without effect	eval::cancellation::lets_a_member_that_has_finished_be_cancelled_without_effect
+unit	Language.Lask.Runtime.CancelScope / cancellation scopes / does not take in what another run starts	eval::cancellation::does_not_take_in_what_another_run_starts
+unit	Language.Lask.Runtime.Concurrency / race (spec 15.6) / returns the first to finish, wherever it stands, and stops the others	eval::concurrency::returns_the_first_to_finish_wherever_it_stands_and_stops_the_others
+unit	Language.Lask.Runtime.Concurrency / race (spec 15.6) / fails with a failure that comes first, unchanged	eval::concurrency::fails_with_a_failure_that_comes_first_unchanged
+unit	Language.Lask.Runtime.Concurrency / race (spec 15.6) / returns the result of a single handle	eval::concurrency::returns_the_result_of_a_single_handle
+unit	Language.Lask.Runtime.Concurrency / race (spec 15.6) / returns once the finally blocks of the others have ended	eval::concurrency::returns_once_the_finally_blocks_of_the_others_have_ended
+unit	Language.Lask.Runtime.Concurrency / race (spec 15.6) / lets nothing a loser would have done next happen	eval::concurrency::lets_nothing_a_loser_would_have_done_next_happen
+unit	Language.Lask.Runtime.Concurrency / race (spec 15.6) / stops what a loser started with async	eval::concurrency::stops_what_a_loser_started_with_async
+unit	Language.Lask.Runtime.Concurrency / all (spec 15.6) / returns the results in the order of the handles, not of finishing	eval::concurrency::returns_the_results_in_the_order_of_the_handles_not_of_finishing
+unit	Language.Lask.Runtime.Concurrency / all (spec 15.6) / runs the computations at the same time	eval::concurrency::runs_the_computations_at_the_same_time
+unit	Language.Lask.Runtime.Concurrency / all (spec 15.6) / fails at the first failure in time, wherever it stands, and stops the rest	eval::concurrency::fails_at_the_first_failure_in_time_wherever_it_stands_and_stops_the_rest
+unit	Language.Lask.Runtime.Concurrency / all (spec 15.6) / fails with the failure that came first when several fail	eval::concurrency::fails_with_the_failure_that_came_first_when_several_fail
+unit	Language.Lask.Runtime.Concurrency / all (spec 15.6) / returns once the finally blocks of the others have ended	eval::concurrency::all_returns_once_the_finally_blocks_of_the_others_have_ended
+unit	Language.Lask.Runtime.Concurrency / all (spec 15.6) / stops what the others started with async, leaving none running	eval::concurrency::stops_what_the_others_started_with_async_leaving_none_running
+unit	Language.Lask.Runtime.Concurrency / all (spec 15.6) / is the empty array for no handles	eval::concurrency::is_the_empty_array_for_no_handles
+unit	Language.Lask.Runtime.Concurrency / all (spec 15.6) / reads a handle given twice, or already awaited, as await does	eval::concurrency::reads_a_handle_given_twice_or_already_awaited_as_await_does
+unit	Language.Lask.Runtime.Concurrency / await (spec 6.3, 8.6) / re-raises the same failure every time	eval::concurrency::re_raises_the_same_failure_every_time
+unit	Language.Lask.Runtime.Concurrency / await (spec 6.3, 8.6) / starts the computation without waiting for it	eval::concurrency::starts_the_computation_without_waiting_for_it
+unit	Language.Lask.Runtime.Concurrency / timeout and the finally blocks it abandons (spec 8.10, 15.7) / waits for the finally block of the body it abandons, past its limit	eval::concurrency::waits_for_the_finally_block_of_the_body_it_abandons_past_its_limit
+unit	Language.Lask.Runtime.Concurrency / timeout and the finally blocks it abandons (spec 8.10, 15.7) / abandons a finally block already running at the limit, and does not start it again	eval::concurrency::abandons_a_finally_block_already_running_at_the_limit_and_does_not
+unit	Language.Lask.Runtime.Concurrency / timeout and the finally blocks it abandons (spec 8.10, 15.7) / lets an enclosing timeout abandon the finally block an inner one waits for	eval::concurrency::lets_an_enclosing_timeout_abandon_the_finally_block_an_inner_one_waits
+unit	Language.Lask.Runtime.Concurrency / timeout and the finally blocks it abandons (spec 8.10, 15.7) / stops what the body started with async and left running	eval::concurrency::stops_what_the_body_started_with_async_and_left_running
+unit	Language.Lask.Runtime.Concurrency / timeout and the finally blocks it abandons (spec 8.10, 15.7) / runs the finally block of a computation the body started	eval::concurrency::runs_the_finally_block_of_a_computation_the_body_started
+unit	Language.Lask.Runtime.Concurrency / timeout and the finally blocks it abandons (spec 8.10, 15.7) / leaves alone what a body that ends in time started	eval::concurrency::leaves_alone_what_a_body_that_ends_in_time_started
+unit	Language.Lask.Runtime.Concurrency / finally runs exactly once (spec 6.9, 8.10) / on success	eval::concurrency::on_success
+unit	Language.Lask.Runtime.Concurrency / finally runs exactly once (spec 6.9, 8.10) / on failure, which goes on	eval::concurrency::on_failure_which_goes_on
+unit	Language.Lask.Runtime.Concurrency / finally runs exactly once (spec 6.9, 8.10) / after the catch block, with catch and finally both given	eval::concurrency::after_the_catch_block_with_catch_and_finally_both_given
+unit	Language.Lask.Runtime.Concurrency / finally runs exactly once (spec 6.9, 8.10) / after a catch block that fails, whose failure goes on	eval::concurrency::after_a_catch_block_that_fails_whose_failure_goes_on
+unit	Language.Lask.Runtime.Concurrency / finally runs exactly once (spec 6.9, 8.10) / innermost first, when a failure crosses several	eval::concurrency::innermost_first_when_a_failure_crosses_several
+unit	Language.Lask.Runtime.Concurrency / sequencing (spec 8.4, 8.5, 8.10) / runs the statements of a do block in order, stopping at a failure	eval::concurrency::runs_the_statements_of_a_do_block_in_order_stopping_at_a_failure
+unit	Language.Lask.Runtime.Concurrency / sequencing (spec 8.4, 8.5, 8.10) / stops map at the first failure	eval::concurrency::stops_map_at_the_first_failure
+unit	Language.Lask.Runtime.Concurrency / sequencing (spec 8.4, 8.5, 8.10) / evaluates only the branch taken	eval::concurrency::evaluates_only_the_branch_taken
+unit	Language.Lask.Runtime.Eval / literals and operators (spec 8.1) / evaluates arithmetic with precedence	eval::evaluation::evaluates_arithmetic_with_precedence
+unit	Language.Lask.Runtime.Eval / literals and operators (spec 8.1) / formats integer results without a fraction	eval::evaluation::formats_integer_results_without_a_fraction
+unit	Language.Lask.Runtime.Eval / literals and operators (spec 8.1) / evaluates comparisons and logic with short-circuit	eval::evaluation::evaluates_comparisons_and_logic_with_short_circuit
+unit	Language.Lask.Runtime.Eval / literals and operators (spec 8.1) / expands sugar to the built-ins whatever their names are bound to (spec 7.6)	eval::evaluation::expands_sugar_to_the_built_ins_whatever_their_names_are_bound_to
+unit	Language.Lask.Runtime.Eval / literals and operators (spec 8.1) / registers a !! value through the built-in mark_secret whatever the name is bound to	eval::evaluation::registers_a_value_through_the_built_in_mark_secret_whatever_the_name_is
+unit	Language.Lask.Runtime.Eval / literals and operators (spec 8.1) / binds && tighter than || (spec 6.2)	eval::evaluation::binds_tighter_than
+unit	Language.Lask.Runtime.Eval / literals and operators (spec 8.1) / orders strings by code point	eval::evaluation::orders_strings_by_code_point
+unit	Language.Lask.Runtime.Eval / literals and operators (spec 8.1) / negates with unary minus, binding tighter than the binary operators	eval::evaluation::negates_with_unary_minus_binding_tighter_than_the_binary_operators
+unit	Language.Lask.Runtime.Eval / literals and operators (spec 8.1) / short-circuits && without evaluating the right side	eval::evaluation::short_circuits_without_evaluating_the_right_side
+unit	Language.Lask.Runtime.Eval / literals and operators (spec 8.1) / compares structurally	eval::evaluation::compares_structurally
+unit	Language.Lask.Runtime.Eval / literals and operators (spec 8.1) / compares environments structurally (spec 8.8)	eval::evaluation::compares_environments_structurally
+unit	Language.Lask.Runtime.Eval / runnables (spec 6.7, 8.8, 15.5) / is the sugar #head{...} for runnable(...)	eval::evaluation::is_the_sugar_head_for_runnable
+unit	Language.Lask.Runtime.Eval / runnables (spec 6.7, 8.8, 15.5) / leaves out an option given null	eval::evaluation::leaves_out_an_option_given_null
+unit	Language.Lask.Runtime.Eval / runnables (spec 6.7, 8.8, 15.5) / keeps the image of a function's default, or the one its caller passes	eval::evaluation::keeps_the_image_of_a_functions_default_or_the_one_its_caller_passes
+unit	Language.Lask.Runtime.Eval / runnables (spec 6.7, 8.8, 15.5) / takes no run option on a local environment reached as a value	eval::evaluation::takes_no_run_option_on_a_local_environment_reached_as_a_value
+unit	Language.Lask.Runtime.Eval / runnables (spec 6.7, 8.8, 15.5) / is a function value taking an environment alone	eval::evaluation::is_a_function_value_taking_an_environment_alone
+unit	Language.Lask.Runtime.Eval / strings / interpolates expressions	eval::evaluation::interpolates_expressions
+unit	Language.Lask.Runtime.Eval / strings / runs builtins: split/join/replace/to_upper	eval::evaluation::runs_builtins_split_join_replace_to_upper
+unit	Language.Lask.Runtime.Eval / strings / counts length in characters	eval::evaluation::counts_length_in_characters
+unit	Language.Lask.Runtime.Eval / functions and scoping (spec 8.2, 8.3) / captures the definition environment in closures	eval::evaluation::captures_the_definition_environment_in_closures
+unit	Language.Lask.Runtime.Eval / functions and scoping (spec 8.2, 8.3) / fills keyword defaults at call time	eval::evaluation::fills_keyword_defaults_at_call_time
+unit	Language.Lask.Runtime.Eval / functions and scoping (spec 8.2, 8.3) / binds keyword arguments by name	eval::evaluation::binds_keyword_arguments_by_name
+unit	Language.Lask.Runtime.Eval / functions and scoping (spec 8.2, 8.3) / evaluates defaults in the scope of preceding parameters	eval::evaluation::evaluates_defaults_in_the_scope_of_preceding_parameters
+unit	Language.Lask.Runtime.Eval / functions and scoping (spec 8.2, 8.3) / collects variadic arguments	eval::evaluation::collects_variadic_arguments
+unit	Language.Lask.Runtime.Eval / functions and scoping (spec 8.2, 8.3) / binds empty variadic to an empty array	eval::evaluation::binds_empty_variadic_to_an_empty_array
+unit	Language.Lask.Runtime.Eval / functions and scoping (spec 8.2, 8.3) / binds a keyword argument with a default in a recursive call	eval::evaluation::binds_a_keyword_argument_with_a_default_in_a_recursive_call
+unit	Language.Lask.Runtime.Eval / functions and scoping (spec 8.2, 8.3) / collects variadic arguments in a recursive call	eval::evaluation::collects_variadic_arguments_in_a_recursive_call
+unit	Language.Lask.Runtime.Eval / functions and scoping (spec 8.2, 8.3) / a variadic function as a value, which takes its array as one argument (spec 6.1, 7.5) / given to a function	eval::evaluation::given_to_a_function
+unit	Language.Lask.Runtime.Eval / functions and scoping (spec 8.2, 8.3) / a variadic function as a value, which takes its array as one argument (spec 6.1, 7.5) / given to a built-in	eval::evaluation::given_to_a_built_in
+unit	Language.Lask.Runtime.Eval / functions and scoping (spec 8.2, 8.3) / a variadic function as a value, which takes its array as one argument (spec 6.1, 7.5) / held by a declaration, by a block and by a field	eval::evaluation::held_by_a_declaration_by_a_block_and_by_a_field
+unit	Language.Lask.Runtime.Eval / functions and scoping (spec 8.2, 8.3) / a variadic function as a value, which takes its array as one argument (spec 6.1, 7.5) / composed, on either side	eval::evaluation::composed_on_either_side
+unit	Language.Lask.Runtime.Eval / functions and scoping (spec 8.2, 8.3) / a variadic function as a value, which takes its array as one argument (spec 6.1, 7.5) / written as a lambda	eval::evaluation::written_as_a_lambda
+unit	Language.Lask.Runtime.Eval / functions and scoping (spec 8.2, 8.3) / a variadic function as a value, which takes its array as one argument (spec 6.1, 7.5) / declared in a block	eval::evaluation::declared_in_a_block
+unit	Language.Lask.Runtime.Eval / functions and scoping (spec 8.2, 8.3) / a variadic function as a value, which takes its array as one argument (spec 6.1, 7.5) / but called by its name collects, a lambda where it is written included	eval::evaluation::but_called_by_its_name_collects_a_lambda_where_it_is_written_included
+unit	Language.Lask.Runtime.Eval / functions and scoping (spec 8.2, 8.3) / pipes and composition	eval::evaluation::pipes_and_composition
+unit	Language.Lask.Runtime.Eval / control (spec 8.4, 8.5) / evaluates do blocks sequentially	eval::evaluation::evaluates_do_blocks_sequentially
+unit	Language.Lask.Runtime.Eval / control (spec 8.4, 8.5) / evaluates only the selected branch	eval::evaluation::evaluates_only_the_selected_branch
+unit	Language.Lask.Runtime.Eval / control (spec 8.4, 8.5) / evaluates only the selected branch of a conditional (spec 6.2)	eval::evaluation::evaluates_only_the_selected_branch_of_a_conditional
+unit	Language.Lask.Runtime.Eval / control (spec 8.4, 8.5) / evaluates only the selected case arm (spec 6.4)	eval::evaluation::evaluates_only_the_selected_case_arm
+unit	Language.Lask.Runtime.Eval / control (spec 8.4, 8.5) / stops testing heads at the first match	eval::evaluation::stops_testing_heads_at_the_first_match
+unit	Language.Lask.Runtime.Eval / control (spec 8.4, 8.5) / matches any of an arm's heads	eval::evaluation::matches_any_of_an_arms_heads
+unit	Language.Lask.Runtime.Eval / control (spec 8.4, 8.5) / falls through to the else arm	eval::evaluation::falls_through_to_the_else_arm
+unit	Language.Lask.Runtime.Eval / control (spec 8.4, 8.5) / dispatches on the value of a command scrutinee	eval::evaluation::dispatches_on_the_value_of_a_command_scrutinee
+unit	Language.Lask.Runtime.Eval / control (spec 8.4, 8.5) / takes the first true arm of the condition form	eval::evaluation::takes_the_first_true_arm_of_the_condition_form
+unit	Language.Lask.Runtime.Eval / control (spec 8.4, 8.5) / maps for expressions in order	eval::evaluation::maps_for_expressions_in_order
+unit	Language.Lask.Runtime.Eval / control (spec 8.4, 8.5) / evaluates an if without else to null when its condition is false (spec 6.4)	eval::evaluation::evaluates_an_if_without_else_to_null_when_its_condition_is_false
+unit	Language.Lask.Runtime.Eval / control (spec 8.4, 8.5) / continues past an if without else whose condition is false	eval::evaluation::continues_past_an_if_without_else_whose_condition_is_false
+unit	Language.Lask.Runtime.Eval / collections / indexes arrays and records	eval::evaluation::indexes_arrays_and_records
+unit	Language.Lask.Runtime.Eval / collections / fails on out-of-range indexes	eval::evaluation::fails_on_out_of_range_indexes
+unit	Language.Lask.Runtime.Eval / collections / fails on missing map keys	eval::evaluation::fails_on_missing_map_keys
+unit	Language.Lask.Runtime.Eval / collections / has_key guards get	eval::evaluation::has_key_guards_get
+unit	Language.Lask.Runtime.Eval / collections / appends and concatenates arrays	eval::evaluation::appends_and_concatenates_arrays
+unit	Language.Lask.Runtime.Eval / numeric edge cases / fails division by zero	eval::evaluation::fails_division_by_zero
+unit	Language.Lask.Runtime.Eval / numeric edge cases / fails div builtin by zero	eval::evaluation::fails_div_builtin_by_zero
+unit	Language.Lask.Runtime.Eval / numeric edge cases / computes mod, floor, ceil, abs	eval::evaluation::computes_mod_floor_ceil_abs
+unit	Language.Lask.Runtime.Eval / numeric edge cases / divides exactly when the quotient ends, and otherwise to 34 significant digits (spec 6.2)	eval::evaluation::divides_exactly_when_the_quotient_ends_and_otherwise_to_34_significant
+unit	Language.Lask.Runtime.Eval / numeric edge cases / indexes an array by the number itself, not its double	eval::evaluation::indexes_an_array_by_the_number_itself_not_its_double
+unit	Language.Lask.Runtime.Eval / numeric edge cases / refuses a result beyond the range of Number (spec 4.1)	eval::evaluation::refuses_a_result_beyond_the_range_of_number
+unit	Language.Lask.Runtime.Eval / numeric edge cases / takes a result too small to tell from zero as 0	eval::evaluation::takes_a_result_too_small_to_tell_from_zero_as_0
+unit	Language.Lask.Runtime.Eval / numeric edge cases / squares its way to the bound and stops there	eval::evaluation::squares_its_way_to_the_bound_and_stops_there
+unit	Language.Lask.Runtime.Eval / errors (spec 8.10, 15.7) / catches user failures with try/catch	eval::evaluation::catches_user_failures_with_try_catch
+unit	Language.Lask.Runtime.Eval / errors (spec 8.10, 15.7) / does not run the handler on success	eval::evaluation::does_not_run_the_handler_on_success
+unit	Language.Lask.Runtime.Eval / errors (spec 8.10, 15.7) / propagates uncaught failures	eval::evaluation::propagates_uncaught_failures
+unit	Language.Lask.Runtime.Eval / errors (spec 8.10, 15.7) / runs finally on both paths and keeps the body value	eval::evaluation::runs_finally_on_both_paths_and_keeps_the_body_value
+unit	Language.Lask.Runtime.Eval / errors (spec 8.10, 15.7) / rethrows after finally	eval::evaluation::rethrows_after_finally
+unit	Language.Lask.Runtime.Eval / errors (spec 8.10, 15.7) / constructs errors with error()	eval::evaluation::constructs_errors_with_error
+unit	Language.Lask.Runtime.Eval / errors (spec 8.10, 15.7) / catches inner failures innermost-first	eval::evaluation::catches_inner_failures_innermost_first
+unit	Language.Lask.Runtime.Eval / commands (spec 8.7, via mock runner) / returns stdout for $ on success	eval::evaluation::returns_stdout_for_on_success
+unit	Language.Lask.Runtime.Eval / commands (spec 8.7, via mock runner) / returns the whole result for $*	eval::evaluation::returns_the_whole_result_for
+unit	Language.Lask.Runtime.Eval / commands (spec 8.7, via mock runner) / fails with the exit code and stderr for $ on non-zero	eval::evaluation::fails_with_the_exit_code_and_stderr_for_on_non_zero
+unit	Language.Lask.Runtime.Eval / commands (spec 8.7, via mock runner) / exposes the command exit code to catch	eval::evaluation::exposes_the_command_exit_code_to_catch
+unit	Language.Lask.Runtime.Eval / commands (spec 8.7, via mock runner) / command failures carry the exit code	eval::evaluation::command_failures_carry_the_exit_code
+unit	Language.Lask.Runtime.Eval / commands (spec 8.7, via mock runner) / interpolates into command strings as one quoted word	eval::evaluation::interpolates_into_command_strings_as_one_quoted_word
+unit	Language.Lask.Runtime.Eval / commands (spec 8.7, via mock runner) / escapes a hole for the quotes it is written in (spec 6.6)	eval::evaluation::escapes_a_hole_for_the_quotes_it_is_written_in
+unit	Language.Lask.Runtime.Eval / commands (spec 8.7, via mock runner) / substitutes a hole written #!{e} as it is (spec 6.6)	eval::evaluation::substitutes_a_hole_written_e_as_it_is
+unit	Language.Lask.Runtime.Eval / commands (spec 8.7, via mock runner) / keeps an escaped #!{ as text	eval::evaluation::keeps_an_escaped_as_text
+unit	Language.Lask.Runtime.Eval / commands (spec 8.7, via mock runner) / escapes a hole that calls a function named raw like any other	eval::evaluation::escapes_a_hole_that_calls_a_function_named_raw_like_any_other
+unit	Language.Lask.Runtime.Eval / commands (spec 8.7, via mock runner) / propagates infrastructure failures	eval::evaluation::propagates_infrastructure_failures
+unit	Language.Lask.Runtime.Eval / async (spec 8.6) / awaits spawned computations	eval::evaluation::awaits_spawned_computations
+unit	Language.Lask.Runtime.Eval / async (spec 8.6) / runs all and preserves input order	eval::evaluation::runs_all_and_preserves_input_order
+unit	Language.Lask.Runtime.Eval / async (spec 8.6) / rethrows failures at await	eval::evaluation::rethrows_failures_at_await
+unit	Language.Lask.Runtime.Eval / async (spec 8.6) / repeated await returns the same result	eval::evaluation::repeated_await_returns_the_same_result
+unit	Language.Lask.Runtime.Eval / async (spec 8.6) / rethrows the failure unchanged, with its own code (spec 6.3, 15.6)	eval::evaluation::rethrows_the_failure_unchanged_with_its_own_code
+unit	Language.Lask.Runtime.Eval / async (spec 8.6) / fails race on an empty array as an argument outside its domain	eval::evaluation::fails_race_on_an_empty_array_as_an_argument_outside_its_domain
+unit	Language.Lask.Runtime.Eval / serialization and cast (spec 13, 15.8) / encodes records to JSON	eval::evaluation::encodes_records_to_json
+unit	Language.Lask.Runtime.Eval / serialization and cast (spec 13, 15.8) / decodes and casts JSON	eval::evaluation::decodes_and_casts_json
+unit	Language.Lask.Runtime.Eval / serialization and cast (spec 13, 15.8) / fails cast on mismatching data	eval::evaluation::fails_cast_on_mismatching_data
+unit	Language.Lask.Runtime.Eval / serialization and cast (spec 13, 15.8) / names the path and the two types in the cast failure message	eval::evaluation::names_the_path_and_the_two_types_in_the_cast_failure_message
+unit	Language.Lask.Runtime.Eval / serialization and cast (spec 13, 15.8) / casts records to maps	eval::evaluation::casts_records_to_maps
+unit	Language.Lask.Runtime.Eval / serialization and cast (spec 13, 15.8) / fails on invalid JSON with E-IO-DATA-DECODE	eval::evaluation::fails_on_invalid_json_with_e_io_data_decode
+unit	Language.Lask.Runtime.Eval / serialization and cast (spec 13, 15.8) / serializes Void as tagged metadata	eval::evaluation::serializes_void_as_tagged_metadata
+unit	Language.Lask.Runtime.Eval / serialization and cast (spec 13, 15.8) / serializes environments as tagged metadata	eval::evaluation::serializes_environments_as_tagged_metadata
+unit	Language.Lask.Runtime.Eval / stdin (spec 9.3) / exposes stdin as a String	eval::evaluation::exposes_stdin_as_a_string
+unit	Language.Lask.Runtime.Eval / secret bindings (spec 6.10) / registers a !!-marked value declaration	eval::evaluation::registers_a_marked_value_declaration
+unit	Language.Lask.Runtime.Eval / secret bindings (spec 6.10) / registers a !!-marked bind statement	eval::evaluation::registers_a_marked_bind_statement
+unit	Language.Lask.Runtime.Eval / secret bindings (spec 6.10) / registers a !!-marked positional parameter	eval::evaluation::registers_a_marked_positional_parameter
+unit	Language.Lask.Runtime.Eval / secret bindings (spec 6.10) / registers a !!-marked keyword parameter's default	eval::evaluation::registers_a_marked_keyword_parameters_default
+unit	Language.Lask.Runtime.Eval / secret bindings (spec 6.10) / registers a !!-marked keyword parameter's caller-supplied value	eval::evaluation::registers_a_marked_keyword_parameters_caller_supplied_value
+unit	Language.Lask.Runtime.Eval / secret bindings (spec 6.10) / leaves the value itself untouched for the running program	eval::evaluation::leaves_the_value_itself_untouched_for_the_running_program
+unit	Language.Lask.Runtime.Eval / secret bindings (spec 6.10) / does not register anything without the marker	eval::evaluation::does_not_register_anything_without_the_marker
+unit	Language.Lask.Runtime.Eval / secret bindings (spec 6.10) / registers an explicit mark_secret call	eval::evaluation::registers_an_explicit_mark_secret_call
+unit	Language.Lask.Runtime.Eval / secret bindings (spec 6.10) / registers a String | Null secret that is given a value	eval::evaluation::registers_a_string_null_secret_that_is_given_a_value
+unit	Language.Lask.Runtime.Eval / secret bindings (spec 6.10) / registers nothing for a secret that is null	eval::evaluation::registers_nothing_for_a_secret_that_is_null
+unit	Language.Lask.Runtime.Eval / secret bindings (spec 6.10) / hands a null secret back as null	eval::evaluation::hands_a_null_secret_back_as_null
+unit	Language.Lask.Runtime.Eval / secret bindings (spec 6.10) / does not register values merely because get_env returned them	eval::evaluation::does_not_register_values_merely_because_get_env_returned_them
+unit	Language.Lask.Runtime.Eval / secret bindings (spec 6.10) / masks a get_env value once it is bound to a !!-marked name	eval::evaluation::masks_a_get_env_value_once_it_is_bound_to_a_marked_name
+unit	Language.Lask.Runtime.Eval / filesystem functions (spec 15.11) / reads a file from the environment it names	eval::evaluation::reads_a_file_from_the_environment_it_names
+unit	Language.Lask.Runtime.Eval / filesystem functions (spec 15.11) / returns Void from write_file (spec 13.1 tags it)	eval::evaluation::returns_void_from_write_file
+unit	Language.Lask.Runtime.Eval / filesystem functions (spec 15.11) / answers file_exists as a Bool	eval::evaluation::answers_file_exists_as_a_bool
+unit	Language.Lask.Runtime.Eval / filesystem functions (spec 15.11) / returns list_dir and glob as arrays of String	eval::evaluation::returns_list_dir_and_glob_as_arrays_of_string
+unit	Language.Lask.Runtime.Eval / filesystem functions (spec 15.11) / propagates a filesystem failure as E-IO-FS	eval::evaluation::propagates_a_filesystem_failure_as_e_io_fs
+unit	Language.Lask.Runtime.Eval / filesystem functions (spec 15.11) / is catchable like any other failure (spec 6.9)	eval::evaluation::is_catchable_like_any_other_failure
+unit	Language.Lask.Runtime.Eval / filesystem functions (spec 15.11) / requires the environment argument (spec 15.11)	eval::evaluation::requires_the_environment_argument
+unit	Language.Lask.Runtime.Eval / filesystem functions (spec 15.11) / rejects a non-Environment second argument	eval::evaluation::rejects_a_non_environment_second_argument
+unit	Language.Lask.Runtime.Eval / numeric additions (spec 15.2) / compares, sums and raises	eval::evaluation::compares_sums_and_raises
+unit	Language.Lask.Runtime.Eval / numeric additions (spec 15.2) / clamps into the given bounds	eval::evaluation::clamps_into_the_given_bounds
+unit	Language.Lask.Runtime.Eval / numeric additions (spec 15.2) / rejects arguments outside the domain with E-RUNTIME-VALUE	eval::evaluation::rejects_arguments_outside_the_domain_with_e_runtime_value
+unit	Language.Lask.Runtime.Eval / choices the specification makes, not the implementation (spec 13, 15.3, 15.8) / counts a string in code points	eval::evaluation::counts_a_string_in_code_points
+unit	Language.Lask.Runtime.Eval / choices the specification makes, not the implementation (spec 13, 15.3, 15.8) / splits on an empty delimiter into code points, and joins with nothing	eval::evaluation::splits_on_an_empty_delimiter_into_code_points_and_joins_with_nothing
+unit	Language.Lask.Runtime.Eval / choices the specification makes, not the implementation (spec 13, 15.3, 15.8) / writes the keys of an object in code point order	eval::evaluation::writes_the_keys_of_an_object_in_code_point_order
+unit	Language.Lask.Runtime.Eval / choices the specification makes, not the implementation (spec 13, 15.3, 15.8) / lets a decoded object be used as a record or as a map	eval::evaluation::lets_a_decoded_object_be_used_as_a_record_or_as_a_map
+unit	Language.Lask.Runtime.Eval / choices the specification makes, not the implementation (spec 13, 15.3, 15.8) / reports a format it does not know as E-IO-DATA-DECODE, decoding or encoding	eval::evaluation::reports_a_format_it_does_not_know_as_e_io_data_decode_decoding_or
+unit	Language.Lask.Runtime.Eval / string additions (spec 15.3) / searches without a substring hack	eval::evaluation::searches_without_a_substring_hack
+unit	Language.Lask.Runtime.Eval / string additions (spec 15.3) / reports an absent needle as -1 rather than failing	eval::evaluation::reports_an_absent_needle_as_1_rather_than_failing
+unit	Language.Lask.Runtime.Eval / string additions (spec 15.3) / slices with clamped endpoints and never fails	eval::evaluation::slices_with_clamped_endpoints_and_never_fails
+unit	Language.Lask.Runtime.Eval / string additions (spec 15.3) / pads and repeats	eval::evaluation::pads_and_repeats
+unit	Language.Lask.Runtime.Eval / string additions (spec 15.3) / splits command output into lines, CRLF included	eval::evaluation::splits_command_output_into_lines_crlf_included
+unit	Language.Lask.Runtime.Eval / string additions (spec 15.3) / converts between String and Number	eval::evaluation::converts_between_string_and_number
+unit	Language.Lask.Runtime.Eval / string additions (spec 15.3) / reports unrenderable and unparsable values	eval::evaluation::reports_unrenderable_and_unparsable_values
+unit	Language.Lask.Runtime.Eval / regular expressions (spec 15.3) / tests, captures and replaces	eval::evaluation::tests_captures_and_replaces
+unit	Language.Lask.Runtime.Eval / regular expressions (spec 15.3) / expands group references in the replacement	eval::evaluation::expands_group_references_in_the_replacement
+unit	Language.Lask.Runtime.Eval / regular expressions (spec 15.3) / returns an empty array for no match, not a null	eval::evaluation::returns_an_empty_array_for_no_match_not_a_null
+unit	Language.Lask.Runtime.Eval / regular expressions (spec 15.3) / supports the escapes POSIX lacks	eval::evaluation::supports_the_escapes_posix_lacks
+unit	Language.Lask.Runtime.Eval / regular expressions (spec 15.3) / reports a malformed pattern as E-RUNTIME-REGEX	eval::evaluation::reports_a_malformed_pattern_as_e_runtime_regex
+unit	Language.Lask.Runtime.Eval / array additions (spec 15.4) / measures without folding by hand	eval::evaluation::measures_without_folding_by_hand
+unit	Language.Lask.Runtime.Eval / array additions (spec 15.4) / takes ends, and fails on an empty array like an index would	eval::evaluation::takes_ends_and_fails_on_an_empty_array_like_an_index_would
+unit	Language.Lask.Runtime.Eval / array additions (spec 15.4) / keeps argument order when one argument was checked out of order	eval::evaluation::keeps_argument_order_when_one_argument_was_checked_out_of_order
+unit	Language.Lask.Runtime.Eval / array additions (spec 15.4) / returns the element it found, or null (15.1)	eval::evaluation::returns_the_element_it_found_or_null_15_1
+unit	Language.Lask.Runtime.Eval / array additions (spec 15.4) / slices, takes, drops and reverses with clamping	eval::evaluation::slices_takes_drops_and_reverses_with_clamping
+unit	Language.Lask.Runtime.Eval / array additions (spec 15.4) / sorts numbers and strings	eval::evaluation::sorts_numbers_and_strings
+unit	Language.Lask.Runtime.Eval / array additions (spec 15.4) / sorts by a key, stably	eval::evaluation::sorts_by_a_key_stably
+unit	Language.Lask.Runtime.Eval / array additions (spec 15.4) / searches by value and by predicate	eval::evaluation::searches_by_value_and_by_predicate
+unit	Language.Lask.Runtime.Eval / array additions (spec 15.4) / quantifies, with the empty-array conventions	eval::evaluation::quantifies_with_the_empty_array_conventions
+unit	Language.Lask.Runtime.Eval / array additions (spec 15.4) / reshapes	eval::evaluation::reshapes
+unit	Language.Lask.Runtime.Eval / array additions (spec 15.4) / counts and indexes, which for has no form for	eval::evaluation::counts_and_indexes_which_for_has_no_form_for
+unit	Language.Lask.Runtime.Eval / array additions (spec 15.4) / rejects an element type that cannot be ordered, statically	eval::evaluation::rejects_an_element_type_that_cannot_be_ordered_statically
+unit	Language.Lask.Runtime.Eval / array additions (spec 15.4) / rejects an element type that cannot be compared, statically	eval::evaluation::rejects_an_element_type_that_cannot_be_compared_statically
+unit	Language.Lask.Runtime.Eval / map additions (spec 15.4) / updates without mutating	eval::evaluation::updates_without_mutating
+unit	Language.Lask.Runtime.Eval / map additions (spec 15.4) / merges with the right operand winning	eval::evaluation::merges_with_the_right_operand_winning
+unit	Language.Lask.Runtime.Eval / map additions (spec 15.4) / reads a missing key without failing	eval::evaluation::reads_a_missing_key_without_failing
+unit	Language.Lask.Runtime.Eval / map additions (spec 15.4) / moves between a map and an array of entries	eval::evaluation::moves_between_a_map_and_an_array_of_entries
+unit	Language.Lask.Runtime.Eval / map additions (spec 15.4) / maps the values and keeps the keys	eval::evaluation::maps_the_values_and_keeps_the_keys
+unit	Language.Lask.Runtime.Eval / number-keyed maps (spec 4.4, 13.1, 15.4, 15.8) / traverses the keys in numeric order	eval::evaluation::traverses_the_keys_in_numeric_order
+unit	Language.Lask.Runtime.Eval / number-keyed maps (spec 4.4, 13.1, 15.4, 15.8) / looks keys up by value	eval::evaluation::looks_keys_up_by_value
+unit	Language.Lask.Runtime.Eval / number-keyed maps (spec 4.4, 13.1, 15.4, 15.8) / writes the keys as the text of the numbers, ordered by that text	eval::evaluation::writes_the_keys_as_the_text_of_the_numbers_ordered_by_that_text
+unit	Language.Lask.Runtime.Eval / number-keyed maps (spec 4.4, 13.1, 15.4, 15.8) / reads back the map it wrote	eval::evaluation::reads_back_the_map_it_wrote
+unit	Language.Lask.Runtime.Eval / number-keyed maps (spec 4.4, 13.1, 15.4, 15.8) / reads only the canonical text of a number as a number key	eval::evaluation::reads_only_the_canonical_text_of_a_number_as_a_number_key
+unit	Language.Lask.Runtime.Eval / number-keyed maps (spec 4.4, 13.1, 15.4, 15.8) / never reads a number key as a string, nor a number-keyed map as a record	eval::evaluation::never_reads_a_number_key_as_a_string_nor_a_number_keyed_map_as_a_record
+unit	Language.Lask.Runtime.Eval / number-keyed maps (spec 4.4, 13.1, 15.4, 15.8) / dispatches on the key type in a case	eval::evaluation::dispatches_on_the_key_type_in_a_case
+unit	Language.Lask.Runtime.Eval / number-keyed maps (spec 4.4, 13.1, 15.4, 15.8) / orders a keyable type parameter as the language does	eval::evaluation::orders_a_keyable_type_parameter_as_the_language_does
+unit	Language.Lask.Runtime.Eval / shell quoting (spec 15.5) / wraps a value as one shell word	eval::evaluation::wraps_a_value_as_one_shell_word
+unit	Language.Lask.Runtime.Eval / encodings and digests (spec 15.8) / round-trips base64	eval::evaluation::round_trips_base64
+unit	Language.Lask.Runtime.Eval / encodings and digests (spec 15.8) / rejects input that is not base64	eval::evaluation::rejects_input_that_is_not_base64
+unit	Language.Lask.Runtime.Eval / encodings and digests (spec 15.8) / digests as lowercase hex	eval::evaluation::digests_as_lowercase_hex
+unit	Language.Lask.Runtime.Eval / encodings and digests (spec 15.8) / decodes the added formats	eval::evaluation::decodes_the_added_formats
+unit	Language.Lask.Runtime.Eval / environment access (spec 15.9) / answers whether a variable is set	eval::evaluation::answers_whether_a_variable_is_set
+unit	Language.Lask.Runtime.Eval / environment access (spec 15.9) / falls back without ever yielding a null	eval::evaluation::falls_back_without_ever_yielding_a_null
+unit	Language.Lask.Runtime.Eval / environment access (spec 15.9) / reads a variable it presupposes is set	eval::evaluation::reads_a_variable_it_presupposes_is_set
+unit	Language.Lask.Runtime.Eval / environment access (spec 15.9) / fails rather than yielding a null when get_env finds nothing (15.1)	eval::evaluation::fails_rather_than_yielding_a_null_when_get_env_finds_nothing_15_1
+unit	Language.Lask.Runtime.Eval / environment access (spec 15.9) / returns the absent case as a value from find_env	eval::evaluation::returns_the_absent_case_as_a_value_from_find_env
+unit	Language.Lask.Runtime.Eval / union types and type dispatch (spec 4.2, 6.4) / selects the arm whose type the value has	eval::evaluation::selects_the_arm_whose_type_the_value_has
+unit	Language.Lask.Runtime.Eval / union types and type dispatch (spec 4.2, 6.4) / tests an element type through the whole array	eval::evaluation::tests_an_element_type_through_the_whole_array
+unit	Language.Lask.Runtime.Eval / union types and type dispatch (spec 4.2, 6.4) / takes the first arm that matches	eval::evaluation::takes_the_first_arm_that_matches
+unit	Language.Lask.Runtime.Eval / union types and type dispatch (spec 4.2, 6.4) / converts a record narrowed to a map, so the body's type holds	eval::evaluation::converts_a_record_narrowed_to_a_map_so_the_bodys_type_holds
+unit	Language.Lask.Runtime.Eval / union types and type dispatch (spec 4.2, 6.4) / evaluates only the selected arm's body	eval::evaluation::evaluates_only_the_selected_arms_body
+unit	Language.Lask.Runtime.Eval / union types and type dispatch (spec 4.2, 6.4) / casts into and out of a union (spec 15.8)	eval::evaluation::casts_into_and_out_of_a_union
+unit	Language.Lask.Runtime.Eval / union types and type dispatch (spec 4.2, 6.4) / serializes a union as the member the value is (spec 13.1)	eval::evaluation::serializes_a_union_as_the_member_the_value_is
+unit	Language.Lask.Runtime.Eval / union types and type dispatch (spec 4.2, 6.4) / narrows to a type parameter without checking it (spec 6.4)	eval::evaluation::narrows_to_a_type_parameter_without_checking_it
+unit	Language.Lask.Runtime.Eval / union types and type dispatch (spec 4.2, 6.4) / narrows to a type that holds a type parameter, checking only the rest	eval::evaluation::narrows_to_a_type_that_holds_a_type_parameter_checking_only_the_rest
+unit	Language.Lask.Runtime.Eval / union types and type dispatch (spec 4.2, 6.4) / does not take a runnable with run options for an environment (spec 4.4, 15.8)	eval::evaluation::does_not_take_a_runnable_with_run_options_for_an_environment
+unit	Language.Lask.Runtime.Eval / union types and type dispatch (spec 4.2, 6.4) / dispatches a runnable with run options to a Runnable head, not an Environment one (spec 6.4)	eval::evaluation::dispatches_a_runnable_with_run_options_to_a_runnable_head_not_an
+unit	Language.Lask.Runtime.Eval / union types and type dispatch (spec 4.2, 6.4) / names a runnable with run options as Runnable, and one without as Environment	eval::evaluation::names_a_runnable_with_run_options_as_runnable_and_one_without_as
+unit	Language.Lask.Runtime.Eval / union types and type dispatch (spec 4.2, 6.4) / takes a container session for a runnable and not an environment (spec 15.5)	eval::evaluation::takes_a_container_session_for_a_runnable_and_not_an_environment
+unit	Language.Lask.Runtime.Eval / optional record fields (spec 4.2) / casts a value whose optional key is absent, and not one whose required key is	eval::evaluation::casts_a_value_whose_optional_key_is_absent_and_not_one_whose_required
+unit	Language.Lask.Runtime.Eval / optional record fields (spec 4.2) / rejects a null in a field that is optional but not nullable	eval::evaluation::rejects_a_null_in_a_field_that_is_optional_but_not_nullable
+unit	Language.Lask.Runtime.Eval / optional record fields (spec 4.2) / reads an absent optional key as null	eval::evaluation::reads_an_absent_optional_key_as_null
+unit	Language.Lask.Runtime.Eval / optional record fields (spec 4.2) / omits an absent optional field from the output, and writes a null (spec 13.1)	eval::evaluation::omits_an_absent_optional_field_from_the_output_and_writes_a_null
+unit	Language.Lask.Runtime.Eval / lambdas with type parameters (spec 6.1) / runs a generic binding at every instantiation, at top level and in a block	eval::evaluation::runs_a_generic_binding_at_every_instantiation_at_top_level_and_in_a
+unit	Language.Lask.Runtime.Eval / lambdas with type parameters (spec 6.1) / recurses through a lambda binding with a return type	eval::evaluation::recurses_through_a_lambda_binding_with_a_return_type
+unit	Language.Lask.Runtime.Eval / user type parameters (spec 4.2, 4.4) / runs one body at every instantiation	eval::evaluation::runs_one_body_at_every_instantiation
+unit	Language.Lask.Runtime.Eval / user type parameters (spec 4.2, 4.4) / keeps keyword defaults and variadic collection	eval::evaluation::keeps_keyword_defaults_and_variadic_collection
+unit	Language.Lask.Runtime.Eval / user type parameters (spec 4.2, 4.4) / evaluates a parameterised alias like the type it expands to	eval::evaluation::evaluates_a_parameterised_alias_like_the_type_it_expands_to
+unit	Language.Lask.Runtime.Eval / path operations (spec 15.10) / are lexical and POSIX	eval::evaluation::are_lexical_and_posix
+unit	Language.Lask.Runtime.Eval / retry strategies (spec 15.7) / builds fixed, linear and exponential delays	eval::evaluation::builds_fixed_linear_and_exponential_delays
+unit	Language.Lask.Runtime.Eval / retry strategies (spec 15.7) / caps a strategy by composing, with no function of its own	eval::evaluation::caps_a_strategy_by_composing_with_no_function_of_its_own
+unit	Language.Lask.Runtime.Eval / retry strategies (spec 15.7) / rejects a negative delay or a count that is not a non-negative integer	eval::evaluation::rejects_a_negative_delay_or_a_count_that_is_not_a_non_negative_integer
+unit	Language.Lask.Runtime.Eval / retry strategies (spec 15.7) / rejects a strategy that grows past any representable delay	eval::evaluation::rejects_a_strategy_that_grows_past_any_representable_delay
+unit	Language.Lask.Runtime.Eval / retry strategies (spec 15.7) / jitters each delay within [0, d] (spec 15.13)	eval::evaluation::jitters_each_delay_within_0_d
+unit	Language.Lask.Runtime.Eval / retry and retry_if (spec 15.7) / retries a failure until the body succeeds	eval::evaluation::retries_a_failure_until_the_body_succeeds
+unit	Language.Lask.Runtime.Eval / retry and retry_if (spec 15.7) / re-raises the last failure unchanged once the delays run out	eval::evaluation::re_raises_the_last_failure_unchanged_once_the_delays_run_out
+unit	Language.Lask.Runtime.Eval / retry and retry_if (spec 15.7) / runs the body once for no delays	eval::evaluation::runs_the_body_once_for_no_delays
+unit	Language.Lask.Runtime.Eval / retry and retry_if (spec 15.7) / retries only what the predicate accepts	eval::evaluation::retries_only_what_the_predicate_accepts
+unit	Language.Lask.Runtime.Eval / retry and retry_if (spec 15.7) / propagates a failure of the predicate	eval::evaluation::propagates_a_failure_of_the_predicate
+unit	Language.Lask.Runtime.Eval / retry and retry_if (spec 15.7) / checks every delay before the first attempt	eval::evaluation::checks_every_delay_before_the_first_attempt
+unit	Language.Lask.Runtime.Eval / until (spec 15.7) / returns the first value the condition accepts	eval::evaluation::returns_the_first_value_the_condition_accepts
+unit	Language.Lask.Runtime.Eval / until (spec 15.7) / fails with code 124, naming the last value, once the delays run out	eval::evaluation::fails_with_code_124_naming_the_last_value_once_the_delays_run_out
+unit	Language.Lask.Runtime.Eval / until (spec 15.7) / does not retry a failure of the body	eval::evaluation::does_not_retry_a_failure_of_the_body
+unit	Language.Lask.Runtime.Eval / timeout (spec 15.7) / returns the body's value when it finishes in time	eval::evaluation::returns_the_bodys_value_when_it_finishes_in_time
+unit	Language.Lask.Runtime.Eval / timeout (spec 15.7) / abandons the body at the limit and fails with code 124, stopping its command	eval::evaluation::abandons_the_body_at_the_limit_and_fails_with_code_124_stopping_its
+unit	Language.Lask.Runtime.Eval / timeout (spec 15.7) / raises at the call, so a try inside the body does not see it	eval::evaluation::raises_at_the_call_so_a_try_inside_the_body_does_not_see_it
+unit	Language.Lask.Runtime.Eval / timeout (spec 15.7) / cancels the computations the body started with async	eval::evaluation::cancels_the_computations_the_body_started_with_async
+unit	Language.Lask.Runtime.Eval / timeout (spec 15.7) / composes with retry_if, which can retry exactly the timeouts	eval::evaluation::composes_with_retry_if_which_can_retry_exactly_the_timeouts
+unit	Language.Lask.Runtime.Eval / timeout (spec 15.7) / rejects a limit that is not a positive number of seconds	eval::evaluation::rejects_a_limit_that_is_not_a_positive_number_of_seconds
+unit	Language.Lask.Runtime.Eval / finally on abandonment (spec 6.9, 8.10) / runs the finally of a body a timeout abandons, then fails with 124	eval::evaluation::runs_the_finally_of_a_body_a_timeout_abandons_then_fails_with_124
+unit	Language.Lask.Runtime.Eval / finally on abandonment (spec 6.9, 8.10) / runs the finally of the computations race cancels	eval::evaluation::runs_the_finally_of_the_computations_race_cancels
+unit	Language.Lask.Runtime.Eval / finally on abandonment (spec 6.9, 8.10) / runs the finally of the computations all cancels after a failure	eval::evaluation::runs_the_finally_of_the_computations_all_cancels_after_a_failure
+unit	Language.Lask.Runtime.Eval / finally on abandonment (spec 6.9, 8.10) / runs nested finally blocks innermost first	eval::evaluation::runs_nested_finally_blocks_innermost_first
+unit	Language.Lask.Runtime.Eval / finally on abandonment (spec 6.9, 8.10) / runs no catch block for an abandonment	eval::evaluation::runs_no_catch_block_for_an_abandonment
+unit	Language.Lask.Runtime.Eval / finally on abandonment (spec 6.9, 8.10) / keeps the timeout's failure when the finally block fails	eval::evaluation::keeps_the_timeouts_failure_when_the_finally_block_fails
+unit	Language.Lask.Runtime.Eval / finally on abandonment (spec 6.9, 8.10) / still lets a failing finally take the place of the body's failure	eval::evaluation::still_lets_a_failing_finally_take_the_place_of_the_bodys_failure
+unit	Language.Lask.Runtime.Eval / nondeterministic generation (spec 15.13) / generates a version 4 uuid in canonical form	eval::evaluation::generates_a_version_4_uuid_in_canonical_form
+unit	Language.Lask.Runtime.Eval / nondeterministic generation (spec 15.13) / generates a string of the asked-for length	eval::evaluation::generates_a_string_of_the_asked_for_length
+unit	Language.Lask.Runtime.Eval / nondeterministic generation (spec 15.13) / does not repeat itself	eval::evaluation::does_not_repeat_itself
+unit	Language.Lask.Runtime.Eval / nondeterministic generation (spec 15.13) / rejects a negative length	eval::evaluation::rejects_a_negative_length
+unit	Language.Lask.Runtime.Guard / a use that is not within them / is refused in #local under a constraint that bounds files	eval::guard::local_is_refused_under_a_constraint_that_bounds_files
+unit	Language.Lask.Runtime.Guard / a use that is not within them / names the declarations it is reached through	eval::guard::a_refusal_names_the_declarations_it_is_reached_through
+unit	Language.Lask.Runtime.Guard / a use that is not within them / is not checked when nothing covers it	eval::guard::nothing_is_checked_when_nothing_covers_it
+unit	Language.Lask.Runtime.Guard / observedAccess / refuses an argument it cannot account for	eval::guard::refuses_an_argument_it_cannot_account_for
+unit	Language.Lask.Runtime.Guard / observedAccess / refuses a mount it does not know	eval::guard::refuses_a_mount_it_does_not_know
+unit	Language.Lask.Runtime.Guard / observedAccess / reads a bind of anything but the base directory as a volume	eval::guard::reads_a_bind_of_anything_but_the_base_directory_as_a_volume
+unit	Language.Lask.Runtime.Guard / observedAccess / reads the network of a placed container as its egress	eval::guard::reads_the_network_of_a_placed_container_as_its_egress
+unit	Language.Lask.Runtime.Guard / observedAccess / refuses more than one network	eval::guard::refuses_more_than_one_network
+unit	Language.Lask.Runtime.Recovery / the Error value of a failure (spec 8.10) / propagates $[#local]{exit 7} uncaught, as that Error	eval::recovery::each_failure_propagates_as_its_error
+unit	Language.Lask.Runtime.Recovery / the Error value of a failure (spec 8.10) / gives the handler of recover the same Error for $[#local]{exit 7}	eval::recovery::recover_gives_its_handler_the_error_of_each_failure
+unit	Language.Lask.Runtime.Recovery / the Error value of a failure (spec 8.10) / propagates fail(error(42, "mine")) uncaught, as that Error	eval::recovery::each_failure_propagates_as_its_error
+unit	Language.Lask.Runtime.Recovery / the Error value of a failure (spec 8.10) / gives the handler of recover the same Error for fail(error(42, "mine"))	eval::recovery::recover_gives_its_handler_the_error_of_each_failure
+unit	Language.Lask.Runtime.Recovery / the Error value of a failure (spec 8.10) / propagates fail(error(300, "out of range")) uncaught, as that Error	eval::recovery::each_failure_propagates_as_its_error
+unit	Language.Lask.Runtime.Recovery / the Error value of a failure (spec 8.10) / gives the handler of recover the same Error for fail(error(300, "out of range"))	eval::recovery::recover_gives_its_handler_the_error_of_each_failure
+unit	Language.Lask.Runtime.Recovery / the Error value of a failure (spec 8.10) / propagates fail(error(1.5, "not an integer")) uncaught, as that Error	eval::recovery::each_failure_propagates_as_its_error
+unit	Language.Lask.Runtime.Recovery / the Error value of a failure (spec 8.10) / gives the handler of recover the same Error for fail(error(1.5, "not an integer"))	eval::recovery::recover_gives_its_handler_the_error_of_each_failure
+unit	Language.Lask.Runtime.Recovery / the Error value of a failure (spec 8.10) / propagates to_string(1 / 0) uncaught, as that Error	eval::recovery::each_failure_propagates_as_its_error
+unit	Language.Lask.Runtime.Recovery / the Error value of a failure (spec 8.10) / gives the handler of recover the same Error for to_string(1 / 0)	eval::recovery::recover_gives_its_handler_the_error_of_each_failure
+unit	Language.Lask.Runtime.Recovery / the Error value of a failure (spec 8.10) / propagates to_string([1][5]) uncaught, as that Error	eval::recovery::each_failure_propagates_as_its_error
+unit	Language.Lask.Runtime.Recovery / the Error value of a failure (spec 8.10) / gives the handler of recover the same Error for to_string([1][5])	eval::recovery::recover_gives_its_handler_the_error_of_each_failure
+unit	Language.Lask.Runtime.Recovery / the Error value of a failure (spec 8.10) / propagates to_json(backoff_fixed(0 - 1, 1)) uncaught, as that Error	eval::recovery::each_failure_propagates_as_its_error
+unit	Language.Lask.Runtime.Recovery / the Error value of a failure (spec 8.10) / gives the handler of recover the same Error for to_json(backoff_fixed(0 - 1, 1))	eval::recovery::recover_gives_its_handler_the_error_of_each_failure
+unit	Language.Lask.Runtime.Recovery / the Error value of a failure (spec 8.10) / propagates read_file("missing.txt", #local) uncaught, as that Error	eval::recovery::each_failure_propagates_as_its_error
+unit	Language.Lask.Runtime.Recovery / the Error value of a failure (spec 8.10) / gives the handler of recover the same Error for read_file("missing.txt", #local)	eval::recovery::recover_gives_its_handler_the_error_of_each_failure
+unit	Language.Lask.Runtime.Recovery / the Error value of a failure (spec 8.10) / propagates timeout(0.05, \() -> $[#local]{hang}) uncaught, as that Error	eval::recovery::each_failure_propagates_as_its_error
+unit	Language.Lask.Runtime.Recovery / the Error value of a failure (spec 8.10) / gives the handler of recover the same Error for timeout(0.05, \() -> $[#local]{hang})	eval::recovery::recover_gives_its_handler_the_error_of_each_failure
+unit	Language.Lask.Runtime.Recovery / the Error value of a failure (spec 8.10) / propagates to_string(until([0], \(v: Number) -> v > 1, \() -> 1)) uncaught, as that Error	eval::recovery::each_failure_propagates_as_its_error
+unit	Language.Lask.Runtime.Recovery / the Error value of a failure (spec 8.10) / gives the handler of recover the same Error for to_string(until([0], \(v: Number) -> v > 1, \() -> 1))	eval::recovery::recover_gives_its_handler_the_error_of_each_failure
+unit	Language.Lask.Runtime.Recovery / the Error value of a failure (spec 8.10) / keeps a code that is not an exit code as it is, when caught	eval::recovery::keeps_a_code_that_is_not_an_exit_code_as_it_is_when_caught
+unit	Language.Lask.Runtime.Recovery / the Error value of a failure (spec 8.10) / makes error(code, message) the record {code, message}	eval::recovery::makes_error_code_message_the_record_code_message
+unit	Language.Lask.Runtime.Recovery / recover (spec 8.10) / returns the body's value and does not evaluate the handler	eval::recovery::returns_the_bodys_value_and_does_not_evaluate_the_handler
+unit	Language.Lask.Runtime.Recovery / recover (spec 8.10) / returns the handler's value when the body fails	eval::recovery::returns_the_handlers_value_when_the_body_fails
+unit	Language.Lask.Runtime.Recovery / recover (spec 8.10) / lets a failure of the handler propagate, without catching it again	eval::recovery::lets_a_failure_of_the_handler_propagate_without_catching_it_again
+unit	Language.Lask.Runtime.Recovery / recover (spec 8.10) / lets an enclosing recover catch the failure of a handler	eval::recovery::lets_an_enclosing_recover_catch_the_failure_of_a_handler
+unit	Language.Lask.Runtime.Recovery / recover (spec 8.10) / re-raises with fail the Error it was given, unchanged	eval::recovery::re_raises_with_fail_the_error_it_was_given_unchanged
+unit	Language.Lask.Runtime.Recovery / try and catch (spec 6.9, 8.10) / does not catch a failure of its own catch block	eval::recovery::does_not_catch_a_failure_of_its_own_catch_block
+unit	Language.Lask.Runtime.Recovery / try and catch (spec 6.9, 8.10) / binds the Error of the failure to the name of the catch	eval::recovery::binds_the_error_of_the_failure_to_the_name_of_the_catch
+unit	Language.Lask.Runtime.Recovery / try and finally, on success and failure (spec 6.9, 8.10) / runs the finally block once after a body that succeeds, and returns the body's value	eval::recovery::runs_the_finally_block_once_after_a_body_that_succeeds_and_returns_the
+unit	Language.Lask.Runtime.Recovery / try and finally, on success and failure (spec 6.9, 8.10) / runs the finally block once after a body that fails, and propagates the body's failure unchanged	eval::recovery::runs_the_finally_block_once_after_a_body_that_fails_and_propagates_the
+unit	Language.Lask.Runtime.Recovery / try and finally, on success and failure (spec 6.9, 8.10) / propagates a failure of the finally block after a body that succeeds	eval::recovery::propagates_a_failure_of_the_finally_block_after_a_body_that_succeeds
+unit	Language.Lask.Runtime.Recovery / try and finally, on success and failure (spec 6.9, 8.10) / propagates a failure of the finally block in place of the body's	eval::recovery::propagates_a_failure_of_the_finally_block_in_place_of_the_bodys
+unit	Language.Lask.Runtime.Recovery / try and finally, on success and failure (spec 6.9, 8.10) / behaves as the expansion through recover that 6.9 gives it	eval::recovery::behaves_as_the_expansion_through_recover_that_6_9_gives_it
+unit	Language.Lask.Runtime.Recovery / try, catch and finally together (spec 6.9, 8.10) / runs only the body and the finally block when the body succeeds	eval::recovery::runs_only_the_body_and_the_finally_block_when_the_body_succeeds
+unit	Language.Lask.Runtime.Recovery / try, catch and finally together (spec 6.9, 8.10) / returns the catch block's value, the finally block run once after it	eval::recovery::returns_the_catch_blocks_value_the_finally_block_run_once_after_it
+unit	Language.Lask.Runtime.Recovery / try, catch and finally together (spec 6.9, 8.10) / propagates a failure of the catch block, the finally block run once after it	eval::recovery::propagates_a_failure_of_the_catch_block_the_finally_block_run_once
+unit	Language.Lask.Runtime.Recovery / try, catch and finally together (spec 6.9, 8.10) / does not catch a failure of the finally block in its own catch block	eval::recovery::does_not_catch_a_failure_of_the_finally_block_in_its_own_catch_block
+unit	Language.Lask.Runtime.Recovery / try, catch and finally together (spec 6.9, 8.10) / runs the finally block of each attempt a retry makes	eval::recovery::runs_the_finally_block_of_each_attempt_a_retry_makes
+unit	Language.Lask.Runtime.Recovery / try, catch and finally together (spec 6.9, 8.10) / runs the finally block once around a timeout that fails	eval::recovery::runs_the_finally_block_once_around_a_timeout_that_fails
+unit	Language.Lask.Runtime.Recovery / strategies (spec 15.7) / builds each strategy count delays long	eval::recovery::builds_each_strategy_count_delays_long
+unit	Language.Lask.Runtime.Recovery / strategies (spec 15.7) / rejects backoff_fixed(1, 0 - 1)	eval::recovery::rejects_a_strategy_outside_its_domain
+unit	Language.Lask.Runtime.Recovery / strategies (spec 15.7) / rejects backoff_fixed(1, 0.5)	eval::recovery::rejects_a_strategy_outside_its_domain
+unit	Language.Lask.Runtime.Recovery / strategies (spec 15.7) / rejects backoff_linear(0 - 1, 1, 1)	eval::recovery::rejects_a_strategy_outside_its_domain
+unit	Language.Lask.Runtime.Recovery / strategies (spec 15.7) / rejects backoff_linear(1, 0 - 1, 1)	eval::recovery::rejects_a_strategy_outside_its_domain
+unit	Language.Lask.Runtime.Recovery / strategies (spec 15.7) / rejects backoff_linear(1, 1, 0 - 1)	eval::recovery::rejects_a_strategy_outside_its_domain
+unit	Language.Lask.Runtime.Recovery / strategies (spec 15.7) / rejects backoff_linear(1, 1, 2.5)	eval::recovery::rejects_a_strategy_outside_its_domain
+unit	Language.Lask.Runtime.Recovery / strategies (spec 15.7) / rejects backoff_exponential(0 - 1, 2, 1)	eval::recovery::rejects_a_strategy_outside_its_domain
+unit	Language.Lask.Runtime.Recovery / strategies (spec 15.7) / rejects backoff_exponential(1, 0 - 2, 1)	eval::recovery::rejects_a_strategy_outside_its_domain
+unit	Language.Lask.Runtime.Recovery / strategies (spec 15.7) / rejects backoff_exponential(1, 2, 0 - 1)	eval::recovery::rejects_a_strategy_outside_its_domain
+unit	Language.Lask.Runtime.Recovery / strategies (spec 15.7) / rejects backoff_exponential(1, 2, 0.5)	eval::recovery::rejects_a_strategy_outside_its_domain
+unit	Language.Lask.Runtime.Recovery / strategies (spec 15.7) / rejects a linear strategy growing past a representable delay	eval::recovery::rejects_a_linear_strategy_growing_past_a_representable_delay
+unit	Language.Lask.Runtime.Recovery / strategies (spec 15.7) / accepts an exponential strategy of zeros, which grows past nothing	eval::recovery::accepts_an_exponential_strategy_of_zeros_which_grows_past_nothing
+unit	Language.Lask.Runtime.Recovery / strategies (spec 15.7) / accepts an exponential strategy whose delays are representable, though a power of its factor is not	eval::recovery::accepts_an_exponential_strategy_whose_delays_are_representable_though_a
+unit	Language.Lask.Runtime.Recovery / strategies (spec 15.7) / accepts a count of up to 1000000	eval::recovery::accepts_a_count_of_up_to_1000000
+unit	Language.Lask.Runtime.Recovery / strategies (spec 15.7) / rejects a count above 1000000, saying so	eval::recovery::rejects_a_count_above_1000000_saying_so
+unit	Language.Lask.Runtime.Recovery / the number of attempts (spec 15.7) / makes 1 attempts for 0 delays, in retry, retry_if and until	eval::recovery::makes_one_attempt_more_than_there_are_delays
+unit	Language.Lask.Runtime.Recovery / the number of attempts (spec 15.7) / makes 2 attempts for 1 delays, in retry, retry_if and until	eval::recovery::makes_one_attempt_more_than_there_are_delays
+unit	Language.Lask.Runtime.Recovery / the number of attempts (spec 15.7) / makes 3 attempts for 2 delays, in retry, retry_if and until	eval::recovery::makes_one_attempt_more_than_there_are_delays
+unit	Language.Lask.Runtime.Recovery / the number of attempts (spec 15.7) / makes 4 attempts for 3 delays, in retry, retry_if and until	eval::recovery::makes_one_attempt_more_than_there_are_delays
+unit	Language.Lask.Runtime.Recovery / the number of attempts (spec 15.7) / stops at the attempt that succeeds, and returns its value	eval::recovery::stops_at_the_attempt_that_succeeds_and_returns_its_value
+unit	Language.Lask.Runtime.Recovery / the number of attempts (spec 15.7) / checks a strategy before the first attempt, whatever the attempts would do	eval::recovery::checks_a_strategy_before_the_first_attempt_whatever_the_attempts_would
+unit	Language.Lask.Runtime.Recovery / the failure retry re-raises (spec 15.7) / re-raises $[#local]{exit 7} unchanged once the delays run out	eval::recovery::re_raises_each_failure_once_the_delays_run_out
+unit	Language.Lask.Runtime.Recovery / the failure retry re-raises (spec 15.7) / re-raises $[#local]{exit 7} unchanged when retry_if declines it	eval::recovery::re_raises_each_failure_that_retry_if_declines
+unit	Language.Lask.Runtime.Recovery / the failure retry re-raises (spec 15.7) / re-raises fail(error(42, "mine")) unchanged once the delays run out	eval::recovery::re_raises_each_failure_once_the_delays_run_out
+unit	Language.Lask.Runtime.Recovery / the failure retry re-raises (spec 15.7) / re-raises fail(error(42, "mine")) unchanged when retry_if declines it	eval::recovery::re_raises_each_failure_that_retry_if_declines
+unit	Language.Lask.Runtime.Recovery / the failure retry re-raises (spec 15.7) / re-raises fail(error(300, "out of range")) unchanged once the delays run out	eval::recovery::re_raises_each_failure_once_the_delays_run_out
+unit	Language.Lask.Runtime.Recovery / the failure retry re-raises (spec 15.7) / re-raises fail(error(300, "out of range")) unchanged when retry_if declines it	eval::recovery::re_raises_each_failure_that_retry_if_declines
+unit	Language.Lask.Runtime.Recovery / the failure retry re-raises (spec 15.7) / re-raises fail(error(1.5, "not an integer")) unchanged once the delays run out	eval::recovery::re_raises_each_failure_once_the_delays_run_out
+unit	Language.Lask.Runtime.Recovery / the failure retry re-raises (spec 15.7) / re-raises fail(error(1.5, "not an integer")) unchanged when retry_if declines it	eval::recovery::re_raises_each_failure_that_retry_if_declines
+unit	Language.Lask.Runtime.Recovery / the failure retry re-raises (spec 15.7) / re-raises to_string(1 / 0) unchanged once the delays run out	eval::recovery::re_raises_each_failure_once_the_delays_run_out
+unit	Language.Lask.Runtime.Recovery / the failure retry re-raises (spec 15.7) / re-raises to_string(1 / 0) unchanged when retry_if declines it	eval::recovery::re_raises_each_failure_that_retry_if_declines
+unit	Language.Lask.Runtime.Recovery / the failure retry re-raises (spec 15.7) / re-raises to_string([1][5]) unchanged once the delays run out	eval::recovery::re_raises_each_failure_once_the_delays_run_out
+unit	Language.Lask.Runtime.Recovery / the failure retry re-raises (spec 15.7) / re-raises to_string([1][5]) unchanged when retry_if declines it	eval::recovery::re_raises_each_failure_that_retry_if_declines
+unit	Language.Lask.Runtime.Recovery / the failure retry re-raises (spec 15.7) / re-raises to_json(backoff_fixed(0 - 1, 1)) unchanged once the delays run out	eval::recovery::re_raises_each_failure_once_the_delays_run_out
+unit	Language.Lask.Runtime.Recovery / the failure retry re-raises (spec 15.7) / re-raises to_json(backoff_fixed(0 - 1, 1)) unchanged when retry_if declines it	eval::recovery::re_raises_each_failure_that_retry_if_declines
+unit	Language.Lask.Runtime.Recovery / the failure retry re-raises (spec 15.7) / re-raises read_file("missing.txt", #local) unchanged once the delays run out	eval::recovery::re_raises_each_failure_once_the_delays_run_out
+unit	Language.Lask.Runtime.Recovery / the failure retry re-raises (spec 15.7) / re-raises read_file("missing.txt", #local) unchanged when retry_if declines it	eval::recovery::re_raises_each_failure_that_retry_if_declines
+unit	Language.Lask.Runtime.Recovery / the failure retry re-raises (spec 15.7) / re-raises timeout(0.05, \() -> $[#local]{hang}) unchanged once the delays run out	eval::recovery::re_raises_each_failure_once_the_delays_run_out
+unit	Language.Lask.Runtime.Recovery / the failure retry re-raises (spec 15.7) / re-raises timeout(0.05, \() -> $[#local]{hang}) unchanged when retry_if declines it	eval::recovery::re_raises_each_failure_that_retry_if_declines
+unit	Language.Lask.Runtime.Recovery / the failure retry re-raises (spec 15.7) / re-raises to_string(until([0], \(v: Number) -> v > 1, \() -> 1)) unchanged once the delays run out	eval::recovery::re_raises_each_failure_once_the_delays_run_out
+unit	Language.Lask.Runtime.Recovery / the failure retry re-raises (spec 15.7) / re-raises to_string(until([0], \(v: Number) -> v > 1, \() -> 1)) unchanged when retry_if declines it	eval::recovery::re_raises_each_failure_that_retry_if_declines
+unit	Language.Lask.Runtime.Recovery / the predicate of retry_if (spec 15.7) / is given the Error of the failure	eval::recovery::is_given_the_error_of_the_failure
+unit	Language.Lask.Runtime.Recovery / the predicate of retry_if (spec 15.7) / stops at the first failure it declines, which is re-raised	eval::recovery::stops_at_the_first_failure_it_declines_which_is_re_raised
+unit	Language.Lask.Runtime.Recovery / the predicate of retry_if (spec 15.7) / propagates its own failure, in place of the body's, without retrying	eval::recovery::propagates_its_own_failure_in_place_of_the_bodys_without_retrying
+unit	Language.Lask.Runtime.Recovery / until (spec 15.7) / checks at once, without a delay, and returns the value accepted	eval::recovery::checks_at_once_without_a_delay_and_returns_the_value_accepted
+unit	Language.Lask.Runtime.Recovery / until (spec 15.7) / gives the condition each value, and returns the first it accepts	eval::recovery::gives_the_condition_each_value_and_returns_the_first_it_accepts
+unit	Language.Lask.Runtime.Recovery / until (spec 15.7) / fails with code 124, the number of checks and the last value, once the delays run out	eval::recovery::fails_with_code_124_the_number_of_checks_and_the_last_value_once_the
+unit	Language.Lask.Runtime.Recovery / until (spec 15.7) / masks a secret in the last value it names	eval::recovery::masks_a_secret_in_the_last_value_it_names
+unit	Language.Lask.Runtime.Recovery / until (spec 15.7) / lets a failure of the body propagate unchanged, without checking again	eval::recovery::lets_a_failure_of_the_body_propagate_unchanged_without_checking_again
+unit	Language.Lask.Runtime.Recovery / until (spec 15.7) / lets a failure of the condition propagate, without checking again	eval::recovery::lets_a_failure_of_the_condition_propagate_without_checking_again
+unit	Language.Lask.Runtime.Recovery / timeout (spec 15.7) / rejects a limit that is not positive before running the body	eval::recovery::rejects_a_limit_that_is_not_positive_before_running_the_body
+unit	Language.Lask.Runtime.Recovery / timeout (spec 15.7) / accepts a fraction of a second	eval::recovery::accepts_a_fraction_of_a_second
+unit	Language.Lask.Runtime.Recovery / timeout (spec 15.7) / returns the body's own failure when it fails in time, even one of code 124	eval::recovery::returns_the_bodys_own_failure_when_it_fails_in_time_even_one_of_code_124
+unit	Language.Lask.Runtime.Recovery / timeout (spec 15.7) / is the inner limit that passes first, when the inner one is shorter	eval::recovery::is_the_inner_limit_that_passes_first_when_the_inner_one_is_shorter
+unit	Language.Lask.Runtime.Recovery / timeout (spec 15.7) / is the outer limit that passes first, when the outer one is shorter	eval::recovery::is_the_outer_limit_that_passes_first_when_the_outer_one_is_shorter
+unit	Language.Lask.Runtime.Recovery / timeout (spec 15.7) / abandons an inner try along with the rest of the body	eval::recovery::abandons_an_inner_try_along_with_the_rest_of_the_body
+unit	Language.Lask.Runtime.Recovery / timeout (spec 15.7) / raises an inner timeout as a failure a try in the outer body catches	eval::recovery::raises_an_inner_timeout_as_a_failure_a_try_in_the_outer_body_catches
+unit	Language.Lask.Runtime.Recovery / timeout composed with retrying and waiting (spec 15.7) / bounds each attempt when it is inside the retry	eval::recovery::bounds_each_attempt_when_it_is_inside_the_retry
+unit	Language.Lask.Runtime.Recovery / timeout composed with retrying and waiting (spec 15.7) / lets a later attempt succeed after an attempt that timed out	eval::recovery::lets_a_later_attempt_succeed_after_an_attempt_that_timed_out
+unit	Language.Lask.Runtime.Recovery / timeout composed with retrying and waiting (spec 15.7) / bounds every attempt and every delay together when it is around the retry	eval::recovery::bounds_every_attempt_and_every_delay_together_when_it_is_around_the
+unit	Language.Lask.Runtime.Recovery / timeout composed with retrying and waiting (spec 15.7) / gives up on an until with code 124 of the timeout, not of until	eval::recovery::gives_up_on_an_until_with_code_124_of_the_timeout_not_of_until
+unit	Language.Lask.Runtime.Recovery / timeout composed with retrying and waiting (spec 15.7) / is not retried by until, whose body's failure propagates	eval::recovery::is_not_retried_by_until_whose_bodys_failure_propagates
+unit	Language.Lask.Runtime.Recovery / waiting for the delays (spec 15.7) / waits for each delay between attempts	eval::recovery::waits_for_each_delay_between_attempts
+unit	Language.Lask.Runtime.Recovery / waiting for the delays (spec 15.7) / waits for each delay between checks	eval::recovery::waits_for_each_delay_between_checks
+unit	Language.Lask.Runtime.Recovery / the execution log of retrying and waiting (spec 12.2, 15.7) / writes one line for each retry, naming the attempt, the code and the delay	eval::recovery::writes_one_line_for_each_retry_naming_the_attempt_the_code_and_the_delay
+unit	Language.Lask.Runtime.Recovery / the execution log of retrying and waiting (spec 12.2, 15.7) / writes no line for the attempt that succeeds or for the last one	eval::recovery::writes_no_line_for_the_attempt_that_succeeds_or_for_the_last_one
+unit	Language.Lask.Runtime.Recovery / the execution log of retrying and waiting (spec 12.2, 15.7) / writes no line for a failure retry_if declines	eval::recovery::writes_no_line_for_a_failure_retry_if_declines
+unit	Language.Lask.Runtime.Recovery / the execution log of retrying and waiting (spec 12.2, 15.7) / writes one line for each miss of until that a delay follows	eval::recovery::writes_one_line_for_each_miss_of_until_that_a_delay_follows
+unit	Language.Lask.Runtime.Secrets / secret masking (spec 12.8) / leaves text alone when nothing is registered	eval::secrets::leaves_text_alone_when_nothing_is_registered
+unit	Language.Lask.Runtime.Secrets / secret masking (spec 12.8) / masks every occurrence of a registered value	eval::secrets::masks_every_occurrence_of_a_value
+unit	Language.Lask.Runtime.Secrets / secret masking (spec 12.8) / masks a registered value embedded in a larger command string	eval::secrets::masks_a_value_inside_a_larger_command_string
+unit	Language.Lask.Runtime.Secrets / secret masking (spec 12.8) / registers short values too (spec 12.8 has no length exemption)	eval::secrets::registers_short_values_too
+unit	Language.Lask.Runtime.Secrets / secret masking (spec 12.8) / masks a short value only where it stands as a word of its own	eval::secrets::masks_a_short_value_only_where_it_stands_as_a_word_of_its_own
+unit	Language.Lask.Runtime.Secrets / secret masking (spec 12.8) / masks a short number as a value, not inside a longer one	eval::secrets::masks_a_short_number_as_a_value_not_inside_a_longer_one
+unit	Language.Lask.Runtime.Secrets / secret masking (spec 12.8) / masks a value holding ' as shell_quote writes it	eval::secrets::masks_a_value_holding_a_quote_as_shell_quote_writes_it
+unit	Language.Lask.Runtime.Secrets / secret masking (spec 12.8) / masks a value as a hole inside double quotes escapes it (spec 6.6)	eval::secrets::masks_a_value_as_a_hole_inside_double_quotes_escapes_it
+unit	Language.Lask.Runtime.Secrets / secret masking (spec 12.8) / masks a value of 8 characters or more wherever it appears	eval::secrets::masks_a_value_of_8_characters_or_more_wherever_it_appears
+unit	Language.Lask.Runtime.Secrets / secret masking (spec 12.8) / does not register the empty string (a no-op match anyway)	eval::secrets::does_not_register_the_empty_string
+unit	Language.Lask.Runtime.Secrets / secret masking (spec 12.8) / matches the longest registered value first to avoid partial masking	eval::secrets::matches_the_longest_value_first
+unit	Language.Lask.Runtime.Secrets / secret masking (spec 12.8) / is a no-op for an unregistered value that happens to be short	eval::secrets::leaves_alone_a_short_value_that_is_not_registered
+unit	Language.Lask.Runtime.Secrets / secret masking (spec 12.8) / reflects registrations made after an earlier call	eval::secrets::reflects_what_is_registered_after_an_earlier_call
+unit	Language.Lask.Runtime.Secrets / secret masking (spec 12.8) / keeps one run's secrets out of another's registry	eval::secrets::keeps_one_runs_secrets_out_of_another
+unit	Language.Lask.Runtime.Secrets / multi-line secrets (spec 12.8) / masks each line of the value, as output is relayed a line at a time	eval::secrets::masks_each_line_of_the_value
+unit	Language.Lask.Runtime.Secrets / multi-line secrets (spec 12.8) / still masks the whole value where it appears whole	eval::secrets::still_masks_the_whole_value_where_it_appears_whole
+unit	Language.Lask.Runtime.Secrets / multi-line secrets (spec 12.8) / does not register a line shorter than 8 characters on its own	eval::secrets::does_not_register_a_short_line_on_its_own
+unit	Language.Lask.Runtime.Secrets / multi-line secrets (spec 12.8) / keeps a single-line secret whole, however short	eval::secrets::keeps_a_secret_of_one_line_whole_however_short
+unit	Language.Lask.Runtime.Secrets / masking values and failures (spec 12.8) / masks every string a value holds, map keys included	eval::secrets::masks_every_string_a_value_holds_map_keys_included
+unit	Language.Lask.Runtime.Secrets / masking values and failures (spec 12.8) / masks a failure's error value and frames, keeping its code	eval::secrets::masks_a_failures_error_and_frames_keeping_its_code
+unit	Language.Lask.Runtime.Secrets / masking laws (spec 12.8) / a secret of 8 characters or more is gone, whatever surrounds it	eval::secrets::a_long_secret_is_gone_whatever_surrounds_it
+unit	Language.Lask.Runtime.Secrets / masking laws (spec 12.8) / no secret survives, however several are interleaved	eval::secrets::no_secret_survives_however_several_are_interleaved
+unit	Language.Lask.Runtime.Secrets / masking laws (spec 12.8) / masking what is masked changes nothing	eval::secrets::masking_what_is_masked_changes_nothing
+unit	Language.Lask.Runtime.Secrets / masking laws (spec 12.8) / a value holds no secret once masked, in its strings or its keys	eval::secrets::a_value_holds_no_secret_once_masked_in_its_strings_or_its_keys
 unit	Language.Lask.Suggest / edit distance / counts a swapped pair as one edit	syntax::suggest::counts_a_swapped_pair_as_one_edit
 unit	Language.Lask.Suggest / edit distance / counts insertions, deletions and substitutions	syntax::suggest::counts_insertions_deletions_and_substitutions
 unit	Language.Lask.Suggest / choosing candidates (spec 14.3) / keeps candidates within max(1, length / 3)	syntax::suggest::keeps_candidates_within_a_third_of_the_length
@@ -1683,6 +2620,26 @@ unit	Language.Lask.Suggest / choosing candidates (spec 14.3) / ignores case and 
 unit	Language.Lask.Suggest / choosing candidates (spec 14.3) / never suggests the name itself	syntax::suggest::never_suggests_the_name_itself
 unit	Language.Lask.Suggest / rendering / adds a note after the others	syntax::suggest::adds_a_note_after_the_others
 unit	Language.Lask.Suggest / rendering / lists several candidates	syntax::suggest::lists_several_candidates
+unit	Language.Lask.Suggest / where suggestions are offered / an undefined name: top-level declarations	check::suggest::an_undefined_name_top_level_declarations
+unit	Language.Lask.Suggest / where suggestions are offered / an undefined name: locals and parameters	check::suggest::an_undefined_name_locals_and_parameters
+unit	Language.Lask.Suggest / where suggestions are offered / an undefined name: builtins	check::suggest::an_undefined_name_builtins
+unit	Language.Lask.Suggest / where suggestions are offered / an undefined name: imported names	check::suggest::an_undefined_name_imported_names
+unit	Language.Lask.Suggest / where suggestions are offered / a member of a namespace import	check::suggest::a_member_of_a_namespace_import
+unit	Language.Lask.Suggest / where suggestions are offered / a name a named import asks for	check::suggest::a_name_a_named_import_asks_for
+unit	Language.Lask.Suggest / where suggestions are offered / an undefined type: aliases and builtin types	check::suggest::an_undefined_type_aliases_and_builtin_types
+unit	Language.Lask.Suggest / where suggestions are offered / a command word that is not declared	check::suggest::a_command_word_that_is_not_declared
+unit	Language.Lask.Suggest / where suggestions are offered / an unknown keyword argument	check::suggest::an_unknown_keyword_argument
+unit	Language.Lask.Suggest / where suggestions are offered / a record field	check::suggest::a_record_field
+unit	Language.Lask.Suggest / where suggestions are offered / an unknown image or run option	check::suggest::an_unknown_image_or_run_option
+unit	Language.Lask.Suggest / where suggestions are offered / nothing when no name is close	check::suggest::nothing_when_no_name_is_close
+unit	Language.Lask.Suggest / where suggestions are offered / several candidates, closest first, then by name	check::suggest::several_candidates_closest_first_then_by_name
+unit	Language.Lask.Suggest / where suggestions are offered / an undefined name: the reserved identifier stdin	check::suggest::an_undefined_name_the_reserved_identifier_stdin
+unit	Language.Lask.Suggest / where suggestions are offered / an undefined type: built-in type aliases	check::suggest::an_undefined_type_built_in_type_aliases
+unit	Language.Lask.Suggest / where suggestions are offered / a qualified type: the public type aliases of the namespace's module	check::suggest::a_qualified_type_the_public_type_aliases_of_the_namespaces_module
+unit	Language.Lask.Suggest / where suggestions are offered / a command word an import asks for: the module's exported words	check::suggest::a_command_word_an_import_asks_for_the_modules_exported_words
+unit	Language.Lask.Suggest / where suggestions are offered / a member of a re-exported namespace, and a namespace of a module	check::suggest::a_member_of_a_re_exported_namespace_and_a_namespace_of_a_module
+unit	Language.Lask.Suggest / where suggestions are offered / a keyword argument of a function reached through a namespace	check::suggest::a_keyword_argument_of_a_function_reached_through_a_namespace
+unit	Language.Lask.Suggest / where suggestions are offered / an optional record field	check::suggest::an_optional_record_field
 unit	Language.Lask.Syntax.CommandWords / command words (spec 10.9) / takes the leading word of a single segment	syntax::command_words::takes_the_leading_word_of_a_single_segment
 unit	Language.Lask.Syntax.CommandWords / command words (spec 10.9) / takes the leading word of every segment	syntax::command_words::takes_the_leading_word_of_every_segment
 unit	Language.Lask.Syntax.CommandWords / command words (spec 10.9) / splits on ||, | and ;	syntax::command_words::splits_on_and

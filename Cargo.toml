@@ -14,16 +14,25 @@ unsafe_op_in_unsafe_fn = "deny"
 [workspace.lints.clippy]
 # A diagnostic is what an error is here, and no error is on a hot path.
 result_large_err = "allow"
+# Where errors are collected, the rest is checked after the first one.
+unnecessary_fold = "allow"
 
 [workspace.dependencies]
+base64 = "0.23"
 fastrand = "2"
+getrandom = "0.4"
 libtest-mimic = "0.8"
+md-5 = "0.11"
 num-bigint = "0.4"
 num-integer = "0.1"
 num-rational = "0.4"
 num-traits = "0.2"
 sha2 = "0.11"
+stacker = "0.1"
+toml = { version = "1.2", default-features = false, features = ["parse", "std"] }
+toml_datetime = { version = "1", default-features = false }
 lask-check = { path = "crates/lask-check" }
+lask-eval = { path = "crates/lask-eval" }
 lask-syntax = { path = "crates/lask-syntax" }
 lask-testing = { path = "crates/lask-testing" }
 lask-z3 = { path = "crates/lask-z3" }
