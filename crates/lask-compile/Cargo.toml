@@ -1,0 +1,22 @@
+[package]
+name = "lask-compile"
+description = "The front end of Lask as a whole: from a path to a checked program"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+lask-check.workspace = true
+lask-eval.workspace = true
+lask-syntax.workspace = true
+
+[dev-dependencies]
+lask-testing.workspace = true
+
+[[test]]
+name = "corpus"
+harness = false

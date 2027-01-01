@@ -31,6 +31,7 @@ sha2 = "0.11"
 stacker = "0.1"
 toml = { version = "1.2", default-features = false, features = ["parse", "std"] }
 toml_datetime = { version = "1", default-features = false }
+lask-compile = { path = "crates/lask-compile" }
 lask-check = { path = "crates/lask-check" }
 lask-eval = { path = "crates/lask-eval" }
 lask-syntax = { path = "crates/lask-syntax" }

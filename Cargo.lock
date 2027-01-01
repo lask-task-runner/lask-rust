@@ -266,6 +266,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "lask-compile"
+version = "0.26.0"
+dependencies = [
+ "lask-check",
+ "lask-eval",
+ "lask-syntax",
+ "lask-testing",
+]
+
+[[package]]
 name = "lask-eval"
 version = "0.26.0"
 dependencies = [
