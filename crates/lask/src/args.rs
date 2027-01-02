@@ -242,14 +242,14 @@ impl<A> Command<A> {
         let kind = if first.starts_with('-') {
             "option"
         } else {
-            "command"
+            "argument"
         };
         let near = suggest(
             first.trim_start_matches('-'),
             self.commands().map(|c| c.name),
         );
         Err(format!(
-            "no such {kind}: '{first}'{}\n\n{usage}",
+            "Invalid {kind} `{first}'{}\n\n{usage}",
             meant(&near)
         ))
     }
@@ -288,7 +288,7 @@ impl<A> Command<A> {
             let Some(option) = options.iter().find(|o| o.is(name)) else {
                 let names: Vec<String> = options.iter().map(|o| format!("--{}", o.long)).collect();
                 let near = suggest(name, &names);
-                return Err(format!("no such option: '{name}'{}", meant(&near)));
+                return Err(format!("Invalid option `{name}'{}", meant(&near)));
             };
             if option.long == HELP.long && !helps_itself {
                 return Ok(true);

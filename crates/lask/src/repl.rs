@@ -31,7 +31,7 @@ use lask_syntax::span::{Pos, Span};
 use rustyline::error::ReadlineError;
 
 use crate::args::Matches;
-use crate::common::{Common, Done, Exit, IO, print, write};
+use crate::common::{Common, Done, Exit, IO, is_source, print, write};
 use crate::images::{absolute, egress_image, locked_images, variables};
 
 /// What an expression is bound to, to be evaluated.
@@ -144,7 +144,7 @@ impl Session {
     /// it. They are compiled and not evaluated, so that a reload runs
     /// nothing.
     pub fn reloaded(&self, module: &str) -> Result<Session, ReloadFailure> {
-        if !Path::new(module).is_file() {
+        if !is_source(Path::new(module)) {
             return Err(ReloadFailure::Missing);
         }
         let base = read_source(module).map_err(|why| {
@@ -265,10 +265,11 @@ enum Reader {
 
 impl Reader {
     fn new() -> Reader {
-        if io::stdin().is_terminal() && io::stdout().is_terminal() {
-            if let Ok(editor) = rustyline::DefaultEditor::new() {
-                return Reader::Terminal(Box::new(editor));
-            }
+        if io::stdin().is_terminal()
+            && io::stdout().is_terminal()
+            && let Ok(editor) = rustyline::DefaultEditor::new()
+        {
+            return Reader::Terminal(Box::new(editor));
         }
         Reader::Stream
     }
@@ -307,7 +308,7 @@ pub fn repl(given: &Matches) -> Done {
     }
     let module = &common.module;
     let name = module.rsplit('/').next().unwrap_or(module);
-    let exists = Path::new(module).is_file();
+    let exists = is_source(Path::new(module));
     let mut session = Session::default();
     if exists {
         let base = read_source(module).map_err(|e| common.error(ErrorCode::IoFs, &e, IO))?;

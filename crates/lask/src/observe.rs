@@ -92,7 +92,7 @@ impl<'c> Observation<'c> {
         let (traces, trace_warning) = Signal::Traces.config(endpoint, &env);
         let (logs, log_warning) = Signal::Logs.config(endpoint, &env);
         let identity = Identity {
-            trace: trace.id.clone(),
+            trace: trace_id(&trace.id),
             version: VERSION,
             root: root.clone(),
         };

@@ -3338,3 +3338,484 @@ unit	Language.Lask.Syntax.TokenStream / TokStream positions / gives a syntax err
 unit	Language.Lask.Syntax.TokenStream / renderToken / spells a token so that it lexes back to itself	syntax::tokens::spells_a_token_so_that_it_lexes_back_to_itself
 unit	Language.Lask.Syntax.TokenStream / renderToken / names a token in a syntax error by its spelling	syntax::tokens::names_a_token_in_a_syntax_error_by_its_spelling
 unit	Language.Lask.Syntax.TokenStream / renderToken / names a number in a syntax error as a literal writes it, not as a Double	syntax::tokens::names_a_number_in_a_syntax_error_as_a_literal_writes_it
+e2e	Cli.Arguments / hostile arguments (spec 11.2, 14.3) / refuses JSON that has a key twice, decoded as json or auto	cli::arguments::hostile_arguments::refuses_json_that_has_a_key_twice_decoded_as_json_or_auto
+e2e	Cli.Arguments / hostile arguments (spec 11.2, 14.3) / writes no control character of an argument to the terminal	cli::arguments::hostile_arguments::writes_no_control_character_of_an_argument_to_the_terminal
+e2e	Cli.Arguments / hostile arguments (spec 11.2, 14.3) / ends on a module without an end	cli::arguments::hostile_arguments::ends_on_a_module_without_an_end
+e2e	Cli.Arguments / generic functions from the CLI (spec 11.2) / instantiates every unbounded type parameter at Any	cli::arguments::generic_functions_from_the_cli::instantiates_every_unbounded_type_parameter_at_any
+e2e	Cli.Arguments / generic functions from the CLI (spec 11.2) / shows the type parameters where it describes the declaration	cli::arguments::generic_functions_from_the_cli::shows_the_type_parameters_where_it_describes_the_declaration
+e2e	Cli.Arguments / bounded type parameters from the CLI (spec 4.2, 11.2) / instantiates a named bound from the decoded arguments	cli::arguments::bounded_type_parameters_from_the_cli::instantiates_a_named_bound_from_the_decoded_arguments
+e2e	Cli.Arguments / bounded type parameters from the CLI (spec 4.2, 11.2) / refuses arguments outside the bound, or disagreeing on the type	cli::arguments::bounded_type_parameters_from_the_cli::refuses_arguments_outside_the_bound_or_disagreeing_on_the_type
+e2e	Cli.Arguments / bounded type parameters from the CLI (spec 4.2, 11.2) / reads a number-keyed map from the canonical text of its keys	cli::arguments::bounded_type_parameters_from_the_cli::reads_a_number_keyed_map_from_the_canonical_text_of_its_keys
+e2e	Cli.Arguments / bounded type parameters from the CLI (spec 4.2, 11.2) / decodes a type-bounded parameter against its bound	cli::arguments::bounded_type_parameters_from_the_cli::decodes_a_type_bounded_parameter_against_its_bound
+e2e	Cli.Arguments / bounded type parameters from the CLI (spec 4.2, 11.2) / shows the bounds where it describes the declaration	cli::arguments::bounded_type_parameters_from_the_cli::shows_the_bounds_where_it_describes_the_declaration
+e2e	Cli.Arguments / functions with inferred parameter types from the CLI (spec 4.3, 11.2) / takes the text as written for an inferred bounded type parameter	cli::arguments::functions_with_inferred_parameter_types_from_the_cli::takes_the_text_as_written_for_an_inferred_bounded_type_parameter
+e2e	Cli.Arguments / functions with inferred parameter types from the CLI (spec 4.3, 11.2) / decodes a parameter at the type inferred for it	cli::arguments::functions_with_inferred_parameter_types_from_the_cli::decodes_a_parameter_at_the_type_inferred_for_it
+e2e	Cli.Arguments / functions with inferred parameter types from the CLI (spec 4.3, 11.2) / instantiates an inferred unbounded type parameter at Any	cli::arguments::functions_with_inferred_parameter_types_from_the_cli::instantiates_an_inferred_unbounded_type_parameter_at_any
+e2e	Cli.Arguments / functions with inferred parameter types from the CLI (spec 4.3, 11.2) / shows the inferred type parameters where it describes the declaration	cli::arguments::functions_with_inferred_parameter_types_from_the_cli::shows_the_inferred_type_parameters_where_it_describes_the_declaration
+e2e	Cli.Arguments / re-exported functions from the CLI (spec 5, 11.2, 11.6) / invokes a re-exported function, keyword arguments included	cli::arguments::re_exported_functions_from_the_cli::invokes_a_re_exported_function_keyword_arguments_included
+e2e	Cli.Arguments / re-exported functions from the CLI (spec 5, 11.2, 11.6) / invokes it under the name a renaming re-export publishes	cli::arguments::re_exported_functions_from_the_cli::invokes_it_under_the_name_a_renaming_re_export_publishes
+e2e	Cli.Arguments / re-exported functions from the CLI (spec 5, 11.2, 11.6) / does not reach what the module does not publish	cli::arguments::re_exported_functions_from_the_cli::does_not_reach_what_the_module_does_not_publish
+e2e	Cli.Arguments / re-exported functions from the CLI (spec 5, 11.2, 11.6) / describes it from the file that declares it	cli::arguments::re_exported_functions_from_the_cli::describes_it_from_the_file_that_declares_it
+e2e	Cli.Arguments / re-exported functions from the CLI (spec 5, 11.2, 11.6) / lists it among the module's functions	cli::arguments::re_exported_functions_from_the_cli::lists_it_among_the_modules_functions
+e2e	Cli.Arguments / spec 16.1: minimal program / eval prints the JSON result, run prints nothing	cli::arguments::spec_16_1_minimal_program::eval_prints_the_json_result_run_prints_nothing
+e2e	Cli.Arguments / spec 16.2: arguments / binds positional and keyword arguments with auto decode	cli::arguments::spec_16_2_arguments::binds_positional_and_keyword_arguments_with_auto_decode
+e2e	Cli.Arguments / spec 16.2: arguments / reports missing positionals as usage errors (exit 4)	cli::arguments::spec_16_2_arguments::reports_missing_positionals_as_usage_errors_exit_4
+e2e	Cli.Arguments / spec 16.2: arguments / binds a negative single-digit number positionally	cli::arguments::spec_16_2_arguments::binds_a_negative_single_digit_number_positionally
+e2e	Cli.Arguments / spec 16.2: arguments / binds every token after -- positionally, dashes included	cli::arguments::spec_16_2_arguments::binds_every_token_after_positionally_dashes_included
+e2e	Cli.Arguments / spec 16.2: arguments / reports an argument that does not fit its parameter type in the user's terms	cli::arguments::spec_16_2_arguments::reports_an_argument_that_does_not_fit_its_parameter_type_in_the_users
+e2e	Cli.Arguments / spec 16.2: arguments / reports a keyword argument that does not fit its parameter type in the user's terms	cli::arguments::spec_16_2_arguments::reports_a_keyword_argument_that_does_not_fit_its_parameter_type_in_the
+e2e	Cli.Arguments / spec 16.2: arguments / points at the offending field when the mismatch is nested	cli::arguments::spec_16_2_arguments::points_at_the_offending_field_when_the_mismatch_is_nested
+e2e	Cli.Arguments / spec 16.2: arguments / arg-decode text keeps arguments as strings	cli::arguments::spec_16_2_arguments::arg_decode_text_keeps_arguments_as_strings
+e2e	Cli.Arguments / spec 16.2: arguments / auto decode prefers String for a String-typed keyword parameter (spec 11.2)	cli::arguments::spec_16_2_arguments::auto_decode_prefers_string_for_a_string_typed_keyword_parameter
+e2e	Cli.Arguments / spec 16.2: arguments / auto decode prefers String for a String-typed positional parameter (spec 11.2)	cli::arguments::spec_16_2_arguments::auto_decode_prefers_string_for_a_string_typed_positional_parameter
+e2e	Cli.Arguments / spec 16.2: arguments / auto decode prefers String for a !!-marked secret keyword parameter (spec 6.10, 11.2)	cli::arguments::spec_16_2_arguments::auto_decode_prefers_string_for_a_marked_secret_keyword_parameter
+e2e	Cli.Arguments / required keyword arguments and flags (spec 11.2) / binds a required keyword argument and refuses a call without it	cli::arguments::required_keyword_arguments_and_flags::binds_a_required_keyword_argument_and_refuses_a_call_without_it
+e2e	Cli.Arguments / required keyword arguments and flags (spec 11.2) / binds true to a Bool keyword argument written without a value	cli::arguments::required_keyword_arguments_and_flags::binds_true_to_a_bool_keyword_argument_written_without_a_value
+e2e	Cli.Arguments / required keyword arguments and flags (spec 11.2) / still takes true or false after a Bool keyword argument as its value	cli::arguments::required_keyword_arguments_and_flags::still_takes_true_or_false_after_a_bool_keyword_argument_as_its_value
+e2e	Cli.Arguments / required keyword arguments and flags (spec 11.2) / leaves any other word after a flag to the positional arguments	cli::arguments::required_keyword_arguments_and_flags::leaves_any_other_word_after_a_flag_to_the_positional_arguments
+e2e	Cli.Arguments / required keyword arguments and flags (spec 11.2) / marks required keyword parameters and flags in the help	cli::arguments::required_keyword_arguments_and_flags::marks_required_keyword_parameters_and_flags_in_the_help
+e2e	Cli.Arguments / spec 16.3: function values / calls function-valued declarations positionally	cli::arguments::spec_16_3_function_values::calls_function_valued_declarations_positionally
+e2e	Cli.Arguments / kebab-case name mapping (spec 11.2) / maps function and keyword names	cli::arguments::kebab_case_name_mapping::maps_function_and_keyword_names
+e2e	Cli.Arguments / stdin (spec 9) / does not wait on an open stdin for a function that cannot refer to it	cli::arguments::stdin::does_not_wait_on_an_open_stdin_for_a_function_that_cannot_refer_to_it
+e2e	Cli.Arguments / stdin (spec 9) / still reads stdin to the end for a function that refers to it, through another function	cli::arguments::stdin::still_reads_stdin_to_the_end_for_a_function_that_refers_to_it_through
+e2e	Cli.Arguments / stdin (spec 9) / binds stdin as a String	cli::arguments::stdin::binds_stdin_as_a_string
+e2e	Cli.Arguments / did you mean, on the command line (spec 11.2, 14.3) / suggests a function in its CLI form	cli::arguments::did_you_mean_on_the_command_line::suggests_a_function_in_its_cli_form
+e2e	Cli.Arguments / did you mean, on the command line (spec 11.2, 14.3) / suggests a keyword option in its CLI form	cli::arguments::did_you_mean_on_the_command_line::suggests_a_keyword_option_in_its_cli_form
+e2e	Cli.Arguments / did you mean, on the command line (spec 11.2, 14.3) / suggests a command word	cli::arguments::did_you_mean_on_the_command_line::suggests_a_command_word
+e2e	Cli.CheckFmt / check (spec 11.1) / check reports validity	cli::check_fmt::check::check_reports_validity
+e2e	Cli.CheckFmt / check (spec 11.1) / check reports advisories and still exits 0 (spec 14.2)	cli::check_fmt::check::check_reports_advisories_and_still_exits_0
+e2e	Cli.CheckFmt / check (spec 11.1) / check reports diagnostics as JSON with --output json	cli::check_fmt::check::check_reports_diagnostics_as_json_with_output_json
+e2e	Cli.CheckFmt / check (spec 11.1) / check shows at most 50 errors, then how many more there are (spec 14.3)	cli::check_fmt::check::check_shows_at_most_50_errors_then_how_many_more_there_are
+e2e	Cli.CheckFmt / check (spec 11.1) / check suggests a correction for a misspelt name (spec 14.3)	cli::check_fmt::check::check_suggests_a_correction_for_a_misspelt_name
+e2e	Cli.CheckFmt / check (spec 11.1) / check keeps notes in JSON (spec 14.3)	cli::check_fmt::check::check_keeps_notes_in_json
+e2e	Cli.CheckFmt / fmt (spec 11.11) / formats every .lask file of the project in place, and lists those it changed	cli::check_fmt::fmt::formats_every_lask_file_of_the_project_in_place_and_lists_those_it
+e2e	Cli.CheckFmt / fmt (spec 11.11) / --check lists the files that are not formatted, changes none, and exits 1	cli::check_fmt::fmt::check_lists_the_files_that_are_not_formatted_changes_none_and_exits_1
+e2e	Cli.CheckFmt / fmt (spec 11.11) / formats the files and directories it is given	cli::check_fmt::fmt::formats_the_files_and_directories_it_is_given
+e2e	Cli.CheckFmt / fmt (spec 11.11) / --stdin formats standard input to standard output	cli::check_fmt::fmt::stdin_formats_standard_input_to_standard_output
+e2e	Cli.CheckFmt / fmt (spec 11.11) / leaves a file with a syntax error as it is, reports it and exits 1	cli::check_fmt::fmt::leaves_a_file_with_a_syntax_error_as_it_is_reports_it_and_exits_1
+e2e	Cli.Cmd / cmd (spec 11.8) / runs a declared command in its declared environment	cli::cmd::runs_a_declared_command_in_its_declared_environment
+e2e	Cli.Cmd / cmd (spec 11.8) / passes each argument as one word, with no shell	cli::cmd::passes_each_argument_as_one_word_with_no_shell
+e2e	Cli.Cmd / cmd (spec 11.8) / relays the program's stderr with a 2| prefix	cli::cmd::relays_the_programs_stderr_with_a_2_prefix
+e2e	Cli.Cmd / cmd (spec 11.8) / always writes the start and exit lines of 12.3	cli::cmd::always_writes_the_start_and_exit_lines_of_12_3
+e2e	Cli.Cmd / cmd (spec 11.8) / passes the program's exit code through	cli::cmd::passes_the_programs_exit_code_through
+e2e	Cli.Cmd / cmd (spec 11.8) / does not intercept --help after the command name	cli::cmd::does_not_intercept_help_after_the_command_name
+e2e	Cli.Cmd / cmd (spec 11.8) / passes --list after the command name to the program	cli::cmd::passes_list_after_the_command_name_to_the_program
+e2e	Cli.Cmd / cmd (spec 11.8) / passes -- after the command name to the program	cli::cmd::passes_after_the_command_name_to_the_program
+e2e	Cli.Cmd / cmd (spec 11.8) / reads the word after a -- before the command name as the command	cli::cmd::reads_the_word_after_a_before_the_command_name_as_the_command
+e2e	Cli.Cmd / cmd (spec 11.8) / reports an unknown command as a usage error (exit 4)	cli::cmd::reports_an_unknown_command_as_a_usage_error_exit_4
+e2e	Cli.Cmd / cmd (spec 11.8) / reports an option value the command line does not accept as a usage error (exit 4)	cli::cmd::reports_an_option_value_the_command_line_does_not_accept_as_a_usage
+e2e	Cli.Cmd / cmd (spec 11.8) / captures the whole output of a command, however long (spec 8.7)	cli::cmd::captures_the_whole_output_of_a_command_however_long
+e2e	Cli.Cmd / cmd (spec 11.8) / reports a missing command name as a usage error	cli::cmd::reports_a_missing_command_name_as_a_usage_error
+e2e	Cli.Cmd / cmd (spec 11.8) / lists the declared commands after the option help under --help	cli::cmd::lists_the_declared_commands_after_the_option_help_under_help
+e2e	Cli.Cmd / cmd (spec 11.8) / lists commands as JSON under --output json --help	cli::cmd::lists_commands_as_json_under_output_json_help
+e2e	Cli.Cmd / cmd (spec 11.8) / still prints the option help under --help when the module does not compile	cli::cmd::still_prints_the_option_help_under_help_when_the_module_does_not_compile
+e2e	Cli.Cmd / cmd (spec 11.8) / exits 1 on a static error before running anything	cli::cmd::exits_1_on_a_static_error_before_running_anything
+e2e	Cli.Commands / commands and environments (spec 16.5, 16.7) / runs local commands with interpolation	cli::commands::runs_local_commands_with_interpolation
+e2e	Cli.Commands / commands and environments (spec 16.5, 16.7) / envs lists referenced environments	cli::commands::envs_lists_referenced_environments
+e2e	Cli.Commands / commands and environments (spec 16.5, 16.7) / limits envs to the call graph of the given function (spec 11.4)	cli::commands::limits_envs_to_the_call_graph_of_the_given_function
+e2e	Cli.Commands / commands and environments (spec 16.5, 16.7) / lists the programs run in each environment (spec 11.4)	cli::commands::lists_the_programs_run_in_each_environment
+e2e	Cli.Commands / commands and environments (spec 16.5, 16.7) / lists what each environment's commands may reach past the container (spec 11.4)	cli::commands::lists_what_each_environments_commands_may_reach_past_the_container
+e2e	Cli.Commands / commands and environments (spec 16.5, 16.7) / checks access constraints statically, at the call that resolves a parameter (spec 10.11)	cli::commands::checks_access_constraints_statically_at_the_call_that_resolves_a
+e2e	Cli.Commands / commands and environments (spec 16.5, 16.7) / evaluates run options that can only compute, as a library builds them (spec 10.11)	cli::commands::evaluates_run_options_that_can_only_compute_as_a_library_builds_them
+e2e	Cli.Commands / commands and environments (spec 16.5, 16.7) / bounds the evaluation of a run option in steps, not in time (spec 10.11)	cli::commands::bounds_the_evaluation_of_a_run_option_in_steps_not_in_time
+e2e	Cli.Commands / commands and environments (spec 16.5, 16.7) / does not bound the evaluation of a run (spec 10.11)	cli::commands::does_not_bound_the_evaluation_of_a_run
+e2e	Cli.Commands / commands and environments (spec 16.5, 16.7) / reports a broken constraint in what it covers, at the call that leads out of it (spec 10.11)	cli::commands::reports_a_broken_constraint_in_what_it_covers_at_the_call_that_leads
+e2e	Cli.Commands / commands and environments (spec 16.5, 16.7) / checks what an invocation gives a parameter before anything runs (spec 10.11)	cli::commands::checks_what_an_invocation_gives_a_parameter_before_anything_runs
+e2e	Cli.Commands / commands and environments (spec 16.5, 16.7) / checks the command words cmd runs against the module constraint (spec 5)	cli::commands::checks_the_command_words_cmd_runs_against_the_module_constraint
+e2e	Cli.Commands / commands and environments (spec 16.5, 16.7) / follows secrets to where they are given, and bounds them with within (spec 10.11)	cli::commands::follows_secrets_to_where_they_are_given_and_bounds_them_with_within
+e2e	Cli.Commands / commands and environments (spec 16.5, 16.7) / advises a secret on a command line, and nothing for one given in env (spec 10.11, 14.2)	cli::commands::advises_a_secret_on_a_command_line_and_nothing_for_one_given_in_env
+e2e	Cli.Commands / commands and environments (spec 16.5, 16.7) / admits a secret by a name it is bound to with !! (spec 10.11)	cli::commands::admits_a_secret_by_a_name_it_is_bound_to_with
+e2e	Cli.Commands / commands and environments (spec 16.5, 16.7) / rejects a secrets field that is not one (spec 10.11)	cli::commands::rejects_a_secrets_field_that_is_not_one
+e2e	Cli.Commands / commands and environments (spec 16.5, 16.7) / checks a list written against a union with one array as that array (spec 4.4)	cli::commands::checks_a_list_written_against_a_union_with_one_array_as_that_array
+e2e	Cli.Commands / commands and environments (spec 16.5, 16.7) / names constraints with access, and bounds runs and inbound (spec 5, 10.11)	cli::commands::names_constraints_with_access_and_bounds_runs_and_inbound
+e2e	Cli.Commands / commands and environments (spec 16.5, 16.7) / combines access constraints with &, each conjunct checked as written (spec 5, 10.11)	cli::commands::combines_access_constraints_with_each_conjunct_checked_as_written
+e2e	Cli.Commands / commands and environments (spec 16.5, 16.7) / checks egress entries, and what within admits of them (spec 10.11, 10.12)	cli::commands::checks_egress_entries_and_what_within_admits_of_them
+e2e	Cli.Commands / commands and environments (spec 16.5, 16.7) / places a container given egress beside its proxy, logs what it refuses, and removes both (spec 10.12)	cli::commands::places_a_container_given_egress_beside_its_proxy_logs_what_it_refuses
+e2e	Cli.Commands / commands and environments (spec 16.5, 16.7) / runs a container given egress with the proxy sync materialized, and not without one (spec 10.12)	cli::commands::runs_a_container_given_egress_with_the_proxy_sync_materialized_and_not
+e2e	Cli.Commands / commands and environments (spec 16.5, 16.7) / gives a variable of env the client reads itself in a file, on no command line (spec 10.2)	cli::commands::gives_a_variable_of_env_the_client_reads_itself_in_a_file_on_no_command
+e2e	Cli.Commands / commands and environments (spec 16.5, 16.7) / gives a container's command to its shell on stdin, on no command line (spec 10.2)	cli::commands::gives_a_containers_command_to_its_shell_on_stdin_on_no_command_line
+e2e	Cli.Commands / commands and environments (spec 16.5, 16.7) / takes a volume that gives what the host has as the host (spec 10.11)	cli::commands::takes_a_volume_that_gives_what_the_host_has_as_the_host
+e2e	Cli.Commands / commands and environments (spec 16.5, 16.7) / builds a recipe given build_network = "none" with no network, as an image of its own (spec 10.3)	cli::commands::builds_a_recipe_given_build_network_none_with_no_network_as_an_image_of
+e2e	Cli.Commands / commands and environments (spec 16.5, 16.7) / rejects undefined environment names before evaluation	cli::commands::rejects_undefined_environment_names_before_evaluation
+e2e	Cli.Completion / shell completion (spec 11.7) / completes the module's functions, and only the callable ones	cli::completion::completes_the_modules_functions_and_only_the_callable_ones
+e2e	Cli.Completion / shell completion (spec 11.7) / hands the function's own parameters over after the function name (spec 11.2)	cli::completion::hands_the_functions_own_parameters_over_after_the_function_name
+e2e	Cli.Completion / shell completion (spec 11.7) / always exits 0 and stays silent, whatever the module is in	cli::completion::always_exits_0_and_stays_silent_whatever_the_module_is_in
+e2e	Cli.Completion / shell completion (spec 11.7) / prints a script for each shell	cli::completion::prints_a_script_for_each_shell
+e2e	Cli.Completion / shell completion (spec 11.7) / rejects a shell it has no script for	cli::completion::rejects_a_shell_it_has_no_script_for
+e2e	Cli.Completion / shell completion (spec 11.7) / offers the same options the parser accepts	cli::completion::offers_the_same_options_the_parser_accepts
+e2e	Cli.Concurrency / stopping the commands race cancels (spec 8.7, 15.6) / stops the losing command and what it started, and logs it as killed	cli::concurrency::stopping_the_commands_race_cancels::stops_the_losing_command_and_what_it_started_and_logs_it_as_killed
+e2e	Cli.Concurrency / stopping the commands race cancels (spec 8.7, 15.6) / stops the losing container through the daemon, by its name	cli::concurrency::stopping_the_commands_race_cancels::stops_the_losing_container_through_the_daemon_by_its_name
+e2e	Cli.Concurrency / stopping the commands all cancels when one fails (spec 8.7, 15.6) / fails at the first failure, wherever it is, and stops the rest	cli::concurrency::stopping_the_commands_all_cancels_when_one_fails::fails_at_the_first_failure_wherever_it_is_and_stops_the_rest
+e2e	Cli.Concurrency / never-awaited async (spec 6.3, 14.2) / runs it to completion and reports it, keeping the exit code	cli::concurrency::never_awaited_async::runs_it_to_completion_and_reports_it_keeping_the_exit_code
+e2e	Cli.Concurrency / never-awaited async (spec 6.3, 14.2) / fails the run with its failure, and prints no result (spec 6.3, 8.6)	cli::concurrency::never_awaited_async::fails_the_run_with_its_failure_and_prints_no_result
+e2e	Cli.Concurrency / never-awaited async (spec 6.3, 14.2) / fails the run with the first failure in the order the computations started	cli::concurrency::never_awaited_async::fails_the_run_with_the_first_failure_in_the_order_the_computations
+e2e	Cli.Concurrency / never-awaited async (spec 6.3, 14.2) / leaves the run as it is when the failure is caught where it starts	cli::concurrency::never_awaited_async::leaves_the_run_as_it_is_when_the_failure_is_caught_where_it_starts
+e2e	Cli.Concurrency / never-awaited async (spec 6.3, 14.2) / reports it when the function itself fails, which keeps its own exit code	cli::concurrency::never_awaited_async::reports_it_when_the_function_itself_fails_which_keeps_its_own_exit_code
+e2e	Cli.Concurrency / never-awaited async (spec 6.3, 14.2) / does not report a handle consumed by await, all, race, or another function	cli::concurrency::never_awaited_async::does_not_report_a_handle_consumed_by_await_all_race_or_another_function
+e2e	Cli.Concurrency / never-awaited async (spec 6.3, 14.2) / does not report the rest of an all whose first handle failed	cli::concurrency::never_awaited_async::does_not_report_the_rest_of_an_all_whose_first_handle_failed
+e2e	Cli.Concurrency / never-awaited async (spec 6.3, 14.2) / reports it as a JSON Lines warning under --log-format json	cli::concurrency::never_awaited_async::reports_it_as_a_json_lines_warning_under_log_format_json
+e2e	Cli.Confirm / confirmation before a task runs (spec 5, 11.2) / refuses without a terminal, before anything runs	cli::confirm::refuses_without_a_terminal_before_anything_runs
+e2e	Cli.Confirm / confirmation before a task runs (spec 5, 11.2) / runs with --confirm, and when no condition holds	cli::confirm::runs_with_confirm_and_when_no_condition_holds
+e2e	Cli.Confirm / confirmation before a task runs (spec 5, 11.2) / asks only about the function the CLI calls	cli::confirm::asks_only_about_the_function_the_cli_calls
+e2e	Cli.Confirm / confirmation before a task runs (spec 5, 11.2) / accepts only a typed confirmation under LASK_CONFIRM=tty	cli::confirm::accepts_only_a_typed_confirmation_under_lask_confirm_tty
+e2e	Cli.Confirm / confirmation before a task runs (spec 5, 11.2) / asks at a terminal, and runs only on the phrase	cli::confirm::asks_at_a_terminal_and_runs_only_on_the_phrase
+e2e	Cli.Confirm / confirmation before a task runs (spec 5, 11.2) / shows the requirement in help	cli::confirm::shows_the_requirement_in_help
+e2e	Cli.Confirm / confirmation before a task runs (spec 5, 11.2) / is checked by lask check, pointing into lask.json	cli::confirm::is_checked_by_lask_check_pointing_into_lask_json
+e2e	Cli.Deps / deps list statuses (spec 11.5) / reports a declared dependency with no lock entry as not locked	cli::deps::deps_list_statuses::reports_a_declared_dependency_with_no_lock_entry_as_not_locked
+e2e	Cli.Deps / deps list statuses (spec 11.5) / reports a lock entry nothing declares as not in lask.json	cli::deps::deps_list_statuses::reports_a_lock_entry_nothing_declares_as_not_in_lask_json
+e2e	Cli.Deps / deps list statuses (spec 11.5) / reports what the cache does not hold as not cached, and its children as unknown	cli::deps::deps_list_statuses::reports_what_the_cache_does_not_hold_as_not_cached_and_its_children_as
+e2e	Cli.Deps / deps list statuses (spec 11.5) / reaches no network	cli::deps::deps_list_statuses::reaches_no_network
+e2e	Cli.Deps / deps list statuses (spec 11.5) / shows the commit to seven digits and the hash to twelve	cli::deps::deps_list_statuses::shows_the_commit_to_seven_digits_and_the_hash_to_twelve
+e2e	Cli.Deps / which dependencies are used (spec 11.5) / does not count an import in node_modules	cli::deps::which_dependencies_are_used::does_not_count_an_import_in_node_modules
+e2e	Cli.Deps / which dependencies are used (spec 11.5) / does not count an import in a hidden directory	cli::deps::which_dependencies_are_used::does_not_count_an_import_in_a_hidden_directory
+e2e	Cli.Deps / which dependencies are used (spec 11.5) / does not count an import in another project below this one	cli::deps::which_dependencies_are_used::does_not_count_an_import_in_another_project_below_this_one
+e2e	Cli.Deps / which dependencies are used (spec 11.5) / counts a file that does not parse by its text	cli::deps::which_dependencies_are_used::counts_a_file_that_does_not_parse_by_its_text
+e2e	Cli.Deps / which dependencies are used (spec 11.5) / counts a namespace import and a deep import	cli::deps::which_dependencies_are_used::counts_a_namespace_import_and_a_deep_import
+e2e	Cli.Deps / which dependencies are used (spec 11.5) / counts a re-export	cli::deps::which_dependencies_are_used::counts_a_re_export
+e2e	Cli.Deps / JSON output (spec 11.5) / writes deps list as an array, one object a dependency	cli::deps::json_output::writes_deps_list_as_an_array_one_object_a_dependency
+e2e	Cli.Deps / JSON output (spec 11.5) / writes deps graph as a nested object	cli::deps::json_output::writes_deps_graph_as_a_nested_object
+e2e	Cli.Deps / JSON output (spec 11.5) / writes the sync summary as one object of modules and images	cli::deps::json_output::writes_the_sync_summary_as_one_object_of_modules_and_images
+e2e	Cli.Deps / deps add (spec 11.5) / records a single-file url dependency	cli::deps::deps_add::records_a_single_file_url_dependency
+e2e	Cli.Deps / deps add (spec 11.5) / rejects a name that is not a lower_id, writing nothing	cli::deps::deps_add::rejects_a_name_that_is_not_a_lower_id_writing_nothing
+e2e	Cli.Deps / deps add (spec 11.5) / replaces an entry of the same name	cli::deps::deps_add::replaces_an_entry_of_the_same_name
+e2e	Cli.Deps / deps add (spec 11.5) / fails with 3 when the source cannot be fetched, writing nothing	cli::deps::deps_add::fails_with_3_when_the_source_cannot_be_fetched_writing_nothing
+e2e	Cli.Deps / deps add (spec 11.5) / fails with 4 given neither --git nor --url, or both	cli::deps::deps_add::fails_with_4_given_neither_git_nor_url_or_both
+e2e	Cli.Deps / deps rm (spec 11.5) / fails with 4 for a dependency that is not declared	cli::deps::deps_rm::fails_with_4_for_a_dependency_that_is_not_declared
+e2e	Cli.Deps / deps rm (spec 11.5) / reaches no network	cli::deps::deps_rm::reaches_no_network
+e2e	Cli.Deps / deps rm (spec 11.5) / leaves a shared cache that LASK_CACHE_DIR names alone	cli::deps::deps_rm::leaves_a_shared_cache_that_lask_cache_dir_names_alone
+e2e	Cli.Deps / sync (spec 11.7) / reaches no network for what the cache already holds	cli::deps::sync::reaches_no_network_for_what_the_cache_already_holds
+e2e	Cli.Deps / sync (spec 11.7) / restores an emptied cache from the sources	cli::deps::sync::restores_an_emptied_cache_from_the_sources
+e2e	Cli.Deps / sync (spec 11.7) / fails with 3 when a source is gone and the cache does not hold it	cli::deps::sync::fails_with_3_when_a_source_is_gone_and_the_cache_does_not_hold_it
+e2e	Cli.Deps / sync (spec 11.7) / reports content that does not match the locked hash, and does not cache it	cli::deps::sync::reports_content_that_does_not_match_the_locked_hash_and_does_not_cache
+e2e	Cli.Deps / sync (spec 11.7) / leaves an up-to-date lock as it is under --frozen	cli::deps::sync::leaves_an_up_to_date_lock_as_it_is_under_frozen
+e2e	Cli.Deps / sync (spec 11.7) / fails with 1 under --frozen when the lock is stale, writing nothing	cli::deps::sync::fails_with_1_under_frozen_when_the_lock_is_stale_writing_nothing
+e2e	Cli.Deps / sync (spec 11.7) / writes the Modules and Images tables and a count	cli::deps::sync::writes_the_modules_and_images_tables_and_a_count
+e2e	Cli.Deps / sync (spec 11.7) / fails with 1 for a malformed project file	cli::deps::sync::fails_with_1_for_a_malformed_project_file
+e2e	Cli.Deps / sync (spec 11.7) / fails with 1 for a project file that breaks the schema	cli::deps::sync::fails_with_1_for_a_project_file_that_breaks_the_schema
+e2e	Cli.Deps / reading the program (spec 5) / refuses to run with a dependency the lock does not record	cli::deps::reading_the_program::refuses_to_run_with_a_dependency_the_lock_does_not_record
+e2e	Cli.Deps / reading the program (spec 5) / refuses to run with a stale lock entry	cli::deps::reading_the_program::refuses_to_run_with_a_stale_lock_entry
+e2e	Cli.Deps / reading the program (spec 5) / runs from the cache with the sources gone	cli::deps::reading_the_program::runs_from_the_cache_with_the_sources_gone
+e2e	Cli.DepsCommands / dependency commands (spec 11.5, 11.7) / lists every dependency, direct and transitive, as ok	cli::deps_commands::lists_every_dependency_direct_and_transitive_as_ok
+e2e	Cli.DepsCommands / dependency commands (spec 11.5, 11.7) / reports a dependency lask.json bumps as stale	cli::deps_commands::reports_a_dependency_lask_json_bumps_as_stale
+e2e	Cli.DepsCommands / dependency commands (spec 11.5, 11.7) / reports a dependency no module imports as unused, and sync warns of it	cli::deps_commands::reports_a_dependency_no_module_imports_as_unused_and_sync_warns_of_it
+e2e	Cli.DepsCommands / dependency commands (spec 11.5, 11.7) / counts an import in any .lask file of the project	cli::deps_commands::counts_an_import_in_any_lask_file_of_the_project
+e2e	Cli.DepsCommands / dependency commands (spec 11.5, 11.7) / shows the graph, the paths to one dependency, and a depth	cli::deps_commands::shows_the_graph_the_paths_to_one_dependency_and_a_depth
+e2e	Cli.DepsCommands / dependency commands (spec 11.5, 11.7) / refuses to remove a dependency still imported, naming where	cli::deps_commands::refuses_to_remove_a_dependency_still_imported_naming_where
+e2e	Cli.DepsCommands / dependency commands (spec 11.5, 11.7) / refuses to remove a transitive dependency, naming what needs it	cli::deps_commands::refuses_to_remove_a_transitive_dependency_naming_what_needs_it
+e2e	Cli.DepsCommands / dependency commands (spec 11.5, 11.7) / removes a dependency, what is under it, and its cache entries	cli::deps_commands::removes_a_dependency_what_is_under_it_and_its_cache_entries
+e2e	Cli.DepsCommands / dependency commands (spec 11.5, 11.7) / prunes unused dependencies with sync --prune, and --frozen refuses to	cli::deps_commands::prunes_unused_dependencies_with_sync_prune_and_frozen_refuses_to
+e2e	Cli.Engines / container engines (spec 10.10) / pulls a short name on podman as the Docker Hub name, and runs the pinned image	cli::engines::pulls_a_short_name_on_podman_as_the_docker_hub_name_and_runs_the_pinned
+e2e	Cli.Engines / container engines (spec 10.10) / asks podman and nerdctl for the engine's information to tell whether it answers	cli::engines::asks_podman_and_nerdctl_for_the_engines_information_to_tell_whether_it
+e2e	Cli.Engines / container engines (spec 10.10) / tells nerdctl's own failure from the command's exit code	cli::engines::tells_nerdctls_own_failure_from_the_commands_exit_code
+e2e	Cli.Engines / container engines (spec 10.10) / takes docker's exit code 125 as its own failure	cli::engines::takes_dockers_exit_code_125_as_its_own_failure
+e2e	Cli.Engines / container engines (spec 10.10) / reports an engine LASK_CONTAINER_ENGINE does not know when a container is needed	cli::engines::reports_an_engine_lask_container_engine_does_not_know_when_a_container
+e2e	Cli.Envs / envs list (spec 11.4) / gives each environment as an object of environment, kind, pinned, required_by and status	cli::envs::envs_list::gives_each_environment_as_an_object_of_environment_kind_pinned_required
+e2e	Cli.Envs / envs list (spec 11.4) / gives every place that requires an environment, in full, where the table shows two	cli::envs::envs_list::gives_every_place_that_requires_an_environment_in_full_where_the_table
+e2e	Cli.Envs / envs list (spec 11.4) / gives the pinned digest in full, and null before the lock pins it	cli::envs::envs_list::gives_the_pinned_digest_in_full_and_null_before_the_lock_pins_it
+e2e	Cli.Envs / envs list (spec 11.4) / ends the table with a line counting the environments by kind and by status	cli::envs::envs_list::ends_the_table_with_a_line_counting_the_environments_by_kind_and_by
+e2e	Cli.Envs / envs list (spec 11.4) / limits the list to the call graph of the function, by its command-line name	cli::envs::envs_list::limits_the_list_to_the_call_graph_of_the_function_by_its_command_line
+e2e	Cli.Envs / envs list (spec 11.4) / exits 4 for a name that is not a function, and 1 for a module that does not compile	cli::envs::envs_list::exits_4_for_a_name_that_is_not_a_function_and_1_for_a_module_that_does
+e2e	Cli.Envs / envs commands (spec 11.4) / gives each environment as environment, kind, programs and commands, (dynamic) last	cli::envs::envs_commands::gives_each_environment_as_environment_kind_programs_and_commands
+e2e	Cli.Envs / envs commands (spec 11.4) / gives each command its text, programs, place, declaration and the expression it runs in	cli::envs::envs_commands::gives_each_command_its_text_programs_place_declaration_and_the
+e2e	Cli.Envs / envs commands (spec 11.4) / lists a command whose environment a parameter gives under (dynamic), and its default under the head	cli::envs::envs_commands::lists_a_command_whose_environment_a_parameter_gives_under_dynamic_and
+e2e	Cli.Envs / envs commands (spec 11.4) / gives the same JSON with --verbose	cli::envs::envs_commands::gives_the_same_json_with_verbose
+e2e	Cli.Envs / envs commands (spec 11.4) / contacts no container engine	cli::envs::envs_commands::contacts_no_container_engine
+e2e	Cli.Envs / envs files, network, access and secrets (spec 11.4) / gives each row of files as environment, kind, check, required_by and files	cli::envs::envs_files_network_access_and_secrets::gives_each_row_of_files_as_environment_kind_check_required_by_and_files
+e2e	Cli.Envs / envs files, network, access and secrets (spec 11.4) / gives each row of network as environment, kind, check, required_by and network	cli::envs::envs_files_network_access_and_secrets::gives_each_row_of_network_as_environment_kind_check_required_by_and
+e2e	Cli.Envs / envs files, network, access and secrets (spec 11.4) / gives each row of access as files and network both	cli::envs::envs_files_network_access_and_secrets::gives_each_row_of_access_as_files_and_network_both
+e2e	Cli.Envs / envs files, network, access and secrets (spec 11.4) / states, for a function, the constraint it is checked against before the table	cli::envs::envs_files_network_access_and_secrets::states_for_a_function_the_constraint_it_is_checked_against_before_the
+e2e	Cli.Envs / envs files, network, access and secrets (spec 11.4) / says so when no secret is given to an environment, and gives an empty array as JSON	cli::envs::envs_files_network_access_and_secrets::says_so_when_no_secret_is_given_to_an_environment_and_gives_an_empty
+e2e	Cli.EnvsReach / envs commands, where the environment comes from (spec 11.4) / follows a local binding	cli::envs_reach::follows_a_local_binding
+e2e	Cli.EnvsReach / envs commands, where the environment comes from (spec 11.4) / follows a value bound at the top level	cli::envs_reach::follows_a_value_bound_at_the_top_level
+e2e	Cli.EnvsReach / envs commands, where the environment comes from (spec 11.4) / follows both branches of a choice	cli::envs_reach::follows_both_branches_of_a_choice
+e2e	Cli.EnvsReach / envs commands, where the environment comes from (spec 11.4) / follows the default of a keyword parameter	cli::envs_reach::follows_the_default_of_a_keyword_parameter
+e2e	Cli.EnvsReach / envs commands, where the environment comes from (spec 11.4) / follows the session with_container gives its body	cli::envs_reach::follows_the_session_with_container_gives_its_body
+e2e	Cli.EnvsReach / envs commands, where the environment comes from (spec 11.4) / lists a command whose environment a caller supplies as dynamic	cli::envs_reach::lists_a_command_whose_environment_a_caller_supplies_as_dynamic
+e2e	Cli.EnvsReach / envs commands, where the environment comes from (spec 11.4) / lists a command inside a lambda	cli::envs_reach::lists_a_command_inside_a_lambda
+e2e	Cli.Exit / exit codes (spec 11.3, 16.9) / passes command exit codes through	cli::exit::exit_codes::passes_command_exit_codes_through
+e2e	Cli.Exit / exit codes (spec 11.3, 16.9) / says what happened when a failed command wrote nothing to stderr, leaving the error value alone	cli::exit::exit_codes::says_what_happened_when_a_failed_command_wrote_nothing_to_stderr
+e2e	Cli.Exit / exit codes (spec 11.3, 16.9) / passes a command's exit code through await	cli::exit::exit_codes::passes_a_commands_exit_code_through_await
+e2e	Cli.Exit / exit codes (spec 11.3, 16.9) / uses the Error code of uncaught fail	cli::exit::exit_codes::uses_the_error_code_of_uncaught_fail
+e2e	Cli.Exit / exit codes (spec 11.3, 16.9) / normalizes out-of-range codes to 1	cli::exit::exit_codes::normalizes_out_of_range_codes_to_1
+e2e	Cli.Exit / exit codes (spec 11.3, 16.9) / exits 0 when the failure is caught	cli::exit::exit_codes::exits_0_when_the_failure_is_caught
+e2e	Cli.Exit / exit codes (spec 11.3, 16.9) / exits 1 on static errors without evaluating	cli::exit::exit_codes::exits_1_on_static_errors_without_evaluating
+e2e	Cli.Exit / exit codes (spec 11.3, 16.9) / exits 4 on unknown functions	cli::exit::exit_codes::exits_4_on_unknown_functions
+e2e	Cli.Exit / output encodings (spec 11.3, 13.1) / encodes records as JSON by default	cli::exit::output_encodings::encodes_records_as_json_by_default
+e2e	Cli.Exit / output encodings (spec 11.3, 13.1) / keeps stdout and stderr formats apart (spec 11.1)	cli::exit::output_encodings::keeps_stdout_and_stderr_formats_apart
+e2e	Cli.Exit / output encodings (spec 11.3, 13.1) / prints raw text with --output text	cli::exit::output_encodings::prints_raw_text_with_output_text
+e2e	Cli.Exit / output encodings (spec 11.3, 13.1) / prints Void as nothing	cli::exit::output_encodings::prints_void_as_nothing
+e2e	Cli.Fmt / fmt (spec 11.11) / enters neither a directory whose name begins with a dot nor a link to a directory	cli::fmt::enters_neither_a_directory_whose_name_begins_with_a_dot_nor_a_link_to_a
+e2e	Cli.Fmt / fmt (spec 11.11) / formats what a link to a file leads to only when the link is named	cli::fmt::formats_what_a_link_to_a_file_leads_to_only_when_the_link_is_named
+e2e	Cli.Fmt / fmt (spec 11.11) / does not read a file without an end	cli::fmt::does_not_read_a_file_without_an_end
+e2e	Cli.Fmt / fmt (spec 11.11) / lists the files as a JSON array of paths with --output json	cli::fmt::lists_the_files_as_a_json_array_of_paths_with_output_json
+e2e	Cli.Fmt / fmt (spec 11.11) / lists nothing, and exits 0, for a project that is formatted, also after formatting it	cli::fmt::lists_nothing_and_exits_0_for_a_project_that_is_formatted_also_after
+e2e	Cli.Fmt / fmt (spec 11.11) / reports a path that does not exist as a usage error, and formats nothing	cli::fmt::reports_a_path_that_does_not_exist_as_a_usage_error_and_formats_nothing
+e2e	Cli.Fmt / fmt (spec 11.11) / takes no path with --stdin	cli::fmt::takes_no_path_with_stdin
+e2e	Cli.Fmt / fmt (spec 11.11) / checks standard input with --stdin --check, writing nothing	cli::fmt::checks_standard_input_with_stdin_check_writing_nothing
+e2e	Cli.Fmt / fmt (spec 11.11) / reports a syntax error on standard input, writing nothing to stdout	cli::fmt::reports_a_syntax_error_on_standard_input_writing_nothing_to_stdout
+e2e	Cli.Fmt / fmt (spec 11.11) / exits 3 for a file it cannot read, and formats the others	cli::fmt::exits_3_for_a_file_it_cannot_read_and_formats_the_others
+e2e	Cli.GitPin / git dependency pinning (spec 5, 11.5) / re-pins a dependency whose rev lask.json bumps	cli::git_pin::re_pins_a_dependency_whose_rev_lask_json_bumps
+e2e	Cli.GitPin / git dependency pinning (spec 5, 11.5) / deps add pins the commit the tag names	cli::git_pin::deps_add_pins_the_commit_the_tag_names
+e2e	Cli.GitPin / git dependency pinning (spec 5, 11.5) / pins the commit, not the tag object, for an annotated tag	cli::git_pin::pins_the_commit_not_the_tag_object_for_an_annotated_tag
+e2e	Cli.GitPin / git dependency pinning (spec 5, 11.5) / reports a tag moved between deps add and the first sync	cli::git_pin::reports_a_tag_moved_between_deps_add_and_the_first_sync
+e2e	Cli.GitPin / git dependency pinning (spec 5, 11.5) / reports a moved tag as moved when the cache is empty	cli::git_pin::reports_a_moved_tag_as_moved_when_the_cache_is_empty
+e2e	Cli.GitPin / git dependency pinning (spec 5, 11.5) / restores the pinned commit into an empty cache while the tag stays	cli::git_pin::restores_the_pinned_commit_into_an_empty_cache_while_the_tag_stays
+e2e	Cli.GitPin / git dependency pinning (spec 5, 11.5) / accepts a lock that pinned an annotated tag by its tag object	cli::git_pin::accepts_a_lock_that_pinned_an_annotated_tag_by_its_tag_object
+e2e	Cli.GitPin / git dependency pinning (spec 5, 11.5) / deps add without --rev records the latest release tag	cli::git_pin::deps_add_without_rev_records_the_latest_release_tag
+e2e	Cli.GitPin / git dependency pinning (spec 5, 11.5) / deps add without --rev fails on a repository with no release tag, and writes nothing	cli::git_pin::deps_add_without_rev_fails_on_a_repository_with_no_release_tag_and
+e2e	Cli.GitPin / git dependency pinning (spec 5, 11.5) / deps add keeps the pins of the other dependencies and the images	cli::git_pin::deps_add_keeps_the_pins_of_the_other_dependencies_and_the_images
+e2e	Cli.Help / spec 11.6: help display / prints the signature, docs and defaults on stdout with exit 0	cli::help::prints_the_signature_docs_and_defaults_on_stdout_with_exit_0
+e2e	Cli.Help / spec 11.6: help display / names the invoked subcommand in the usage line	cli::help::names_the_invoked_subcommand_in_the_usage_line
+e2e	Cli.Help / spec 11.6: help display / never reveals the default of a secret parameter (spec 12.8)	cli::help::never_reveals_the_default_of_a_secret_parameter
+e2e	Cli.Help / spec 11.6: help display / lists the module's functions, excluding @hidden ones	cli::help::lists_the_modules_functions_excluding_hidden_ones
+e2e	Cli.Help / spec 11.6: help display / keeps the underscore that leads a name, so that what it shows can be typed	cli::help::keeps_the_underscore_that_leads_a_name_so_that_what_it_shows_can_be
+e2e	Cli.Help / spec 11.6: help display / shows the environments a function uses as envs list does	cli::help::shows_the_environments_a_function_uses_as_envs_list_does
+e2e	Cli.Help / spec 11.6: help display / lists functions only, and gives no help on a plain value binding	cli::help::lists_functions_only_and_gives_no_help_on_a_plain_value_binding
+e2e	Cli.Help / spec 11.6: help display / calls functions only, wherever a subcommand takes a function name (spec 11.2)	cli::help::calls_functions_only_wherever_a_subcommand_takes_a_function_name
+e2e	Cli.Help / spec 11.6: help display / wins over argument binding errors (spec 11.6)	cli::help::wins_over_argument_binding_errors
+e2e	Cli.Help / spec 11.6: help display / passes a literal --help to the function after -- (spec 11.2)	cli::help::passes_a_literal_help_to_the_function_after
+e2e	Cli.Help / spec 11.6: help display / reports an unknown function as a usage error (exit 4)	cli::help::reports_an_unknown_function_as_a_usage_error_exit_4
+e2e	Cli.Help / spec 11.6: help display / still prints help when the module does not type check	cli::help::still_prints_help_when_the_module_does_not_type_check
+e2e	Cli.Help / spec 11.6: help display / shows the annotated types of a declaration that does not elaborate	cli::help::shows_the_annotated_types_of_a_declaration_that_does_not_elaborate
+e2e	Cli.Help / spec 11.6: help display / exits 1 when the module cannot be parsed	cli::help::exits_1_when_the_module_cannot_be_parsed
+e2e	Cli.Help / spec 11.6: help display / still shows the option help when the module cannot be parsed	cli::help::still_shows_the_option_help_when_the_module_cannot_be_parsed
+e2e	Cli.Help / spec 11.6: help display / reports the same information as JSON under --output json	cli::help::reports_the_same_information_as_json_under_output_json
+e2e	Cli.Images / image pinning (spec 10.3, 10.4, 11.7) / refuses to run an image the lock does not pin, naming sync	cli::images::image_pinning::refuses_to_run_an_image_the_lock_does_not_pin_naming_sync
+e2e	Cli.Images / image pinning (spec 10.3, 10.4, 11.7) / pins the digest on sync, and runs the pinned image	cli::images::image_pinning::pins_the_digest_on_sync_and_runs_the_pinned_image
+e2e	Cli.Images / image pinning (spec 10.3, 10.4, 11.7) / invokes a function of a re-exported namespace by its qualified name (spec 5, 11.2)	cli::images::image_pinning::invokes_a_function_of_a_re_exported_namespace_by_its_qualified_name
+e2e	Cli.Images / image pinning (spec 10.3, 10.4, 11.7) / runs the commands of a with_container body in one container, removed afterwards (spec 15.5)	cli::images::image_pinning::runs_the_commands_of_a_with_container_body_in_one_container_removed
+e2e	Cli.Images / image pinning (spec 10.3, 10.4, 11.7) / probes the declared command words on sync and records them in the lock (spec 11.7)	cli::images::image_pinning::probes_the_declared_command_words_on_sync_and_records_them_in_the_lock
+e2e	Cli.Images / image pinning (spec 10.3, 10.4, 11.7) / probes with the module's directory mounted by its absolute path, under --module sub/main.lask	cli::images::image_pinning::probes_with_the_modules_directory_mounted_by_its_absolute_path_under
+e2e	Cli.Images / image pinning (spec 10.3, 10.4, 11.7) / probes a declaration whose environment is made by a call, with its run options (spec ch. 5)	cli::images::image_pinning::probes_a_declaration_whose_environment_is_made_by_a_call_with_its_run
+e2e	Cli.Images / image pinning (spec 10.3, 10.4, 11.7) / refuses to run a declared command its image does not provide (spec ch. 5, 11.7)	cli::images::image_pinning::refuses_to_run_a_declared_command_its_image_does_not_provide
+e2e	Cli.Images / image pinning (spec 10.3, 10.4, 11.7) / passes env values to the container without putting them on the command line	cli::images::image_pinning::passes_env_values_to_the_container_without_putting_them_on_the_command
+e2e	Cli.Images / image pinning (spec 10.3, 10.4, 11.7) / keeps the pinned image when the tag moves upstream	cli::images::image_pinning::keeps_the_pinned_image_when_the_tag_moves_upstream
+e2e	Cli.Images / image pinning (spec 10.3, 10.4, 11.7) / reports E-IO-IMAGE-DIGEST when the pinned image carries another digest	cli::images::image_pinning::reports_e_io_image_digest_when_the_pinned_image_carries_another_digest
+e2e	Cli.Images / image pinning (spec 10.3, 10.4, 11.7) / leaves the lock as it was when an image fails to materialize	cli::images::image_pinning::leaves_the_lock_as_it_was_when_an_image_fails_to_materialize
+e2e	Cli.Images / image pinning (spec 10.3, 10.4, 11.7) / attaches stdin to a containerized cmd even when it is not a terminal	cli::images::image_pinning::attaches_stdin_to_a_containerized_cmd_even_when_it_is_not_a_terminal
+e2e	Cli.Images / image pinning (spec 10.3, 10.4, 11.7) / runs with --pull=never	cli::images::image_pinning::runs_with_pull_never
+e2e	Cli.Images / image pinning (spec 10.3, 10.4, 11.7) / materializes only the images reachable from the entry module	cli::images::image_pinning::materializes_only_the_images_reachable_from_the_entry_module
+e2e	Cli.Images / image pinning (spec 10.3, 10.4, 11.7) / materializes the images of the functions the entry module re-exports	cli::images::image_pinning::materializes_the_images_of_the_functions_the_entry_module_re_exports
+e2e	Cli.Images / image pinning (spec 10.3, 10.4, 11.7) / pulls a reference for each platform it is used with	cli::images::image_pinning::pulls_a_reference_for_each_platform_it_is_used_with
+e2e	Cli.Images / image pinning (spec 10.3, 10.4, 11.7) / --frozen refuses a lock that would change	cli::images::image_pinning::frozen_refuses_a_lock_that_would_change
+e2e	Cli.Images / image pinning (spec 10.3, 10.4, 11.7) / drops the entry of an image nothing references any more	cli::images::image_pinning::drops_the_entry_of_an_image_nothing_references_any_more
+e2e	Cli.Images / image pinning (spec 10.3, 10.4, 11.7) / lists what the lock resolves each environment to, what requires it, and whether it is present	cli::images::image_pinning::lists_what_the_lock_resolves_each_environment_to_what_requires_it_and
+e2e	Cli.Images / image pinning (spec 10.3, 10.4, 11.7) / warns, and leaves the status unknown, when the daemon cannot be reached	cli::images::image_pinning::warns_and_leaves_the_status_unknown_when_the_daemon_cannot_be_reached
+e2e	Cli.Images / image pinning (spec 10.3, 10.4, 11.7) / reports a daemon it cannot reach, not a missing image	cli::images::image_pinning::reports_a_daemon_it_cannot_reach_not_a_missing_image
+e2e	Cli.Images / sync of one function's images (spec 11.7) / materializes only what the function reaches, and warns that the lock lacks the others	cli::images::sync_of_one_functions_images::materializes_only_what_the_function_reaches_and_warns_that_the_lock
+e2e	Cli.Images / sync of one function's images (spec 11.7) / leaves the entries of the other images as they are	cli::images::sync_of_one_functions_images::leaves_the_entries_of_the_other_images_as_they_are
+e2e	Cli.Images / sync of one function's images (spec 11.7) / keeps the entry of an image nothing references any more, which --frozen refuses	cli::images::sync_of_one_functions_images::keeps_the_entry_of_an_image_nothing_references_any_more_which_frozen
+e2e	Cli.Images / sync of one function's images (spec 11.7) / --frozen refuses a lock behind on the other images, before pulling	cli::images::sync_of_one_functions_images::frozen_refuses_a_lock_behind_on_the_other_images_before_pulling
+e2e	Cli.Images / sync of one function's images (spec 11.7) / does not take a shared lock entry from the recipe it records	cli::images::sync_of_one_functions_images::does_not_take_a_shared_lock_entry_from_the_recipe_it_records
+e2e	Cli.Images / sync of one function's images (spec 11.7) / refuses a function the command line cannot call	cli::images::sync_of_one_functions_images::refuses_a_function_the_command_line_cannot_call
+e2e	Cli.Images / sync of one function's images (spec 11.7) / requires the egress proxy where a reachable runnable is given egress	cli::images::sync_of_one_functions_images::requires_the_egress_proxy_where_a_reachable_runnable_is_given_egress
+e2e	Cli.Images / the inputs of a recipe (spec 10.2, 10.3) / is another image when an input changes, which run asks sync for, and the lock does not move	cli::images::the_inputs_of_a_recipe::is_another_image_when_an_input_changes_which_run_asks_sync_for_and_the
+e2e	Cli.Images / the inputs of a recipe (spec 10.2, 10.3) / is not the image of another project with the same Dockerfile and other contents	cli::images::the_inputs_of_a_recipe::is_not_the_image_of_another_project_with_the_same_dockerfile_and_other
+e2e	Cli.Images / the inputs of a recipe (spec 10.2, 10.3) / probes its command words again when an input may have changed them (spec 11.7)	cli::images::the_inputs_of_a_recipe::probes_its_command_words_again_when_an_input_may_have_changed_them
+e2e	Cli.Images / the inputs of a recipe (spec 10.2, 10.3) / gives the build the declared files, and nothing else	cli::images::the_inputs_of_a_recipe::gives_the_build_the_declared_files_and_nothing_else
+e2e	Cli.Images / the inputs of a recipe (spec 10.2, 10.3) / reports an input that is not there	cli::images::the_inputs_of_a_recipe::reports_an_input_that_is_not_there
+e2e	Cli.Images / recipes in an imported module (spec 10.2, 10.3) / reads it from the tree of the module that declares it	cli::images::recipes_in_an_imported_module::reads_it_from_the_tree_of_the_module_that_declares_it
+e2e	Cli.Images / recipes in an imported module (spec 10.2, 10.3) / builds it and runs the command in it from the importing project	cli::images::recipes_in_an_imported_module::builds_it_and_runs_the_command_in_it_from_the_importing_project
+e2e	Cli.Images / recipes in an imported module (spec 10.2, 10.3) / keeps the path of a recipe beside the entry module	cli::images::recipes_in_an_imported_module::keeps_the_path_of_a_recipe_beside_the_entry_module
+e2e	Cli.Interrupt / a signal stops a run of local commands (spec 11.12) / stops the command and what it started, runs finally, and exits 130 on SIGINT	cli::interrupt::a_signal_stops_a_run_of_local_commands::stops_the_command_and_what_it_started_runs_finally_and_exits_130_on
+e2e	Cli.Interrupt / a signal stops a run of local commands (spec 11.12) / runs the finally block of every computation started with async, and exits 143 on SIGTERM	cli::interrupt::a_signal_stops_a_run_of_local_commands::runs_the_finally_block_of_every_computation_started_with_async_and
+e2e	Cli.Interrupt / a signal stops a run of local commands (spec 11.12) / cancels a computation nothing awaited, and does not report it	cli::interrupt::a_signal_stops_a_run_of_local_commands::cancels_a_computation_nothing_awaited_and_does_not_report_it
+e2e	Cli.Interrupt / a signal stops a run of local commands (spec 11.12) / starts nothing that comes after the abandonment	cli::interrupt::a_signal_stops_a_run_of_local_commands::starts_nothing_that_comes_after_the_abandonment
+e2e	Cli.Interrupt / a signal stops a run of local commands (spec 11.12) / runs no catch block for the signal	cli::interrupt::a_signal_stops_a_run_of_local_commands::runs_no_catch_block_for_the_signal
+e2e	Cli.Interrupt / a signal stops a run of local commands (spec 11.12) / stops a finally block at once on a second signal, keeping the exit code	cli::interrupt::a_signal_stops_a_run_of_local_commands::stops_a_finally_block_at_once_on_a_second_signal_keeping_the_exit_code
+e2e	Cli.Interrupt / what all and race cancel (spec 15.6) / leaves nothing running that a cancelled computation started with async	cli::interrupt::what_all_and_race_cancel::leaves_nothing_running_that_a_cancelled_computation_started_with_async
+e2e	Cli.Interrupt / timeout on local commands (spec 8.7, 15.7) / stops the command and what it started, logs it as killed, and exits 124	cli::interrupt::timeout_on_local_commands::stops_the_command_and_what_it_started_logs_it_as_killed_and_exits_124
+e2e	Cli.Interrupt / timeout on local commands (spec 8.7, 15.7) / waits for the finally block of the body it abandons	cli::interrupt::timeout_on_local_commands::waits_for_the_finally_block_of_the_body_it_abandons
+e2e	Cli.Interrupt / timeout on local commands (spec 8.7, 15.7) / kills a command that ignores the termination request	cli::interrupt::timeout_on_local_commands::kills_a_command_that_ignores_the_termination_request
+e2e	Cli.Interrupt / timeout on local commands (spec 8.7, 15.7) / names the limit in the failure a handler sees	cli::interrupt::timeout_on_local_commands::names_the_limit_in_the_failure_a_handler_sees
+e2e	Cli.Invocation / subcommands and their options (spec 11.1) / reports an unknown subcommand as a usage error	cli::invocation::subcommands_and_their_options::reports_an_unknown_subcommand_as_a_usage_error
+e2e	Cli.Invocation / subcommands and their options (spec 11.1) / reports a subcommand group with no subcommand as a usage error	cli::invocation::subcommands_and_their_options::reports_a_subcommand_group_with_no_subcommand_as_a_usage_error
+e2e	Cli.Invocation / subcommands and their options (spec 11.1) / lists the subcommands of a group given none	cli::invocation::subcommands_and_their_options::lists_the_subcommands_of_a_group_given_none
+e2e	Cli.Invocation / subcommands and their options (spec 11.1) / reports a value outside the closed set of --output, --log-format and --arg-decode	cli::invocation::subcommands_and_their_options::reports_a_value_outside_the_closed_set_of_output_log_format_and_arg
+e2e	Cli.Invocation / subcommands and their options (spec 11.1) / takes no --arg-decode for cmd, whose arguments are not decoded (spec 11.8)	cli::invocation::subcommands_and_their_options::takes_no_arg_decode_for_cmd_whose_arguments_are_not_decoded
+e2e	Cli.Invocation / subcommands and their options (spec 11.1) / prints the version	cli::invocation::subcommands_and_their_options::prints_the_version
+e2e	Cli.Invocation / a function with a class bound that calls itself (spec 4.6) / runs, directly and through another function	cli::invocation::a_function_with_a_class_bound_that_calls_itself::runs_directly_and_through_another_function
+e2e	Cli.Invocation / the entry module (spec 11.1) / finds main.lask in the nearest directory above, and resolves paths against it	cli::invocation::the_entry_module::finds_main_lask_in_the_nearest_directory_above_and_resolves_paths
+e2e	Cli.Invocation / the entry module (spec 11.1) / names the module it found relative to where lask runs	cli::invocation::the_entry_module::names_the_module_it_found_relative_to_where_lask_runs
+e2e	Cli.Invocation / the entry module (spec 11.1) / takes the nearest main.lask when several directories have one	cli::invocation::the_entry_module::takes_the_nearest_main_lask_when_several_directories_have_one
+e2e	Cli.Invocation / the entry module (spec 11.1) / does not look above for a module --module names	cli::invocation::the_entry_module::does_not_look_above_for_a_module_module_names
+e2e	Cli.Invocation / the entry module (spec 11.1) / is a usage error when no directory above has one	cli::invocation::the_entry_module::is_a_usage_error_when_no_directory_above_has_one
+e2e	Cli.Invocation / the boundary rule (spec 11.2) / passes an option of lask written after the function name to the function	cli::invocation::the_boundary_rule::passes_an_option_of_lask_written_after_the_function_name_to_the_function
+e2e	Cli.Invocation / the boundary rule (spec 11.2) / reads -h before the function name as help	cli::invocation::the_boundary_rule::reads_h_before_the_function_name_as_help
+e2e	Cli.Invocation / the boundary rule (spec 11.2) / reads -h after the function name as the short form of a parameter h	cli::invocation::the_boundary_rule::reads_h_after_the_function_name_as_the_short_form_of_a_parameter_h
+e2e	Cli.Invocation / the boundary rule (spec 11.2) / reads --help as the value of a keyword argument as help, being a standalone token	cli::invocation::the_boundary_rule::reads_help_as_the_value_of_a_keyword_argument_as_help_being_a
+e2e	Cli.Invocation / the boundary rule (spec 11.2) / passes every token after -- positionally, to a variadic parameter too	cli::invocation::the_boundary_rule::passes_every_token_after_positionally_to_a_variadic_parameter_too
+e2e	Cli.Invocation / keyword arguments (spec 11.2) / takes --name value, --name=value and the short form -n value	cli::invocation::keyword_arguments::takes_name_value_name_value_and_the_short_form_n_value
+e2e	Cli.Invocation / keyword arguments (spec 11.2) / reports a duplicate keyword argument before evaluation	cli::invocation::keyword_arguments::reports_a_duplicate_keyword_argument_before_evaluation
+e2e	Cli.Invocation / keyword arguments (spec 11.2) / reports an unknown keyword argument before evaluation	cli::invocation::keyword_arguments::reports_an_unknown_keyword_argument_before_evaluation
+e2e	Cli.Invocation / keyword arguments (spec 11.2) / reports an unknown keyword argument as unknown when it ends the line	cli::invocation::keyword_arguments::reports_an_unknown_keyword_argument_as_unknown_when_it_ends_the_line
+e2e	Cli.Invocation / keyword arguments (spec 11.2) / reports a keyword argument that is not a flag as needing a value when it ends the line	cli::invocation::keyword_arguments::reports_a_keyword_argument_that_is_not_a_flag_as_needing_a_value_when
+e2e	Cli.Invocation / keyword arguments (spec 11.2) / binds a flag of type Bool | Null to true written alone, and to null by --flag=null	cli::invocation::keyword_arguments::binds_a_flag_of_type_bool_null_to_true_written_alone_and_to_null_by
+e2e	Cli.Invocation / keyword arguments (spec 11.2) / reads a word after a flag that is not true or false as a positional argument, null included	cli::invocation::keyword_arguments::reads_a_word_after_a_flag_that_is_not_true_or_false_as_a_positional
+e2e	Cli.Invocation / keyword arguments (spec 11.2) / binds a union parameter to the member the decoded value conforms to	cli::invocation::keyword_arguments::binds_a_union_parameter_to_the_member_the_decoded_value_conforms_to
+e2e	Cli.Invocation / keyword arguments (spec 11.2) / reports an argument that is not JSON under --arg-decode json	cli::invocation::keyword_arguments::reports_an_argument_that_is_not_json_under_arg_decode_json
+e2e	Cli.Invocation / binding (spec 11.2) / reports a missing required keyword argument in its command-line form	cli::invocation::binding::reports_a_missing_required_keyword_argument_in_its_command_line_form
+e2e	Cli.Invocation / binding (spec 11.2) / reports too many or too few positional arguments	cli::invocation::binding::reports_too_many_or_too_few_positional_arguments
+e2e	Cli.Invocation / binding (spec 11.2) / collects no positional argument into an empty variadic parameter	cli::invocation::binding::collects_no_positional_argument_into_an_empty_variadic_parameter
+e2e	Cli.Invocation / binding (spec 11.2) / calls a value binding whose value is a function	cli::invocation::binding::calls_a_value_binding_whose_value_is_a_function
+e2e	Cli.Invocation / binding (spec 11.2) / does not reach an internal declaration	cli::invocation::binding::does_not_reach_an_internal_declaration
+e2e	Cli.Invocation / binding (spec 11.2) / does not map a camelCase name, which is called as written	cli::invocation::binding::does_not_map_a_camelcase_name_which_is_called_as_written
+e2e	Cli.Invocation / binding (spec 11.2) / refuses a function with a positional Environment parameter, and an Environment given as a keyword	cli::invocation::binding::refuses_a_function_with_a_positional_environment_parameter_and_an
+e2e	Cli.Invocation / standard input (spec 9.2, 9.4, 11.3) / binds the input as it was given, line breaks and all	cli::invocation::standard_input::binds_the_input_as_it_was_given_line_breaks_and_all
+e2e	Cli.Invocation / standard input (spec 9.2, 9.4, 11.3) / binds an empty input as the empty string	cli::invocation::standard_input::binds_an_empty_input_as_the_empty_string
+e2e	Cli.Invocation / standard input (spec 9.2, 9.4, 11.3) / reports input that is not UTF-8 as E-IO-DATA-DECODE, exiting 3	cli::invocation::standard_input::reports_input_that_is_not_utf_8_as_e_io_data_decode_exiting_3
+e2e	Cli.Invocation / standard output (spec 11.3) / writes the result of eval as compact JSON, pretty JSON or text	cli::invocation::standard_output::writes_the_result_of_eval_as_compact_json_pretty_json_or_text
+e2e	Cli.Invocation / standard output (spec 11.3) / writes nothing to stdout for run, whatever --output says	cli::invocation::standard_output::writes_nothing_to_stdout_for_run_whatever_output_says
+e2e	Cli.Invocation / standard output (spec 11.3) / writes the diagnostics of check as JSON under --output json and pretty-json	cli::invocation::standard_output::writes_the_diagnostics_of_check_as_json_under_output_json_and_pretty
+e2e	Cli.Invocation / exit codes (spec 11.3) / exits 1 for a static error, 2 for a runtime error, 3 for an external I/O error and 4 for a usage error	cli::invocation::exit_codes::exits_1_for_a_static_error_2_for_a_runtime_error_3_for_an_external_i_o
+e2e	Cli.Invocation / exit codes (spec 11.3) / writes the trace id it is given into every JSON line	cli::invocation::exit_codes::writes_the_trace_id_it_is_given_into_every_json_line
+e2e	Cli.Invocation / the help of a function as JSON (spec 11.6) / lists the functions as a function-list, with their names as declared	cli::invocation::the_help_of_a_function_as_json::lists_the_functions_as_a_function_list_with_their_names_as_declared
+e2e	Cli.Invocation / the help of a function as JSON (spec 11.6) / marks a required keyword parameter and a variadic one	cli::invocation::the_help_of_a_function_as_json::marks_a_required_keyword_parameter_and_a_variadic_one
+e2e	Cli.Invocation / the help of a function as JSON (spec 11.6) / carries confirm as null when nothing asks for confirmation, and empty sections as empty arrays	cli::invocation::the_help_of_a_function_as_json::carries_confirm_as_null_when_nothing_asks_for_confirmation_and_empty
+e2e	Cli.Invocation / a keyword parameter named help (spec 11.6, 14.2) / is bound only by --help=<value>, --help alone showing the help, and is advised of	cli::invocation::a_keyword_parameter_named_help::is_bound_only_by_help_value_help_alone_showing_the_help_and_is_advised
+e2e	Cli.Invocation / a keyword parameter named help (spec 11.6, 14.2) / is not offered by completion as --help, which shows the help	cli::invocation::a_keyword_parameter_named_help::is_not_offered_by_completion_as_help_which_shows_the_help
+e2e	Cli.Invocation / the argument vector of cmd (spec 11.8) / resolves a command word by exact text, without the - to _ mapping	cli::invocation::the_argument_vector_of_cmd::resolves_a_command_word_by_exact_text_without_the_to_mapping
+e2e	Cli.Invocation / the argument vector of cmd (spec 11.8) / runs an internal command word of the module	cli::invocation::the_argument_vector_of_cmd::runs_an_internal_command_word_of_the_module
+e2e	Cli.Invocation / the argument vector of cmd (spec 11.8) / passes an option of lask after the command word to the program	cli::invocation::the_argument_vector_of_cmd::passes_an_option_of_lask_after_the_command_word_to_the_program
+e2e	Cli.Invocation / the argument vector of cmd (spec 11.8) / records the argument vector on the start line, so that one argument is told from two	cli::invocation::the_argument_vector_of_cmd::records_the_argument_vector_on_the_start_line_so_that_one_argument_is
+e2e	Cli.LogExport / log export (spec 12.11) / sends the command log and the lines of log, each with its span	cli::log_export::sends_the_command_log_and_the_lines_of_log_each_with_its_span
+e2e	Cli.LogExport / log export (spec 12.11) / sends the diagnostic a failed run ends with, and a failed exit as a warning	cli::log_export::sends_the_diagnostic_a_failed_run_ends_with_and_a_failed_exit_as_a
+e2e	Cli.LogExport / log export (spec 12.11) / sends a never-awaited async's advisory as a warning	cli::log_export::sends_a_never_awaited_asyncs_advisory_as_a_warning
+e2e	Cli.LogExport / log export (spec 12.11) / sends no logs under OTEL_LOGS_EXPORTER=none, and still the trace	cli::log_export::sends_no_logs_under_otel_logs_exporter_none_and_still_the_trace
+e2e	Cli.LogExport / log export (spec 12.11) / sends the logs alone to OTEL_EXPORTER_OTLP_LOGS_ENDPOINT, with its headers	cli::log_export::sends_the_logs_alone_to_otel_exporter_otlp_logs_endpoint_with_its
+e2e	Cli.LogExport / log export (spec 12.11) / warns when the logs cannot be sent, and the run is unaffected	cli::log_export::warns_when_the_logs_cannot_be_sent_and_the_run_is_unaffected
+e2e	Cli.Logs / command execution logs (spec 12.3) / relays child output to stderr in the text format	cli::logs::command_execution_logs::relays_child_output_to_stderr_in_the_text_format
+e2e	Cli.Logs / command execution logs (spec 12.3) / keeps stdout clean: only the eval result	cli::logs::command_execution_logs::keeps_stdout_clean_only_the_eval_result
+e2e	Cli.Logs / command execution logs (spec 12.3) / emits JSON Lines with stream/event fields under --log-format json	cli::logs::command_execution_logs::emits_json_lines_with_stream_event_fields_under_log_format_json
+e2e	Cli.Logs / command execution logs (spec 12.3) / logs exit with level warn on non-zero codes	cli::logs::command_execution_logs::logs_exit_with_level_warn_on_non_zero_codes
+e2e	Cli.Logs / command execution logs (spec 12.3) / reports static errors as JSON Lines on stderr	cli::logs::command_execution_logs::reports_static_errors_as_json_lines_on_stderr
+e2e	Cli.Logs / log (spec 15.12) / writes to stderr, leaving stdout to the result alone (9.5)	cli::logs::log::writes_to_stderr_leaving_stdout_to_the_result_alone_9_5
+e2e	Cli.Logs / log (spec 15.12) / carries a level and a message as JSON under --log-format json (12.2)	cli::logs::log::carries_a_level_and_a_message_as_json_under_log_format_json_12_2
+e2e	Cli.Logs / log (spec 15.12) / masks a registered secret (12.8)	cli::logs::log::masks_a_registered_secret_12_8
+e2e	Cli.Logs / log (spec 15.12) / masks a secret a failed command printed in the final diagnostic (12.8)	cli::logs::log::masks_a_secret_a_failed_command_printed_in_the_final_diagnostic_12_8
+e2e	Cli.Logs / log (spec 15.12) / masks secrets in execution events and JSON diagnostics (12.6, 12.8)	cli::logs::log::masks_secrets_in_execution_events_and_json_diagnostics_12_6_12_8
+e2e	Cli.Logs / log (spec 15.12) / leaves a caught error value unmasked for the program (12.8)	cli::logs::log::leaves_a_caught_error_value_unmasked_for_the_program_12_8
+e2e	Cli.Logs / observability (spec 12, 13.3) / prints a stack trace for uncaught failures	cli::logs::observability::prints_a_stack_trace_for_uncaught_failures
+e2e	Cli.Logs / observability (spec 12, 13.3) / puts in each frame where in its function the failure was, and names anonymous ones by what made them (12.4)	cli::logs::observability::puts_in_each_frame_where_in_its_function_the_failure_was_and_names
+e2e	Cli.Logs / observability (spec 12, 13.3) / emits call/return events with the given trace id	cli::logs::observability::emits_call_return_events_with_the_given_trace_id
+e2e	Cli.Logs / observability (spec 12, 13.3) / emits a FailEvent even when the failure is caught (12.5)	cli::logs::observability::emits_a_failevent_even_when_the_failure_is_caught_12_5
+e2e	Cli.Logs / run summary (spec 12.9) / ends a run with one row per command under --summary	cli::logs::run_summary::ends_a_run_with_one_row_per_command_under_summary
+e2e	Cli.Logs / run summary (spec 12.9) / writes no summary without the option	cli::logs::run_summary::writes_no_summary_without_the_option
+e2e	Cli.Logs / run summary (spec 12.9) / writes it after the failure, and keeps the exit code	cli::logs::run_summary::writes_it_after_the_failure_and_keeps_the_exit_code
+e2e	Cli.Logs / run summary (spec 12.9) / is one JSON line with a summary field under --log-format json	cli::logs::run_summary::is_one_json_line_with_a_summary_field_under_log_format_json
+e2e	Cli.Logs / run summary (spec 12.9) / summarizes a declared command run by cmd	cli::logs::run_summary::summarizes_a_declared_command_run_by_cmd
+e2e	Cli.Modules / modules (spec 5) / imports across files	cli::modules::files::imports_across_files
+e2e	Cli.Modules / external dependencies (spec 5, 11.5) / adds, resolves, syncs and verifies a single-file url dependency	cli::modules::external_dependencies::adds_resolves_syncs_and_verifies_a_single_file_url_dependency
+e2e	Cli.Modules / external dependencies (spec 5, 11.5) / adds and imports a git tree dependency through its entry module	cli::modules::external_dependencies::adds_and_imports_a_git_tree_dependency_through_its_entry_module
+e2e	Cli.Modules / external dependencies (spec 5, 11.5) / locks a transitive dependency under its parent, and imports through it	cli::modules::external_dependencies::locks_a_transitive_dependency_under_its_parent_and_imports_through_it
+e2e	Cli.Modules / external dependencies (spec 5, 11.5) / writes the same lock for a dependency's recipe wherever LASK_CACHE_DIR puts the cache	cli::modules::external_dependencies::writes_the_same_lock_for_a_dependencys_recipe_wherever_lask_cache_dir
+e2e	Cli.Modules / external dependencies (spec 5, 11.5) / reports a dependency whose own project file cannot be read, and writes nothing	cli::modules::external_dependencies::reports_a_dependency_whose_own_project_file_cannot_be_read_and_writes
+e2e	Cli.Modules / external dependencies (spec 5, 11.5) / requires a source option for deps add (exit 4)	cli::modules::external_dependencies::requires_a_source_option_for_deps_add_exit_4
+e2e	Cli.Modules / external dependencies (spec 5, 11.5) / refuses a deps add source that git would read as an option, and writes nothing	cli::modules::external_dependencies::refuses_a_deps_add_source_that_git_would_read_as_an_option_and_writes
+e2e	Cli.Modules / external dependencies (spec 5, 11.5) / reports malformed dependency files with exit 1	cli::modules::external_dependencies::reports_malformed_dependency_files_with_exit_1
+e2e	Cli.Namespaces / a function in a namespace (spec 11.2) / is named by its namespace and its name, as words	cli::namespaces::a_function_in_a_namespace::is_named_by_its_namespace_and_its_name_as_words
+e2e	Cli.Namespaces / a function in a namespace (spec 11.2) / is still named by its qualified name in one word	cli::namespaces::a_function_in_a_namespace::is_still_named_by_its_qualified_name_in_one_word
+e2e	Cli.Namespaces / a function in a namespace (spec 11.2) / is named through any number of namespaces, in either form or both	cli::namespaces::a_function_in_a_namespace::is_named_through_any_number_of_namespaces_in_either_form_or_both
+e2e	Cli.Namespaces / a function in a namespace (spec 11.2) / takes the words after the name as its arguments	cli::namespaces::a_function_in_a_namespace::takes_the_words_after_the_name_as_its_arguments
+e2e	Cli.Namespaces / a function in a namespace (spec 11.2) / is a usage error that lists the group when the path stops at a namespace	cli::namespaces::a_function_in_a_namespace::is_a_usage_error_that_lists_the_group_when_the_path_stops_at_a_namespace
+e2e	Cli.Namespaces / a function in a namespace (spec 11.2) / suggests the function path as words	cli::namespaces::a_function_in_a_namespace::suggests_the_function_path_as_words
+e2e	Cli.Namespaces / a function in a namespace (spec 11.2) / says a value in a namespace is not a function	cli::namespaces::a_function_in_a_namespace::says_a_value_in_a_namespace_is_not_a_function
+e2e	Cli.Namespaces / a function in a namespace (spec 11.2) / says an internal function in a namespace is internal, naming its module	cli::namespaces::a_function_in_a_namespace::says_an_internal_function_in_a_namespace_is_internal_naming_its_module
+e2e	Cli.Namespaces / the help (spec 11.6) / lists the functions of a namespace, as words	cli::namespaces::the_help::lists_the_functions_of_a_namespace_as_words
+e2e	Cli.Namespaces / the help (spec 11.6) / describes a function in a namespace, with its path as words	cli::namespaces::the_help::describes_a_function_in_a_namespace_with_its_path_as_words
+e2e	Cli.Namespaces / the help (spec 11.6) / lists them among the module's functions	cli::namespaces::the_help::lists_them_among_the_modules_functions
+e2e	Cli.Namespaces / the help (spec 11.6) / keeps the name as declared in JSON	cli::namespaces::the_help::keeps_the_name_as_declared_in_json
+e2e	Cli.Namespaces / envs and secrets (spec 11.4, 11.10) / take the function path as words	cli::namespaces::envs_and_secrets::take_the_function_path_as_words
+e2e	Cli.Namespaces / envs and secrets (spec 11.4, 11.10) / refuse a word after the function	cli::namespaces::envs_and_secrets::refuse_a_word_after_the_function
+e2e	Cli.Namespaces / completion (spec 11.7) / offers a namespace among the functions, then the names in it	cli::namespaces::completion::offers_a_namespace_among_the_functions_then_the_names_in_it
+e2e	Cli.Namespaces / completion (spec 11.7) / offers the qualified names once a . is typed	cli::namespaces::completion::offers_the_qualified_names_once_a_is_typed
+e2e	Cli.Namespaces / completion (spec 11.7) / offers the parameters of the function the path names	cli::namespaces::completion::offers_the_parameters_of_the_function_the_path_names
+e2e	Cli.Progress / sync progress (spec 11.7) / writes JSON Lines events: sections, and each item's start and end	cli::progress::writes_json_lines_events_sections_and_each_items_start_and_end
+e2e	Cli.Progress / sync progress (spec 11.7) / writes nothing but events to stderr under --log-format json	cli::progress::writes_nothing_but_events_to_stderr_under_log_format_json
+e2e	Cli.Progress / sync progress (spec 11.7) / writes timestamped lines when stderr is not a terminal	cli::progress::writes_timestamped_lines_when_stderr_is_not_a_terminal
+e2e	Cli.Progress / sync progress (spec 11.7) / redraws the item in progress in place on a terminal	cli::progress::redraws_the_item_in_progress_in_place_on_a_terminal
+e2e	Cli.Progress / sync progress (spec 11.7) / reports a failed item with its error code	cli::progress::reports_a_failed_item_with_its_error_code
+e2e	Cli.Reaper / the reaper (spec 11.12) / removes the containers, the proxy and the networks of an owner whose pipe closed without a word	cli::reaper::removes_the_containers_the_proxy_and_the_networks_of_an_owner_whose
+e2e	Cli.Reaper / the reaper (spec 11.12) / removes nothing when the invocation said it was done, whatever else it wrote	cli::reaper::removes_nothing_when_the_invocation_said_it_was_done_whatever_else_it
+e2e	Cli.Reaper / the reaper (spec 11.12) / asks for the owner's containers and networks, and removes nothing when there are none	cli::reaper::asks_for_the_owners_containers_and_networks_and_removes_nothing_when
+e2e	Cli.Reaper / the reaper (spec 11.12) / takes a client that fails, or that is not there, as having nothing to remove	cli::reaper::takes_a_client_that_fails_or_that_is_not_there_as_having_nothing_to
+e2e	Cli.Reaper / the reaper (spec 11.12) / does nothing given other than a client and an owner	cli::reaper::does_nothing_given_other_than_a_client_and_an_owner
+e2e	Cli.Repl / repl (spec 11.9) / prints the value of an expression and keeps a declaration	cli::repl::prints_the_value_of_an_expression_and_keeps_a_declaration
+e2e	Cli.Repl / repl (spec 11.9) / reports a declaration that does not compile, and leaves the session as it was	cli::repl::reports_a_declaration_that_does_not_compile_and_leaves_the_session_as
+e2e	Cli.Repl / repl (spec 11.9) / reports a declaration of a name the module has, and keeps the module's	cli::repl::reports_a_declaration_of_a_name_the_module_has_and_keeps_the_modules
+e2e	Cli.Repl / repl (spec 11.9) / reports an unknown session command as such, never as code	cli::repl::reports_an_unknown_session_command_as_such_never_as_code
+e2e	Cli.Repl / repl (spec 11.9) / lists its commands at :help	cli::repl::lists_its_commands_at_help
+e2e	Cli.Repl / repl (spec 11.9) / places an error in what was typed by the input, not the module	cli::repl::places_an_error_in_what_was_typed_by_the_input_not_the_module
+e2e	Cli.Repl / repl (spec 11.9) / refuses arguments to a session command, and goes on	cli::repl::refuses_arguments_to_a_session_command_and_goes_on
+e2e	Cli.Repl / repl (spec 11.9) / ends the session at :quit, :q and :exit, reading nothing after it	cli::repl::ends_the_session_at_quit_q_and_exit_reading_nothing_after_it
+e2e	Cli.Repl / repl (spec 11.9) / ends the session at the end of its input, exiting 0	cli::repl::ends_the_session_at_the_end_of_its_input_exiting_0
+e2e	Cli.Repl / repl (spec 11.9) / runs a command, logging it on stderr	cli::repl::runs_a_command_logging_it_on_stderr
+e2e	Cli.Repl / repl (spec 11.9) / picks up the module as edited at :reload, re-applying what was typed	cli::repl::picks_up_the_module_as_edited_at_reload_re_applying_what_was_typed
+e2e	Cli.Repl / repl (spec 11.9) / without a main.lask / starts from an empty module, saying so	cli::repl::without_a_main_lask::starts_from_an_empty_module_saying_so
+e2e	Cli.Repl / repl (spec 11.9) / without a main.lask / reads main.lask at :reload once it is written, re-applying what was typed	cli::repl::without_a_main_lask::reads_main_lask_at_reload_once_it_is_written_re_applying_what_was_typed
+e2e	Cli.Repl / repl (spec 11.9) / without a main.lask / is still a usage error when --module names no file	cli::repl::without_a_main_lask::is_still_a_usage_error_when_module_names_no_file
+e2e	Cli.Repl / repl (spec 11.9) / gives no stdin: a reference typed at the prompt is an undefined name (spec 9.3)	cli::repl::gives_no_stdin_a_reference_typed_at_the_prompt_is_an_undefined_name
+e2e	Cli.Repl / repl (spec 11.9) / loads a module that names stdin, which reads the empty string there (spec 9.3)	cli::repl::loads_a_module_that_names_stdin_which_reads_the_empty_string_there
+e2e	Cli.Repl / repl (spec 11.9) / names a number it did not expect as it was typed	cli::repl::names_a_number_it_did_not_expect_as_it_was_typed
+e2e	Cli.Retry / the exit code of an uncaught Error (spec 8.10, 11.3) / exits 1 for the code 1	cli::retry::the_exit_code_of_an_uncaught_error::exits_1_for_the_code_1
+e2e	Cli.Retry / the exit code of an uncaught Error (spec 8.10, 11.3) / exits 42 for the code 42	cli::retry::the_exit_code_of_an_uncaught_error::exits_42_for_the_code_42
+e2e	Cli.Retry / the exit code of an uncaught Error (spec 8.10, 11.3) / exits 255 for the code 255	cli::retry::the_exit_code_of_an_uncaught_error::exits_255_for_the_code_255
+e2e	Cli.Retry / the exit code of an uncaught Error (spec 8.10, 11.3) / exits 1 for the code 0	cli::retry::the_exit_code_of_an_uncaught_error::exits_1_for_the_code_0
+e2e	Cli.Retry / the exit code of an uncaught Error (spec 8.10, 11.3) / exits 1 for the code -3	cli::retry::the_exit_code_of_an_uncaught_error::exits_1_for_a_negative_code
+e2e	Cli.Retry / the exit code of an uncaught Error (spec 8.10, 11.3) / exits 1 for the code 1.5	cli::retry::the_exit_code_of_an_uncaught_error::exits_1_for_the_code_1_5
+e2e	Cli.Retry / the exit code of an uncaught Error (spec 8.10, 11.3) / exits 1 for the code 256	cli::retry::the_exit_code_of_an_uncaught_error::exits_1_for_the_code_256
+e2e	Cli.Retry / the exit code of an uncaught Error (spec 8.10, 11.3) / exits 1 for the code 18446744073709551623	cli::retry::the_exit_code_of_an_uncaught_error::exits_1_for_the_code_18446744073709551623
+e2e	Cli.Retry / the exit code of an uncaught Error (spec 8.10, 11.3) / exits 1 for a code that is not an integer, however close to one	cli::retry::the_exit_code_of_an_uncaught_error::exits_1_for_a_code_that_is_not_an_integer_however_close_to_one
+e2e	Cli.Retry / the exit code of an uncaught Error (spec 8.10, 11.3) / exits 2 for a runtime error and 3 for an external I/O error	cli::retry::the_exit_code_of_an_uncaught_error::exits_2_for_a_runtime_error_and_3_for_an_external_i_o_error
+e2e	Cli.Retry / the code a retry re-raises (spec 15.7) / exits with the command's code once the delays run out	cli::retry::the_code_a_retry_re_raises::exits_with_the_commands_code_once_the_delays_run_out
+e2e	Cli.Retry / the code a retry re-raises (spec 15.7) / exits with the command's code when retry_if declines the failure	cli::retry::the_code_a_retry_re_raises::exits_with_the_commands_code_when_retry_if_declines_the_failure
+e2e	Cli.Retry / the code a retry re-raises (spec 15.7) / exits 124 when the delays of until run out	cli::retry::the_code_a_retry_re_raises::exits_124_when_the_delays_of_until_run_out
+e2e	Cli.Retry / the message of an uncaught Error (spec 8.10, 12.8) / masks a secret in the diagnostic	cli::retry::the_message_of_an_uncaught_error::masks_a_secret_in_the_diagnostic
+e2e	Cli.Retry / the message of an uncaught Error (spec 8.10, 12.8) / leaves the message alone as the program sees it	cli::retry::the_message_of_an_uncaught_error::leaves_the_message_alone_as_the_program_sees_it
+e2e	Cli.Retry / the execution log of a retry (spec 12.2, 15.7) / writes one line for each retry, at info, naming the attempt, the code and the delay	cli::retry::the_execution_log_of_a_retry::writes_one_line_for_each_retry_at_info_naming_the_attempt_the_code_and
+e2e	Cli.Retry / the execution log of a retry (spec 12.2, 15.7) / writes one line for each miss of until that a delay follows	cli::retry::the_execution_log_of_a_retry::writes_one_line_for_each_miss_of_until_that_a_delay_follows
+e2e	Cli.Retry / the execution log of a retry (spec 12.2, 15.7) / writes the lines in JSON with the fields 12.2 requires	cli::retry::the_execution_log_of_a_retry::writes_the_lines_in_json_with_the_fields_12_2_requires
+e2e	Cli.Retry / timeout with real commands (spec 15.7, 8.7) / stops the command at the limit and exits 124	cli::retry::timeout_with_real_commands::stops_the_command_at_the_limit_and_exits_124
+e2e	Cli.Retry / timeout with real commands (spec 15.7, 8.7) / bounds each attempt when it is inside a retry	cli::retry::timeout_with_real_commands::bounds_each_attempt_when_it_is_inside_a_retry
+e2e	Cli.SecretRefs / secrets (spec 9.8, 11.10) / works outside a project	cli::secret_refs::works_outside_a_project
+e2e	Cli.SecretRefs / secrets (spec 9.8, 11.10) / lists the references, a malformed one included, and neither an embedded one nor a value	cli::secret_refs::lists_the_references_a_malformed_one_included_and_neither_an_embedded
+e2e	Cli.SecretRefs / secrets (spec 9.8, 11.10) / reports a scheme no store provides, one not enabled and a malformed reference as statuses	cli::secret_refs::reports_a_scheme_no_store_provides_one_not_enabled_and_a_malformed
+e2e	Cli.SecretRefs / secrets (spec 9.8, 11.10) / gives each reference as JSON with its variable, scheme, reference, status, code and message	cli::secret_refs::gives_each_reference_as_json_with_its_variable_scheme_reference_status
+e2e	Cli.SecretRefs / secrets (spec 9.8, 11.10) / considers, for a function, only the variables it names	cli::secret_refs::considers_for_a_function_only_the_variables_it_names
+e2e	Cli.SecretRefs / secrets (spec 9.8, 11.10) / considers every variable for a function that computes the name it reads	cli::secret_refs::considers_every_variable_for_a_function_that_computes_the_name_it_reads
+e2e	Cli.SecretRefs / secrets (spec 9.8, 11.10) / exits 4 for a name that is not a function of the module	cli::secret_refs::exits_4_for_a_name_that_is_not_a_function_of_the_module
+e2e	Cli.SecretRefs / secrets (spec 9.8, 11.10) / exits 3 from check when a store is not available, skipping its references	cli::secret_refs::exits_3_from_check_when_a_store_is_not_available_skipping_its_references
+e2e	Cli.SecretRefs / secrets (spec 9.8, 11.10) / reports a malformed reference apart, as JSON stores and malformed	cli::secret_refs::reports_a_malformed_reference_apart_as_json_stores_and_malformed
+e2e	Cli.SecretRefs / secrets (spec 9.8, 11.10) / exits 0 from check when there is nothing to check	cli::secret_refs::exits_0_from_check_when_there_is_nothing_to_check
+e2e	Cli.Secrets / secret references (spec 9.8, 11.10) / resolves a reference where the program reads it, and masks the value	cli::secrets::resolves_a_reference_where_the_program_reads_it_and_masks_the_value
+e2e	Cli.Secrets / secret references (spec 9.8, 11.10) / runs the same program with the value itself in the environment	cli::secrets::runs_the_same_program_with_the_value_itself_in_the_environment
+e2e	Cli.Secrets / secret references (spec 9.8, 11.10) / lists references without reaching a store	cli::secrets::lists_references_without_reaching_a_store
+e2e	Cli.Secrets / secret references (spec 9.8, 11.10) / checks each stage without reading a value, and exits 0 when all pass	cli::secrets::checks_each_stage_without_reading_a_value_and_exits_0_when_all_pass
+e2e	Cli.Secrets / secret references (spec 9.8, 11.10) / reads and gives back a dynamic secret with --read	cli::secrets::reads_and_gives_back_a_dynamic_secret_with_read
+e2e	Cli.Secrets / secret references (spec 9.8, 11.10) / exits 3 and names what failed, in text and JSON	cli::secrets::exits_3_and_names_what_failed_in_text_and_json
+e2e	Cli.Secrets / secret references (spec 9.8, 11.10) / resolves a store spoken to through its CLI the same way, and masks the value	cli::secrets::resolves_a_store_spoken_to_through_its_cli_the_same_way_and_masks_the
+e2e	Cli.Servers / lsp serve (spec 11.13) / starts the language server, and serve, its former name, is no command	cli::servers::lsp_serve::starts_the_language_server_and_serve_its_former_name_is_no_command
+e2e	Cli.Servers / lsp serve (spec 11.13) / lists lsp and otel in the help, and not serve	cli::servers::lsp_serve::lists_lsp_and_otel_in_the_help_and_not_serve
+e2e	Cli.Servers / otel serve (spec 11.13) / pulls and runs the viewer on local ports, and stops and removes it on SIGINT	cli::servers::otel_serve::pulls_and_runs_the_viewer_on_local_ports_and_stops_and_removes_it_on
+e2e	Cli.Servers / otel serve (spec 11.13) / ends with exit code 0 when otel stop stops it	cli::servers::otel_serve::ends_with_exit_code_0_when_otel_stop_stops_it
+e2e	Cli.Servers / otel serve (spec 11.13) / leaves the viewer running under --detach once it is up	cli::servers::otel_serve::leaves_the_viewer_running_under_detach_once_it_is_up
+e2e	Cli.Servers / otel serve (spec 11.13) / stops a detached viewer that does not come up, and reports what it wrote	cli::servers::otel_serve::stops_a_detached_viewer_that_does_not_come_up_and_reports_what_it_wrote
+e2e	Cli.Servers / otel serve (spec 11.13) / does not start a second viewer	cli::servers::otel_serve::does_not_start_a_second_viewer
+e2e	Cli.Servers / otel serve (spec 11.13) / reports a viewer that does not start, with what it wrote, as an I/O failure	cli::servers::otel_serve::reports_a_viewer_that_does_not_start_with_what_it_wrote_as_an_i_o
+e2e	Cli.Servers / otel serve (spec 11.13) / fails when the container engine cannot be reached	cli::servers::otel_serve::fails_when_the_container_engine_cannot_be_reached
+e2e	Cli.Servers / otel stop (spec 11.13) / stops a detached viewer	cli::servers::otel_stop::stops_a_detached_viewer
+e2e	Cli.Servers / otel stop (spec 11.13) / succeeds, saying so, when no viewer is running	cli::servers::otel_stop::succeeds_saying_so_when_no_viewer_is_running
+e2e	Cli.Servers / otel stop (spec 11.13) / fails when the container engine cannot be reached	cli::servers::otel_stop::fails_when_the_container_engine_cannot_be_reached
+e2e	Cli.Signal / signals (spec 11.12) / labels every container with the invocation that started it	cli::signal::labels_every_container_with_the_invocation_that_started_it
+e2e	Cli.Signal / signals (spec 11.12) / runs the finally blocks on SIGTERM and exits 143, leaving nothing to the reaper	cli::signal::runs_the_finally_blocks_on_sigterm_and_exits_143_leaving_nothing_to_the
+e2e	Cli.Signal / signals (spec 11.12) / runs the finally blocks on SIGINT and exits 130	cli::signal::runs_the_finally_blocks_on_sigint_and_exits_130
+e2e	Cli.Signal / signals (spec 11.12) / stops at once on a second signal, and the reaper removes the containers	cli::signal::stops_at_once_on_a_second_signal_and_the_reaper_removes_the_containers
+e2e	Cli.Signal / signals (spec 11.12) / has the reaper remove the containers of an invocation killed with SIGKILL	cli::signal::has_the_reaper_remove_the_containers_of_an_invocation_killed_with
+e2e	Cli.Signal / signals (spec 11.12) / passes SIGTERM on to the program cmd runs (spec 11.8)	cli::signal::passes_sigterm_on_to_the_program_cmd_runs
+e2e	Cli.TraceExport / trace export (spec 12.10) / sends a span for the run, each call and each command, nested as they ran	cli::trace_export::sends_a_span_for_the_run_each_call_and_each_command_nested_as_they_ran
+e2e	Cli.TraceExport / trace export (spec 12.10) / marks a failed run, call and command as errors, and keeps the exit code	cli::trace_export::marks_a_failed_run_call_and_command_as_errors_and_keeps_the_exit_code
+e2e	Cli.TraceExport / trace export (spec 12.10) / continues the trace of TRACEPARENT, which also names the run's trace	cli::trace_export::continues_the_trace_of_traceparent_which_also_names_the_runs_trace
+e2e	Cli.TraceExport / trace export (spec 12.10) / maps a --trace-id that is not a trace id, and keeps it as an attribute	cli::trace_export::maps_a_trace_id_that_is_not_a_trace_id_and_keeps_it_as_an_attribute
+e2e	Cli.TraceExport / trace export (spec 12.10) / sends the headers of OTEL_EXPORTER_OTLP_HEADERS	cli::trace_export::sends_the_headers_of_otel_exporter_otlp_headers
+e2e	Cli.TraceExport / trace export (spec 12.10) / warns when the trace cannot be sent, and the run is unaffected	cli::trace_export::warns_when_the_trace_cannot_be_sent_and_the_run_is_unaffected
+e2e	Cli.TraceExport / trace export (spec 12.10) / puts the span ids on the events and the start lines of the JSON Lines	cli::trace_export::puts_the_span_ids_on_the_events_and_the_start_lines_of_the_json_lines

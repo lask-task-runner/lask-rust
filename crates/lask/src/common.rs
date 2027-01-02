@@ -62,8 +62,14 @@ pub fn locate_entry() -> String {
     let Ok(here) = std::env::current_dir() else {
         return ENTRY.into();
     };
-    let found = (here.ancestors()).position(|dir| dir.join(ENTRY).is_file());
+    let found = (here.ancestors()).position(|dir| is_source(&dir.join(ENTRY)));
     format!("{}{ENTRY}", "../".repeat(found.unwrap_or(0)))
+}
+
+/// Whether a module may be read from a path: a pipe or a device may be one
+/// too, and only a directory is not.
+pub fn is_source(path: &Path) -> bool {
+    path.metadata().is_ok_and(|found| !found.is_dir())
 }
 
 impl Common {
@@ -92,7 +98,7 @@ impl Common {
     }
 
     pub fn require_entry(&self) -> Done {
-        if Path::new(&self.module).is_file() {
+        if is_source(Path::new(&self.module)) {
             return Ok(());
         }
         Err(self.usage_error(&if self.module_given {

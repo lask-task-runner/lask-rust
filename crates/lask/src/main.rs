@@ -20,8 +20,10 @@ fn main() -> ExitCode {
         }
         // The reaper that a lask starts before its first container (spec
         // 11.12) is lask itself, so that nothing else has to be installed.
-        [reaper::COMMAND, client, owner] => {
-            reaper::run(client, owner);
+        [reaper::COMMAND, given @ ..] => {
+            if let [client, owner] = given {
+                reaper::run(client, owner);
+            }
             0
         }
         _ => {

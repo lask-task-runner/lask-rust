@@ -33,7 +33,7 @@ pub fn fmt(given: &Matches) -> Done {
         let path = Path::new(root);
         if path.is_dir() {
             lask_files(path, &mut files);
-        } else if path.is_file() {
+        } else if path.exists() {
             files.push(path.components().collect());
         } else {
             return Err(common.usage_error(&format!("no such file or directory: {root}")));
@@ -103,7 +103,16 @@ fn fmt_file(common: &Common, checks: bool, path: &str) -> Done<bool> {
     };
     let source = read_source(path).map_err(|why| {
         let why = why.strip_prefix(&format!("{path}: ")).unwrap_or(&why);
-        failed(why.into())
+        // The limit is none that a reader of a source file would think of.
+        let is_long = why.starts_with("longer than");
+        failed(
+            if is_long {
+                "too long to be a source file"
+            } else {
+                why
+            }
+            .into(),
+        )
     })?;
     let formatted = format_source(path, &source).map_err(|e| report(common, path, e))?;
     if *formatted == *source {
