@@ -189,13 +189,14 @@ fn place(labels: &Labels, site: &UseSite, via: Option<&Via>) -> String {
     }
 }
 
-/// The uses that a listing looks at.
+/// The uses that a listing looks at: those that the function it is for
+/// reaches, or the entry module.
 fn uses(listing: &Listing) -> (Analysis, Vec<UseSite>) {
     let compiled = &listing.compiled;
     let analysis = Analysis::new(&compiled.core, compiled.constraints.clone());
     let sites = match &listing.scope {
         Some(key) => analysis.uses_of([key]),
-        None => analysis.uses().to_vec(),
+        None => analysis.uses_of(&compiled.core.roots),
     };
     (analysis, sites)
 }

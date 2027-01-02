@@ -2,7 +2,6 @@
 //! (spec 11.4): through local bindings, keyword defaults, sessions,
 //! values bound at the top level and choices, and `(dynamic)` where a
 //! caller supplies it.
-//! {-# LANGUAGE OverloadedStrings #-}
 
 use crate::harness::*;
 
@@ -71,4 +70,35 @@ fn lists_a_command_inside_a_lambda() {
         "f(): Array<String> = map([1], \\(x: Number): String -> $[#alpine:3.22.2]{ true })\n",
         "alpine:3.22.2",
     );
+}
+
+#[test]
+fn leaves_out_what_the_entry_module_does_not_reach() {
+    let lib = "\
+give(--token!!: String): String = $[#alpine:3.22.2{env: {\"T\": token}}] true
+other(--token!!: String): String = $[#busybox:1.37{env: {\"T\": token}}] true
+";
+    let main = "\
+import * as lib from \"./lib.lask\"
+f(--key!!: String): String = lib.give(token = key)
+";
+    let engine = FakeEngine::new("docker");
+    let dir = project(&[("main.lask", main), ("lib.lask", lib)]).on(&engine);
+    for listing in ["access", "files", "network"] {
+        let r = dir.lask(format!("envs {listing} --output json").as_str());
+        assert_eq!(r.code, 0, "{}", r.err);
+        assert!(!r.out.contains("busybox"), "{listing}: {}", r.out);
+        let rows = r.json();
+        let rows = rows.as_array().unwrap();
+        assert_eq!(rows.len(), 1, "{listing}: {}", r.out);
+        assert!(text(&rows[0], "environment").contains("alpine:3.22.2"));
+    }
+    // The secret is the one the entry module takes, and not also the
+    // parameter it is handed to.
+    let r = dir.lask("envs secrets --output json");
+    assert_eq!(r.code, 0, "{}", r.err);
+    let rows = r.json();
+    let rows = rows.as_array().unwrap();
+    assert_eq!(rows.len(), 1, "{}", r.out);
+    assert_eq!(text(rows[0].get("secret").unwrap(), "declaration"), "f");
 }
