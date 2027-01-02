@@ -641,22 +641,29 @@ fn related_use(g: &mut Gen) -> AccessSet {
     let volumes = [volume_pool(), vec![other]].concat();
     let mut ports: Vec<Published> = inbound_pool().into_iter().map(publishes).collect();
     ports.push(Published::parse("8080:80"));
+    // Now and then the option of a component is computed.
+    fn known<T>(g: &mut Gen, f: impl FnOnce(&mut Gen) -> T) -> Option<T> {
+        g.chance(5, 6).then(|| f(g))
+    }
     AccessSet::Container {
-        files: Some(g.pick(&files).clone()),
-        volumes: Some(some_of(g, &volumes).into_iter().map(at_t).collect()),
-        network: Some(if g.bool() {
-            NetReach::Class(*g.pick(&CLASSES), None)
-        } else {
-            NetReach::Egress(some_of(g, &egress_pool()))
+        files: known(g, |g| g.pick(&files).clone()),
+        volumes: known(g, |g| some_of(g, &volumes).into_iter().map(at_t).collect()),
+        network: known(g, |g| {
+            if g.bool() {
+                NetReach::Class(*g.pick(&CLASSES), None)
+            } else {
+                NetReach::Egress(some_of(g, &egress_pool()))
+            }
         }),
-        published: Some(some_of(g, &ports)),
+        published: known(g, |g| some_of(g, &ports)),
     }
 }
 
 /// Uses that tell two constraints apart: the host, and containers that
 /// reach as little as any constraint admits in every component but one,
-/// in which they reach as far as either names, or further. A use is
-/// checked component by component, so these are enough.
+/// in which they reach as far as either names, or further, or which is
+/// not known, as where its option is computed. A use is checked component
+/// by component, so these are enough.
 fn witnesses(a: &Constraint, b: &Constraint) -> Vec<AccessSet> {
     let quiet = || {
         (
@@ -718,6 +725,15 @@ fn witnesses(a: &Constraint, b: &Constraint) -> Vec<AccessSet> {
     for port in ports {
         out.push(container((quiet().0, quiet().1, quiet().2, vec![port])));
     }
+    for unknown in 0..4 {
+        let (files, volumes, network, published) = quiet();
+        out.push(AccessSet::Container {
+            files: (unknown != 0).then_some(files),
+            volumes: (unknown != 1).then_some(volumes),
+            network: (unknown != 2).then_some(network),
+            published: (unknown != 3).then_some(published),
+        });
+    }
     out
 }
 
@@ -743,6 +759,30 @@ fn implies_soundly_on_any_use() {
         let holds = !(a.implies(&b) && admits(&a, &access)) || admits(&b, &access);
         assert!(holds, "{a}\n{b}\n{access:?}");
     });
+}
+
+#[test]
+fn implies_no_bound_on_what_the_first_leaves_out() {
+    let contained = Constraint {
+        runs: Some(vec![Profile::Container]),
+        ..Constraint::default()
+    };
+    let files = Constraint {
+        files: Some(AccessTable::scalar(Mode::Rw)),
+        ..contained.clone()
+    };
+    let volumes = Constraint {
+        volumes: Some(VolumeBound::Any),
+        ..contained.clone()
+    };
+    let inbound = Constraint {
+        inbound: Some(InboundBound::Any),
+        ..contained.clone()
+    };
+    for bounded in [files, volumes, inbound] {
+        assert!(!contained.implies(&bounded), "{bounded}");
+        assert!(bounded.implies(&contained), "{bounded}");
+    }
 }
 
 #[test]
