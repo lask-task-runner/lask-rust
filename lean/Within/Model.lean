@@ -40,8 +40,6 @@ def keys (a b : Table) : List Path := [] :: (a.map (·.1) ++ b.map (·.1))
 def tableWithin (a b : Table) : Bool :=
   (keys a b).all fun p => decide (modeAt a p ≤ modeAt b p)
 
-def widest : Table := [([], .rw)]
-
 /-! ## Volumes -/
 
 inductive Source
@@ -276,11 +274,14 @@ def admitsContainer (c : Constraint) : Bool := admitsProfile c .container
 
 def admitsNothing (cs : List Constraint) : Bool := !cs.all admitsHost && !cs.all admitsContainer
 
+/-! A component that only the second bounds is not implied, whatever the bound
+admits: the option of a use that the first admits may be computed. -/
+
 def boundImplies {α : Type} (covers : α → α → Bool) :
     Option (Bound α) → Option (Bound α) → Bool
   | _, none => true
-  | _, some .any => true
-  | none, some (.listed _) => false
+  | none, some _ => false
+  | some _, some .any => true
   | some .any, some (.listed _) => false
   | some (.listed a), some (.listed b) => listAdmits covers b a
 
@@ -294,10 +295,10 @@ def outboundImplies : Option NetBound → Option NetBound → Bool
   | some (.cls _), some (.egress _) => false
   | some (.egress a), some (.egress b) => listAdmits Entry.covers b a
 
-def filesImply (a b : Option Table) : Bool :=
-  match b with
-  | none => true
-  | some t => tableWithin (a.getD widest) t
+def filesImply : Option Table → Option Table → Bool
+  | _, none => true
+  | none, some _ => false
+  | some a, some b => tableWithin a b
 
 def secretsImply : Option SecretBound → Option SecretBound → Bool
   | _, none => true

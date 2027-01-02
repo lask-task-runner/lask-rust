@@ -405,9 +405,16 @@ impl Constraint {
     /// is decided component by component, each a small order or a list
     /// compared by coverage, so no solver is needed. A use that reaches
     /// the host is admitted only by a constraint that bounds none of the
-    /// four container components, so it is compared apart. Implication is
-    /// exact: when it does not hold, this admits a use the other does
-    /// not.
+    /// four container components, so it is compared apart.
+    ///
+    /// A component that only the other bounds is not implied, even where
+    /// the bound admits everything: a use whose option is computed is
+    /// within this constraint, and is not shown to be within the other.
+    ///
+    /// When it does not hold, this admits a use the other does not, but
+    /// for two ways to write what admits nothing: a key of `volumes`
+    /// under which every path gives what the host has, such as `/etc`,
+    /// and an empty array of `secrets`.
     ///
     /// ```
     /// use lask_check::access::*;
@@ -423,6 +430,15 @@ impl Constraint {
     /// assert!(!offline.implies(&closed));
     /// let nothing = Constraint { runs: Some(vec![]), ..Constraint::default() };
     /// assert!(nothing.implies(&offline));
+    /// let contained = Constraint {
+    ///     runs: Some(vec![Profile::Container]),
+    ///     ..Constraint::default()
+    /// };
+    /// let files = Constraint {
+    ///     files: Some(AccessTable::scalar(Mode::Rw)),
+    ///     ..Constraint::default()
+    /// };
+    /// assert!(!contained.implies(&files));
     /// ```
     pub fn implies(&self, other: &Constraint) -> bool {
         // One that admits no use implies every constraint.
@@ -434,23 +450,20 @@ impl Constraint {
     }
 
     fn containers_imply(&self, other: &Constraint) -> bool {
-        let widest = AccessTable::scalar(Mode::Rw);
-        let files = self.files.as_ref().unwrap_or(&widest);
-        let files_within = match &other.files {
-            None => true,
-            Some(t) => keys(files, t).all(|p| files.mode_at(p) <= t.mode_at(p)),
+        let files_within = match (&self.files, &other.files) {
+            (_, None) => true,
+            (None, Some(_)) => false,
+            (Some(a), Some(b)) => keys(a, b).all(|p| a.mode_at(p) <= b.mode_at(p)),
         };
-        // Left out, `volumes` and `inbound` admit what `true` does in a
-        // container.
         let volumes_within = match (&self.volumes, &other.volumes) {
-            (_, None | Some(VolumeBound::Any)) => true,
+            (_, None) | (Some(_), Some(VolumeBound::Any)) => true,
             (None | Some(VolumeBound::Any), _) => false,
             (Some(VolumeBound::Listed(a)), Some(VolumeBound::Listed(b))) => a
                 .iter()
                 .all(|(k, m)| b.iter().any(|(l, n)| l.covers(k) && m <= n)),
         };
         let inbound_within = match (&self.inbound, &other.inbound) {
-            (_, None | Some(InboundBound::Any)) => true,
+            (_, None) | (Some(_), Some(InboundBound::Any)) => true,
             (None | Some(InboundBound::Any), _) => false,
             (Some(InboundBound::Listed(a)), Some(InboundBound::Listed(b))) => a
                 .iter()
@@ -459,7 +472,6 @@ impl Constraint {
         files_within && volumes_within && self.outbound_implies(other) && inbound_within
     }
 
-    /// Left out, `outbound` admits the network of the host.
     fn outbound_implies(&self, other: &Constraint) -> bool {
         match (&self.outbound, &other.outbound) {
             (_, None) => true,

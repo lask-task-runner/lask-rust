@@ -9,14 +9,17 @@ An experiment. The checks of `within` (spec 10.11) are written again as a model 
 | `within_permits` | What a container within a constraint can do, the constraint permits: for every path, volume, host and port, though the check looks only at what is listed |
 | `tableWithin_iff` | Comparing two `files` tables at their keys is comparing them at every path |
 | `Host.covers_iff` | One `egress` host covers another exactly when it stands for every host the other does |
-| `implies_sound` | When a constraint implies another, every use within the first is within the second, if its run options are known |
+| `implies_sound` | When a constraint implies another, every use within the first is within the second, whichever of its run options are computed |
 | `implies_exact` | When it does not, some use is within the first and not within the second, if both constraints are `Plain` |
+
+## What it found
+
+`runs: ["container"]` was said to imply `files: "rw"`, so `W-WITHIN-REDUNDANT` called the second redundant. But it refuses a container whose `base_access` is computed (`E-TYPE-WITHIN-UNPROVEN`), and the first does not. A component that only the second bounds is no longer implied ([DIFFERENCES.md](../DIFFERENCES.md)).
 
 ## What does not hold
 
-The conditions of the last two are needed. Each case is an example in [Exact.lean](Within/Exact.lean), and `lask check` of both implementations does the same. None of them admits a use that a constraint refuses.
+`implies_exact` needs its condition. Each case is an example in [Exact.lean](Within/Exact.lean). Neither admits a use that a constraint refuses; only the advice is left out.
 
-- `runs: ["container"]` implies `files: "rw"`, so `W-WITHIN-REDUNDANT` says that the second adds nothing. But it refuses a container whose `base_access` is computed (`E-TYPE-WITHIN-UNPROVEN`), and the first does not.
 - `volumes: { "/etc": "ro" }` does not imply `volumes: false`, though it admits no volume either: one under `/etc` gives the host.
 - `secrets: []` does not imply `secrets: false`, though it admits no secret either.
 
@@ -25,7 +28,7 @@ The conditions of the last two are needed. Each case is an example in [Exact.lea
 - The model is proved, not the Rust code. That the two decide alike is tested, on a million random cases at a time.
 - Parsing, and the normalization of paths, come before the model.
 - How the constraints and the uses of a program are found (`lask-compile`) is not modelled, and neither is what the engine, the proxy and the operating system do with the options. Links on the host are not followed.
-- `lask check` lets the use of a secret through by its name and channel; what an expression carries is not modelled.
+- A secret is its name and whether it is given in `env`. Which secrets an expression carries is not modelled.
 
 ## To run it
 

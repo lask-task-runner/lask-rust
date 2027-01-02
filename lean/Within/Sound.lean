@@ -32,6 +32,17 @@ theorem within_container {c : Constraint} {f : Table} {v : List Volume} {n : Net
     beq_iff_eq, component_fits, runsVerdict, admitsContainer]
   simp
 
+theorem within_reach {c : Constraint} {r : Reach} :
+    within c (.container r) = true ↔
+      component (fun b t => tableWithin t b) c.files r.files = .fits
+      ∧ component (boundAdmits volumeAdmits) c.volumes r.volumes = .fits
+      ∧ component netAdmits c.outbound r.network = .fits
+      ∧ component (boundAdmits Listen.admits) c.inbound r.published = .fits
+      ∧ admitsContainer c = true := by
+  simp only [within, check, List.all_cons, List.all_nil, Bool.and_true, Bool.and_eq_true,
+    beq_iff_eq, runsVerdict, admitsContainer]
+  simp
+
 theorem within_host {c : Constraint} : within c .host = true ↔ admitsHost c = true := by
   cases hf : c.files <;> cases hv : c.volumes <;> cases ho : c.outbound <;> cases hi : c.inbound <;>
     simp [within, check, admitsHost, refusedWhenGiven, runsVerdict, *]
@@ -231,11 +242,18 @@ theorem net_trans {a b : Option NetBound} {n : NetReach} (h : outboundImplies a 
 
 /-! ## Implication -/
 
-/-- A use whose run options are all known, as they are when it runs. -/
-def Access.known : Access → Prop
-  | .host => True
-  | .container r =>
-    r.files.isSome ∧ r.volumes.isSome ∧ r.network.isSome ∧ r.published.isSome
+/-- From a component within one bound to the same within another: where it is
+known by what the bounds admit, and where it is not because neither bounds it. -/
+theorem component_trans {β τ : Type} {admits : β → τ → Bool} {a b : Option β} {t : Option τ}
+    (bounded : a = none → b = none)
+    (h : ∀ t, (∀ x, a = some x → admits x t = true) → ∀ y, b = some y → admits y t = true)
+    (ha : component admits a t = .fits) : component admits b t = .fits := by
+  cases t with
+  | none =>
+    cases a with
+    | none => simp [bounded rfl, component]
+    | some x => simp [component] at ha
+  | some t => exact component_fits.2 (h t (component_fits.1 ha))
 
 /-- A use, with the secrets that reach it, is within a constraint. -/
 def Fits (c : Constraint) (a : Access) (secrets : List Secret) : Prop :=
@@ -269,8 +287,8 @@ theorem secrets_sound {a b : Constraint} (h : secretsImply a.secrets b.secrets =
           cases hn : s.name <;> simp_all [secretsImply]
 
 /-- When a constraint implies another, every use within it is within the
-other. -/
-theorem implies_sound {a b : Constraint} (h : implies a b = true) {u : Access} (known : u.known)
+other, and is shown to be, whichever of its run options are computed. -/
+theorem implies_sound {a b : Constraint} (h : implies a b = true) {u : Access}
     {secrets : List Secret} (ha : Fits a u secrets) : Fits b u secrets := by
   have some_profile := within_profile ha.1
   simp only [implies, admitsNothing, List.all_cons, List.all_nil, Bool.and_true, Bool.or_eq_true,
@@ -285,30 +303,26 @@ theorem implies_sound {a b : Constraint} (h : implies a b = true) {u : Access} (
     · simp [within_host.1 ha.1] at hh
     · exact hh
   | container r =>
-    obtain ⟨f, v, n, p⟩ := r
-    obtain ⟨kf, kv, kn, kp⟩ := known
-    obtain ⟨f, rfl⟩ := Option.isSome_iff_exists.1 kf
-    obtain ⟨v, rfl⟩ := Option.isSome_iff_exists.1 kv
-    obtain ⟨n, rfl⟩ := Option.isSome_iff_exists.1 kn
-    obtain ⟨p, rfl⟩ := Option.isSome_iff_exists.1 kp
-    obtain ⟨hf, hv, hn, hp, hr⟩ := within_container.1 ha.1
+    obtain ⟨hf, hv, hn, hp, hr⟩ := within_reach.1 ha.1
     rcases hc with hc | ⟨hb, hc⟩
     · simp [hr] at hc
     simp only [containersImply, Bool.and_eq_true] at hc
     obtain ⟨⟨⟨cf, cv⟩, co⟩, ci⟩ := hc
-    refine within_container.2 ⟨?_, bound_trans volumeAdmits_trans cv hv, net_trans co hn,
-      bound_trans listen_trans ci hp, hb⟩
-    intro t ht
-    simp only [filesImply, ht] at cf
-    rw [tableWithin_iff] at cf ⊢
-    intro q
-    refine Mode.le_trans ?_ (cf q)
-    cases ha' : a.files with
-    | none =>
-      simp only [Option.getD_none]
-      have : modeAt widest q = .rw := by simp [modeAt, widest]
-      rw [this]
-      cases modeAt f q <;> decide
-    | some s => exact (tableWithin_iff _ _).1 (hf s ha') q
+    refine within_reach.2 ⟨component_trans ?_ ?_ hf,
+      component_trans ?_ (fun _ => bound_trans volumeAdmits_trans cv) hv,
+      component_trans ?_ (fun _ => net_trans co) hn,
+      component_trans ?_ (fun _ => bound_trans listen_trans ci) hp, hb⟩
+    · intro h; cases hb : b.files <;> simp_all [filesImply]
+    · intro t ht y hy
+      cases hx : a.files with
+      | none => simp [filesImply, hx, hy] at cf
+      | some x =>
+        simp only [filesImply, hx, hy] at cf
+        have hx := ht x hx
+        rw [tableWithin_iff] at cf hx ⊢
+        exact fun q => Mode.le_trans (hx q) (cf q)
+    · intro h; cases hb : b.volumes <;> simp_all [boundImplies]
+    · intro h; cases hb : b.outbound <;> simp_all [outboundImplies]
+    · intro h; cases hb : b.inbound <;> simp_all [boundImplies]
 
 end Within

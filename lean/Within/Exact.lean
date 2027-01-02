@@ -78,28 +78,61 @@ theorem container_witness {a b : Constraint} (pa : Plain a) (pb : Plain b)
   have refused : ∀ {f v n p}, ¬ (within b (.container ⟨some f, some v, some n, some p⟩) = true) →
       within b (.container ⟨some f, some v, some n, some p⟩) = false := by
     intro f v n p h; simpa using h
+  -- One whose option is computed, where only the second bounds it.
+  have unknown : ∀ r : Reach, (Access.container r).real →
+      within a (.container r) = true → within b (.container r) ≠ true →
+      ∃ u : Access, u.real ∧ within a u = true ∧ within b u = false :=
+    fun r real h1 h2 => ⟨_, real, h1, by simpa using h2⟩
+  have bare_files : ∀ c : Constraint,
+      component (fun b t => tableWithin t b) c.files (some bareFiles) = .fits :=
+    fun _ => component_fits.2 fun _ _ => bare_within _
+  have bare_volumes : ∀ c : Constraint,
+      component (boundAdmits volumeAdmits) c.volumes (some []) = .fits :=
+    fun _ => component_fits.2 fun _ _ => bound_nil _ _
+  have bare_network : ∀ c : Constraint,
+      component netAdmits c.outbound (some (.cls .none)) = .fits :=
+    fun _ => component_fits.2 fun _ _ => net_none _
+  have bare_ports : ∀ c : Constraint,
+      component (boundAdmits Listen.admits) c.inbound (some []) = .fits :=
+    fun _ => component_fits.2 fun _ _ => bound_nil _ _
   simp only [containersImply, Bool.and_eq_false_iff] at h
   rcases h with ((h | h) | h) | h
   · -- `files`: the table of the first itself.
     cases hb : b.files with
     | none => simp [filesImply, hb] at h
     | some t =>
-      simp only [filesImply, hb] at h
-      refine ⟨.container ⟨some (a.files.getD widest), some [], some (.cls .none), some []⟩,
-        by simp [Access.real], within_container.2 ⟨?_, fun _ _ => bound_nil _ _,
-          fun _ _ => net_none _, fun _ _ => bound_nil _ _, ha⟩, refused ?_⟩
-      · intro s hs
-        simp only [hs, Option.getD_some]
-        exact (tableWithin_iff _ _).2 fun _ => Mode.le_refl _
-      · intro hw
-        have := (within_container.1 hw).1 t hb
-        simp [this] at h
+      cases hx : a.files with
+      | none =>
+        refine unknown ⟨none, some [], some (.cls .none), some []⟩ (by simp [Access.real])
+          (within_reach.2 ⟨by simp [hx, component], bare_volumes a, bare_network a, bare_ports a, ha⟩)
+          fun hw => ?_
+        have := (within_reach.1 hw).1
+        simp [hb, component] at this
+      | some s =>
+        simp only [filesImply, hx, hb] at h
+        refine ⟨.container ⟨some s, some [], some (.cls .none), some []⟩,
+          by simp [Access.real], within_container.2 ⟨?_, fun _ _ => bound_nil _ _,
+            fun _ _ => net_none _, fun _ _ => bound_nil _ _, ha⟩, refused ?_⟩
+        · intro s' hs
+          rw [hx] at hs; cases hs
+          exact (tableWithin_iff _ _).2 fun _ => Mode.le_refl _
+        · intro hw
+          have := (within_container.1 hw).1 t hb
+          simp [this] at h
   · -- `volumes`: one the second does not list.
+    cases hx : a.volumes with
+    | none =>
+      refine unknown ⟨some bareFiles, none, some (.cls .none), some []⟩ (by simp [Access.real])
+        (within_reach.2 ⟨bare_files a, by simp [hx, component], bare_network a, bare_ports a, ha⟩)
+        fun hw => ?_
+      have := (within_reach.1 hw).2.1
+      cases hb : b.volumes <;> simp_all [component, boundImplies]
+    | some x₀ =>
     cases hb : b.volumes with
     | none => simp [boundImplies, hb] at h
     | some y =>
       cases y with
-      | any => simp [boundImplies, hb] at h
+      | any => simp [boundImplies, hx, hb] at h
       | listed l =>
         have use : ∀ v : Volume, v.source.hostEquivalent = false → v.mode ≠ .none →
             (∀ x, a.volumes = some x → boundAdmits volumeAdmits x [v] = true) →
@@ -119,22 +152,19 @@ theorem container_witness {a b : Constraint} (pa : Plain a) (pb : Plain b)
           refine use ⟨.base ["src"], .ro⟩ (by decide) (by decide) ?_ ?_
           · intro x hx; rw [hany x hx]; rfl
           · intro k _; cases hk : k.source <;> simp [volumeAdmits, Source.covers, hk]
-        cases hx : a.volumes with
-        | none => exact ofBase (by simp [hx])
-        | some x =>
-          cases x with
-          | any => exact ofBase (by simp [hx])
-          | listed m =>
-            simp only [boundImplies, hx, hb] at h
-            obtain ⟨v, hv, hout⟩ := not_listAdmits h
-            obtain ⟨p1, p2⟩ := pa.volumes m hx v hv
-            refine use v p1 p2 ?_ hout
-            intro x hx'
-            rw [hx] at hx'; cases hx'
-            refine (listAdmits_iff _ _ _).2 fun u hu => ⟨v, hv, ?_⟩
-            simp only [List.mem_singleton] at hu
-            subst hu
-            simp [volumeAdmits, Source.covers_self (noBase m hx u hv), Mode.le_refl]
+        cases x₀ with
+        | any => exact ofBase (by simp [hx])
+        | listed m =>
+          simp only [boundImplies, hx, hb] at h
+          obtain ⟨v, hv, hout⟩ := not_listAdmits h
+          obtain ⟨p1, p2⟩ := pa.volumes m hx v hv
+          refine use v p1 p2 ?_ hout
+          intro x hx'
+          rw [hx] at hx'; cases hx'
+          refine (listAdmits_iff _ _ _).2 fun u hu => ⟨v, hv, ?_⟩
+          simp only [List.mem_singleton] at hu
+          subst hu
+          simp [volumeAdmits, Source.covers_self (noBase m hx u hv), Mode.le_refl]
   · -- `outbound`: the widest network of the first.
     have use : ∀ n : NetReach, (∀ x, a.outbound = some x → netAdmits x n = true) →
         (∃ y, b.outbound = some y ∧ netAdmits y n = false) →
@@ -175,11 +205,19 @@ theorem container_witness {a b : Constraint} (pa : Plain a) (pb : Plain b)
               | cls c =>
                 cases c <;> simp_all [outboundImplies, netAdmits] <;> exact absurd h (by decide)
   · -- `inbound`: a port the second does not list.
+    cases hx : a.inbound with
+    | none =>
+      refine unknown ⟨some bareFiles, some [], some (.cls .none), none⟩ (by simp [Access.real])
+        (within_reach.2 ⟨bare_files a, bare_volumes a, bare_network a, by simp [hx, component], ha⟩)
+        fun hw => ?_
+      have := (within_reach.1 hw).2.2.2.1
+      cases hb : b.inbound <;> simp_all [component, boundImplies]
+    | some x₀ =>
     cases hb : b.inbound with
     | none => simp [boundImplies, hb] at h
     | some y =>
       cases y with
-      | any => simp [boundImplies, hb] at h
+      | any => simp [boundImplies, hx, hb] at h
       | listed l =>
         have use : ∀ v : Listen, (∀ lo hi, v.ports = some (lo, hi) → lo ≤ hi) →
             (∀ x, a.inbound = some x → boundAdmits Listen.admits x [v] = true) →
@@ -205,21 +243,18 @@ theorem container_witness {a b : Constraint} (pa : Plain a) (pb : Plain b)
           refine use ⟨addr, none⟩ (by simp) ?_ ?_
           · intro x hx; rw [hany x hx]; rfl
           · intro k hk; simp [Listen.admits, hfresh k hk]
-        cases hx : a.inbound with
-        | none => exact ofAny (by simp [hx])
-        | some x =>
-          cases x with
-          | any => exact ofAny (by simp [hx])
-          | listed m =>
-            simp only [boundImplies, hx, hb] at h
-            obtain ⟨v, hv, hout⟩ := not_listAdmits h
-            refine use v (pa.ranges m hx v hv) ?_ hout
-            intro x hx'
-            rw [hx] at hx'; cases hx'
-            refine (listAdmits_iff _ _ _).2 fun u hu => ⟨v, hv, ?_⟩
-            simp only [List.mem_singleton] at hu
-            subst hu
-            exact Listen.admits_self u
+        cases x₀ with
+        | any => exact ofAny (by simp [hx])
+        | listed m =>
+          simp only [boundImplies, hx, hb] at h
+          obtain ⟨v, hv, hout⟩ := not_listAdmits h
+          refine use v (pa.ranges m hx v hv) ?_ hout
+          intro x hx'
+          rw [hx] at hx'; cases hx'
+          refine (listAdmits_iff _ _ _).2 fun u hu => ⟨v, hv, ?_⟩
+          simp only [List.mem_singleton] at hu
+          subst hu
+          exact Listen.admits_self u
 
 /-- A secret that the first admits and the second does not. -/
 theorem secret_witness {a b : Constraint} (pa : Plain a)
@@ -317,13 +352,14 @@ example : implies { secrets := some (.named []) } { secrets := some .none } = fa
 example (s : Secret) : admitsSecret { secrets := some (.named []) } s = false := by
   cases h : s.name <;> simp [admitsSecret, h]
 
-/-- Without `known`, `implies_sound` does not hold: of a use in a container
-whose `base_access` is computed, `runs: ["container"]` asks nothing, and
-`files: "rw"`, which it implies, is not shown to hold. -/
+/-- Why a component that only the second bounds is not implied: of a use in a
+container whose `base_access` is computed, `runs: ["container"]` asks nothing,
+and `files: "rw"` is not shown to hold. Lask 0.26.0 said that the first implies
+the second. -/
 example :
     let a : Constraint := { runs := some [.container] }
     let b : Constraint := { files := some [([], .rw)] }
     let u : Access := .container ⟨none, some [], some (.cls .none), some []⟩
-    implies a b = true ∧ within a u = true ∧ within b u = false := by decide
+    implies a b = false ∧ within a u = true ∧ within b u = false := by decide
 
 end Within
