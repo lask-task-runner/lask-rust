@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build the static library of Z3 that lask links (doc/development.md),
+# Build the static library of Z3 that lask links (CONTRIBUTING.md),
 # at the version lask pins, as .z3/lib/libz3-<os>.a at the root of the
 # repository (libz3-darwin.a or libz3-linux.a), which lask-z3 links
 # by that name: one checkout serves the host and a Linux container both,
