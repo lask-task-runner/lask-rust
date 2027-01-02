@@ -8,7 +8,7 @@ None.
 
 ## Agreed
 
-- **A component that only the second constraint bounds is not implied** (spec 10.11, Implication). The reference has `within { runs: ["container"] }` imply `within { files: "rw" }`, and advises with `W-WITHIN-REDUNDANT` that the second adds nothing. It does add something: it refuses a container whose `base_access` is computed, with `E-TYPE-WITHIN-UNPROVEN`. The same holds of `volumes: true` and `inbound: true`. Here there is no advice. What is accepted, and every error, is the same. The reference is corrected after 0.26.0, and this entry goes when the version it is compared with has that.
+- **A component that only the second constraint bounds is not implied** (spec 10.11, Implication). The reference has `within { runs: ["container"] }` imply `within { files: "rw" }`, and advises with `W-WITHIN-REDUNDANT` that the second adds nothing. It does add something: it refuses a container whose `base_access` is computed, with `E-TYPE-WITHIN-UNPROVEN`. The same holds of `volumes: true` and `inbound: true`. Here the second is not called redundant; where the two are written together the first is, since a bound on `files` admits containers alone. What is accepted, and every error, is the same. The reference is corrected after 0.26.0, and this entry goes when the version it is compared with has that.
 
 ## Wording
 
