@@ -493,6 +493,7 @@ dependencies = [
 name = "lask-check"
 version = "0.26.0"
 dependencies = [
+ "fastrand",
  "lask-syntax",
  "lask-testing",
  "lask-z3",

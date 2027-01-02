@@ -1,0 +1,9 @@
+name = "within"
+defaultTargets = ["Within", "within-compare"]
+
+[[lean_lib]]
+name = "Within"
+
+[[lean_exe]]
+name = "within-compare"
+root = "Compare"
