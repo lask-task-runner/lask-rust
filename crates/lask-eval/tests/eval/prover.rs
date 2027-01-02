@@ -4,7 +4,6 @@
 //! predicate.
 
 use std::sync::Arc;
-use std::time::{Duration, Instant};
 
 use lask_check::prove::{Verdict, prove_decl};
 use lask_eval::eval::Run;
@@ -428,15 +427,6 @@ fn shows_a_number_briefly_when_a_brief_one_breaks_it_too() {
 fn shows_a_very_small_number_with_an_exponent() {
     let src = program("n > 0 ? n * n : 1", "it > 0");
     assert_eq!(verdicts(&src), unproven_at("2e-162"));
-}
-
-/// With the exact range of a `Number`, Z3 took over thirty seconds on
-/// this within its resource limit.
-#[test]
-fn decides_a_floor_of_a_product_within_seconds() {
-    let start = Instant::now();
-    verdicts(&program("floor(n * n)", "floor(it) == it"));
-    assert!(start.elapsed() < Duration::from_secs(10));
 }
 
 /// 1 is never odd, though some unknown quotient lets `(n + 1) / d` make it

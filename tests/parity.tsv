@@ -1225,7 +1225,7 @@ unit	Language.Lask.Core.Prove / proveDecl / shows only values under which the ch
 unit	Language.Lask.Core.Prove / proveDecl / gives values under which an unproven result breaks	eval::prover::gives_values_under_which_an_unproven_result_breaks
 unit	Language.Lask.Core.Prove / proveDecl / shows a number briefly when a brief one breaks it too	eval::prover::shows_a_number_briefly_when_a_brief_one_breaks_it_too
 unit	Language.Lask.Core.Prove / proveDecl / shows a very small number with an exponent	eval::prover::shows_a_very_small_number_with_an_exponent
-unit	Language.Lask.Core.Prove / proveDecl / decides a floor of a product within seconds	eval::prover::decides_a_floor_of_a_product_within_seconds
+unit	Language.Lask.Core.Prove / proveDecl / decides a floor of a product within seconds	prover_time::decides_a_floor_of_a_product_within_seconds
 unit	Language.Lask.Core.Prove / proveDecl / shows no values that break only a quotient left unknown	eval::prover::shows_no_values_that_break_only_a_quotient_left_unknown
 unit	Language.Lask.Core.Prove / proveDecl / knows a quotient of a literal divisor of twos and fives exactly (spec 6.2)	eval::prover::knows_a_quotient_of_a_literal_divisor_of_twos_and_fives_exactly
 unit	Language.Lask.Core.Prove / proveDecl / knows a quotient of any other literal divisor within its 34 significant digits	eval::prover::knows_a_quotient_of_any_other_literal_divisor_within_its_digits
