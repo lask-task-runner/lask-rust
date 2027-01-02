@@ -313,8 +313,12 @@ fn tools(work: &Path) -> PathBuf {
         }
     }
     let scripts = root().join("scripts/compare");
+    let engines = work.join("engines");
+    fs::create_dir_all(&engines).unwrap();
     for engine in ["docker", "podman", "nerdctl"] {
-        symlink(scripts.join("engine.sh"), bin.join(engine)).unwrap();
+        for dir in [&bin, &engines] {
+            symlink(scripts.join("engine.sh"), dir.join(engine)).unwrap();
+        }
     }
     for program in SAY_HOW_CALLED {
         symlink(scripts.join("program.sh"), bin.join(program)).unwrap();
@@ -597,7 +601,20 @@ impl Runner<'_> {
                 }
             }
             let report = format!("{}\n{}", name(), reference.difference(&this));
-            if seen.len() == 1 || is_one_of(&seen, &this, is_concurrent) {
+            let mut is_seen = seen.len() == 1 || is_one_of(&seen, &this, is_concurrent);
+            // Of tasks that run at once, how far one gets before another
+            // fails is a matter of chance: what either does is looked for
+            // among what the other does. What is always different stays so.
+            for _ in 0..20 {
+                if is_seen || !is_concurrent {
+                    break;
+                }
+                self.prepare();
+                seen.push(self.run(0, line));
+                self.prepare();
+                is_seen = is_one_of(&seen, &self.run(1, line), is_concurrent);
+            }
+            if is_seen {
                 self.found.varying.push(report);
             } else {
                 self.found.differences.push(report);
@@ -642,7 +659,12 @@ impl Runner<'_> {
         // Only what fetches dependencies has the real tools.
         let fetches = ["sync", "deps"].contains(&&*line[0]);
         let path = match fetches {
-            true => format!("/usr/bin:/bin:{}", self.bin.display()),
+            // The engine comes first, as `/usr/bin` may have a real one.
+            true => format!(
+                "{}:/usr/bin:/bin:{}",
+                self.bin.with_file_name("engines").display(),
+                self.bin.display()
+            ),
             false => self.bin.display().to_string(),
         };
         let proxy = "http://127.0.0.1:9";

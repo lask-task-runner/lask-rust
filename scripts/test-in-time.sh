@@ -14,7 +14,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 log=$1
-minutes=40
+minutes=25
 
 for attempt in 1 2 3; do
   code=0
