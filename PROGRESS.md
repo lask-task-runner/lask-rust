@@ -18,14 +18,23 @@ The goal is in [GOAL.md](GOAL.md). This file says where the work stands.
   of refinement predicates. The corpus passes.
 - `lask-runtime`: commands on the host and in containers, egress, files,
   recipes, telemetry, secret stores.
-- The fixtures, `scripts/check-fixtures.sh` and `scripts/check-parity.sh`.
-  `tests/parity.tsv` has the tests ported so far.
+- `lask`: the command line, with dependencies, the REPL, completion and the
+  formatter; `lask-lsp`: the language server.
+- The tests: every test of the reference has one here that `tests/parity.tsv`
+  names, but those of the Haskell API, which is not ported.
+- `scripts/compare.sh`: no difference from the reference's binary on the
+  corpus, the golden cases, the examples of the specification, the example
+  projects and the four `lask-module-*` repositories.
+- The build times, in [doc/build-time.md](doc/build-time.md).
+- CI on Linux and macOS, `ARCHITECTURE.md` and `CONTRIBUTING.md`.
 
 ## Next
 
-- `lask`: the command line. The golden and end-to-end tests pass.
-- `lask-lsp`, `scripts/compare.sh`, CI, build times and documentation.
+Nothing of the goal is left. A release, and when this replaces the
+reference, are for the maintainer to decide.
 
 ## Undecided
 
-Nothing.
+Nothing. One mapping is worth knowing: the reference's `showWithBrackets`
+is code that nothing calls, and its documentation test is met by the one of
+`render_predicate`, which prints the same predicates.
