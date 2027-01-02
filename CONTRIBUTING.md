@@ -14,6 +14,8 @@ cargo test
 
 `cargo test` needs no container engine. The tests that run containers use a script in place of the engine, [fake-engine.sh](crates/lask/tests/cli/fake-engine.sh). A few tests fetch the dependencies of the examples from GitHub, and fail without a network.
 
+The tests take some minutes. Those named `prover::` ask Z3 about programs made at random, and very rarely one question takes an hour, as Z3 bounds its work by its own count rather than by time: stop such a run and begin again, which CI does by `scripts/test-in-time.sh`.
+
 To run what you built:
 
 ```sh

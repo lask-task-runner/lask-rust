@@ -38,3 +38,11 @@ reference, are for the maintainer to decide.
 Nothing. One mapping is worth knowing: the reference's `showWithBrackets`
 is code that nothing calls, and its documentation test is met by the one of
 `render_predicate`, which prints the same predicates.
+
+## Known
+
+Very rarely the prover takes minutes, or an hour, for one question. Z3 then
+multiplies numbers of very many digits, which its count of its work leaves
+out. The reference asks the same Z3 within the same bound, and the
+specification (4.7) rules out a bound in time, so this is left as it is;
+only CI begins the tests again when they are out of time.

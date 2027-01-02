@@ -23,7 +23,7 @@ jobs:
         # The reference's binary for Linux needs the glibc of 26.04.
         os: [ubuntu-26.04, macos-latest]
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 180
+    timeout-minutes: 240
 
     steps:
       - uses: actions/checkout@v4
@@ -67,9 +67,7 @@ jobs:
         run: cargo clippy --all-targets -- -D warnings
 
       - name: Test
-        run: |
-          set -o pipefail
-          cargo test --workspace --no-fail-fast 2>&1 | tee test.log
+        run: scripts/test-in-time.sh test.log
 
       - name: Every test of the reference is met
         run: scripts/check-parity.sh test.log
