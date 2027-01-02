@@ -895,6 +895,11 @@ impl Schema {
         }
     }
 
+    /// What the schema says of the command itself.
+    pub fn description(&self) -> Option<&str> {
+        self.root.description.as_deref()
+    }
+
     /// What a word of an invocation is, for hover, with the description
     /// of the schema.
     pub fn describe(&self, word: &str, role: &Role) -> String {

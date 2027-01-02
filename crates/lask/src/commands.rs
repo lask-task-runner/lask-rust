@@ -1,7 +1,7 @@
 //! The commands of lask: what each takes, and what it does (spec 11.1).
 
 use crate::args::{Command, Kind, Matches, Opt, Positional, Takes, Value, What};
-use crate::common::Done;
+use crate::common::{Done, Exit, IO, say};
 use crate::{access, cmd, complete, deps, envs, fmt, otel, repl, run, secrets, sync};
 
 /// What a command does with the command line that it was given.
@@ -289,9 +289,13 @@ pub static LASK: Command<Action> = group(
                             "serve",
                             "Start the language server, on stdin and stdout",
                             &[],
-                            |_| {
-                                lask_lsp::serve();
-                                Ok(())
+                            |_| match lask_lsp::serve() {
+                                Ok(0) => Ok(()),
+                                Ok(code) => Err(Exit(code.into())),
+                                Err(why) => {
+                                    say(&format!("lask lsp serve: {why}"));
+                                    Err(IO)
+                                }
                             },
                         )],
                     )],

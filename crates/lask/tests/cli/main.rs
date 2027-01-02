@@ -26,6 +26,7 @@ mod invocation;
 mod kit;
 mod log_export;
 mod logs;
+mod lsp_protocol;
 mod modules;
 mod namespaces;
 mod progress;

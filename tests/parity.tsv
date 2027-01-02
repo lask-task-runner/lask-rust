@@ -3338,6 +3338,199 @@ unit	Language.Lask.Syntax.TokenStream / TokStream positions / gives a syntax err
 unit	Language.Lask.Syntax.TokenStream / renderToken / spells a token so that it lexes back to itself	syntax::tokens::spells_a_token_so_that_it_lexes_back_to_itself
 unit	Language.Lask.Syntax.TokenStream / renderToken / names a token in a syntax error by its spelling	syntax::tokens::names_a_token_in_a_syntax_error_by_its_spelling
 unit	Language.Lask.Syntax.TokenStream / renderToken / names a number in a syntax error as a literal writes it, not as a Double	syntax::tokens::names_a_number_in_a_syntax_error_as_a_literal_writes_it
+unit	Language.LSP.Lask / document formatting (spec 11.11) / replaces the whole document with its formatted text	editor::documents::replaces_the_whole_document_with_its_formatted_text
+unit	Language.LSP.Lask / document formatting (spec 11.11) / changes nothing in a formatted document, or one that does not parse	editor::documents::changes_nothing_in_a_formatted_document_or_one_that_does_not_parse
+unit	Language.LSP.Lask / document diagnostics (spec 14.2) / shows an advisory of a valid document as a warning	editor::documents::shows_an_advisory_of_a_valid_document_as_a_warning
+unit	Language.LSP.Lask / document diagnostics (spec 14.2) / shows an error as an error	editor::documents::shows_an_error_as_an_error
+unit	Language.LSP.Lask / document diagnostics (spec 14.2) / shows nothing for a clean document	editor::documents::shows_nothing_for_a_clean_document
+unit	Language.LSP.Lask / document diagnostics (spec 14.2) / places an error after a wide character, a tab or an emoji in UTF-16 units	editor::documents::places_an_error_after_a_wide_character_a_tab_or_an_emoji_in_utf_16_units
+unit	Language.LSP.Lask / document diagnostics (spec 14.2) / shows every independent error (spec 14.3)	editor::documents::shows_every_independent_error
+unit	Language.LSP.Lask / document diagnostics (spec 14.2) / shows an error in an imported module at the start of the document	editor::documents::shows_an_error_in_an_imported_module_at_the_start_of_the_document
+unit	Language.LSP.Lask / quick fixes (spec 14.3) / replaces a misspelt name with each suggestion	editor::documents::replaces_a_misspelt_name_with_each_suggestion
+unit	Language.LSP.Lask / quick fixes (spec 14.3) / offers none where the range holds more than the name	editor::documents::offers_none_where_the_range_holds_more_than_the_name
+unit	Language.LSP.Lask / comments / emits comment tokens for line comments	editor::tokens::comments::are_tokens_as_line_comments
+unit	Language.LSP.Lask / comments / counts a token's start and length in UTF-16 units	editor::tokens::comments::count_the_start_and_length_of_a_token_in_utf_16_units
+unit	Language.LSP.Lask / comments / emits comment tokens for each line of a block comment	editor::tokens::comments::are_tokens_for_each_line_of_a_block
+unit	Language.LSP.Lask / comments / keeps surrounding code tokens intact	editor::tokens::comments::leave_the_code_around_them_as_it_is
+unit	Language.LSP.Lask / string interpolation / highlights the interpolated expression	editor::tokens::interpolation::has_the_tokens_of_its_expression
+unit	Language.LSP.Lask / string interpolation / keeps the string segments around the interpolation	editor::tokens::interpolation::leaves_the_string_around_it
+unit	Language.LSP.Lask / string interpolation / highlights nested expressions recursively	editor::tokens::interpolation::has_the_tokens_of_nested_expressions
+unit	Language.LSP.Lask / command expressions / marks $ as a function token	editor::tokens::commands::mark_their_dollar_as_a_function
+unit	Language.LSP.Lask / command expressions / marks stream selectors as part of the function head	editor::tokens::commands::mark_a_stream_selector_with_it
+unit	Language.LSP.Lask / command expressions / renders the command text as string segments	editor::tokens::commands::show_their_text_as_a_string
+unit	Language.LSP.Lask / command expressions / highlights interpolation inside commands	editor::tokens::commands::have_the_tokens_of_an_interpolation
+unit	Language.LSP.Lask / command expressions / highlights the environment expression in commands	editor::tokens::commands::have_the_tokens_of_their_environment
+unit	Language.LSP.Lask / command expressions / leaves the env brackets out of the command string	editor::tokens::commands::leave_the_brackets_of_the_environment_out_of_the_string
+unit	Language.LSP.Lask / command expressions / closes the env at its own bracket, not at a list inside it	editor::tokens::commands::close_the_environment_at_its_own_bracket_and_not_at_a_list_in_it
+unit	Language.LSP.Lask / command expressions / leaves the braces of a braced command out of the command string	editor::tokens::commands::leave_their_braces_out_of_the_string
+unit	Language.LSP.Lask / command expressions / leaves the braces of a multi-line braced command out of the command string	editor::tokens::commands::leave_the_braces_of_several_lines_out_of_the_string
+unit	Language.LSP.Lask / command words (spec 10.9) / marks a dispatching command word as a reference, not string text	editor::tokens::command_words::are_references_where_they_give_the_environment
+unit	Language.LSP.Lask / command words (spec 10.9) / leaves the rest of the command string as string text	editor::tokens::command_words::leave_the_rest_of_the_command_as_a_string
+unit	Language.LSP.Lask / command words (spec 10.9) / marks nothing when no word carries the environment	editor::tokens::command_words::are_not_marked_where_no_word_gives_the_environment
+unit	Language.LSP.Lask / settings (spec 11.13) / reads inlayHints, and keeps a setting left out	editor::server::reads_inlay_hints_and_keeps_a_setting_left_out
+unit	Language.LSP.Lask / settings (spec 11.13) / rejects a setting of the wrong type	editor::server::rejects_a_setting_of_the_wrong_type
+unit	Language.LSP.Lask / inlay hints (spec 10.9) / shows the environment dispatch derived, in the notation of the source	editor::tokens::inlay::shows_the_environment_that_dispatch_finds_as_the_source_would
+unit	Language.LSP.Lask / inlay hints (spec 10.9) / places the bracket after a stream selector	editor::tokens::inlay::stands_after_a_stream_selector
+unit	Language.LSP.Lask / inlay hints (spec 10.9) / shows nothing where the expression carries an environment	editor::tokens::inlay::is_not_shown_where_the_command_has_an_environment
+unit	Language.LSP.Lask / inlay hints (spec 10.9) / anchors on the $ of a command continued across lines	editor::tokens::inlay::stands_at_the_dollar_of_a_command_of_several_lines
+unit	Language.LSP.Lask / plain tokens / still maps keywords, types, numbers	editor::tokens::keywords_types_and_numbers_have_their_kinds
+unit	Language.LSP.Lask / visibility markers / marks `internal` on a declaration as a keyword	editor::tokens::visibility::internal_is_a_keyword
+unit	Language.LSP.Lask / visibility markers / marks `export` on a declaration as a keyword	editor::tokens::visibility::export_is_a_keyword
+unit	Language.LSP.Lask / visibility markers / marks `export ... from` as a keyword	editor::tokens::visibility::export_from_is_a_keyword
+unit	Language.LSP.Lask / visibility markers / marks a marker after another declaration	editor::tokens::visibility::a_marker_after_another_declaration_is_a_keyword
+unit	Language.LSP.Lask / the contextual keyword `on` / marks `on` in a command declaration as a keyword	editor::tokens::on::is_a_keyword_in_a_command_declaration
+unit	Language.LSP.Lask / the contextual keyword `on` / marks it after several words and in the export form	editor::tokens::on::is_one_after_several_words_and_in_an_exported_declaration
+unit	Language.LSP.Lask / the contextual keyword `on` / leaves `on` an identifier elsewhere	editor::tokens::on::is_an_identifier_elsewhere
+unit	Language.LSP.Lask / the contextual keyword `on` / marks `command` in an import as a keyword	editor::tokens::on::leaves_command_a_keyword_in_an_import
+unit	Language.LSP.Lask / the contextual keyword `within` / marks a module constraint and a function's as keywords	editor::tokens::within::is_a_keyword_for_a_module_and_for_a_function
+unit	Language.LSP.Lask / the contextual keyword `within` / marks `within` before a name, and `access` before the name it declares	editor::tokens::within::is_one_before_a_name_as_access_is_before_the_name_it_declares
+unit	Language.LSP.Lask / the contextual keyword `within` / leaves `within` an identifier elsewhere	editor::tokens::within::is_an_identifier_elsewhere
+unit	Language.LSP.Lask / the contextual keyword `where` / marks `where` after the type of an alias and of an annotation	editor::tokens::refinement::is_a_keyword_after_the_type_of_an_alias_and_of_an_annotation
+unit	Language.LSP.Lask / the contextual keyword `where` / marks `where` after a type with arguments	editor::tokens::refinement::is_one_after_a_type_with_arguments
+unit	Language.LSP.Lask / the contextual keyword `where` / leaves `where` an identifier elsewhere	editor::tokens::refinement::is_an_identifier_elsewhere
+unit	Language.LSP.Lask / the contextual keyword `where` / marks the !! of an assumed refinement with its `where`	editor::tokens::refinement::takes_the_marks_of_an_assumed_one_with_it
+unit	Language.LSP.Lask / the contextual keyword `where` / marks a `where` that begins the line after a type	editor::tokens::refinement::is_a_keyword_at_the_start_of_the_line_after_a_type
+unit	Language.LSP.Lask / the contextual keyword `where` / leaves a value named `where` on the line after a type an identifier	editor::tokens::refinement::is_an_identifier_where_the_line_after_a_type_declares_it
+unit	Language.LSP.Lask / command schemas (spec ch. 5) / offers the subcommands after the command word	editor::completion::schemas::offer_the_subcommands_after_the_command_word
+unit	Language.LSP.Lask / command schemas (spec ch. 5) / offers the options of the subcommand reached	editor::completion::schemas::offer_the_options_of_the_subcommand_reached
+unit	Language.LSP.Lask / command schemas (spec ch. 5) / offers the values of an option awaiting one	editor::completion::schemas::offer_the_values_of_an_option_that_awaits_one
+unit	Language.LSP.Lask / command schemas (spec ch. 5) / replaces the word being written	editor::completion::schemas::replace_the_word_being_written
+unit	Language.LSP.Lask / command schemas (spec ch. 5) / offers the subcommands when a space is typed after the command word	editor::completion::schemas::offer_the_subcommands_when_a_space_is_typed_after_the_command_word
+unit	Language.LSP.Lask / command schemas (spec ch. 5) / offers nothing when a space is typed outside a command string	editor::completion::schemas::offer_nothing_when_a_space_is_typed_outside_a_command
+unit	Language.LSP.Lask / command schemas (spec ch. 5) / leaves an explicit environment to the language's completion	editor::completion::schemas::leave_an_explicit_environment_to_the_language
+unit	Language.LSP.Lask / command schemas (spec ch. 5) / describes an option, a subcommand and the command on hover	editor::completion::schemas::describe_an_option_a_subcommand_and_the_command_on_hover
+unit	Language.LSP.Lask / command schemas (spec ch. 5) / marks `schema` in a command declaration as a keyword	editor::tokens::schema_is_a_keyword_in_a_command_declaration
+unit	Language.LSP.Lask / hover / reads a position after an emoji in UTF-16 units	editor::hover::reads_a_position_after_an_emoji_in_utf_16_units
+unit	Language.LSP.Lask / hover / shows the type of a referenced function	editor::hover::shows_the_type_of_a_function_where_it_is_used
+unit	Language.LSP.Lask / hover / shows the comment block above the declaration	editor::hover::shows_the_comments_above_the_declaration
+unit	Language.LSP.Lask / hover / shows type and docs on the declaration name itself	editor::hover::shows_both_on_the_name_of_the_declaration
+unit	Language.LSP.Lask / hover / shows the type of local parameter references	editor::hover::shows_the_type_of_a_parameter
+unit	Language.LSP.Lask / hover / of a refined type (spec 4.7) / shows the predicate of a parameter, as written	editor::hover::shows_the_predicate_of_a_parameter_as_written
+unit	Language.LSP.Lask / hover / of a refined type (spec 4.7) / shows the alias of a parameter, and its predicate	editor::hover::shows_the_alias_of_a_parameter_and_its_predicate
+unit	Language.LSP.Lask / hover / of a refined type (spec 4.7) / shows the predicate of a refined value	editor::hover::shows_the_predicate_of_a_refined_value
+unit	Language.LSP.Lask / hover / of a refined type (spec 4.7) / shows the predicate on the declaration name	editor::hover::shows_the_predicate_on_the_name_of_the_declaration
+unit	Language.LSP.Lask / hover / of a refined type (spec 4.7) / shows an assumed predicate with where!!	editor::hover::shows_an_assumed_predicate_with_its_marks
+unit	Language.LSP.Lask / hover / of a refined type (spec 4.7) / shows the predicates of an alias of an alias held differently in order	editor::hover::shows_the_predicates_of_an_alias_of_an_alias_in_order
+unit	Language.LSP.Lask / hover / shows the documentation of a builtin	editor::hover::shows_the_documentation_of_a_built_in
+unit	Language.LSP.Lask / hover / shows the bound of a builtin's type parameter (spec 4.2)	editor::hover::shows_the_bound_of_a_type_parameter_of_a_built_in
+unit	Language.LSP.Lask / hover / shows the bounds of a declaration's type parameters	editor::hover::shows_the_bounds_of_the_type_parameters_of_a_declaration
+unit	Language.LSP.Lask / hover / does not take a local shadowing a builtin for the builtin	editor::hover::does_not_take_a_local_binding_for_the_built_in_it_shadows
+unit	Language.LSP.Lask / hover / a word sharing a top-level declaration's name / shows the field's type on a field access	editor::hover::shows_the_type_of_a_field_that_has_the_name_of_a_declaration
+unit	Language.LSP.Lask / hover / a word sharing a top-level declaration's name / is not the declaration on an object literal key	editor::hover::does_not_take_the_key_of_a_record_for_a_declaration
+unit	Language.LSP.Lask / hover / a word sharing a top-level declaration's name / still shows the declaration after `export`	editor::hover::shows_a_declaration_after_its_marker
+unit	Language.LSP.Lask / hover / returns nothing on blank positions	editor::hover::shows_nothing_on_a_blank
+unit	Language.LSP.Lask / hover / shows types of imported symbols with their docs	editor::hover::shows_the_type_and_the_comments_of_an_imported_name
+unit	Language.LSP.Lask / document paths / strips the file:// scheme from document URIs	editor::server::takes_the_scheme_from_the_uri_of_a_document
+unit	Language.LSP.Lask / document paths / resolves imports relative to the document's directory	editor::server::resolves_imports_from_the_directory_of_the_document
+unit	Language.LSP.Lask / completion / offers the parameters of the enclosing function	editor::completion::names::offers_the_parameters_of_the_function_around
+unit	Language.LSP.Lask / completion / does not offer parameters of other declarations	editor::completion::names::does_not_offer_the_parameters_of_others
+unit	Language.LSP.Lask / completion / offers do-block bindings made before the cursor	editor::completion::names::offers_the_bindings_of_a_block_made_before
+unit	Language.LSP.Lask / completion / offers builtins with their type as detail	editor::completion::names::offers_built_ins_with_their_type
+unit	Language.LSP.Lask / completion / leaves narrowing to the client	editor::completion::names::leaves_narrowing_to_the_editor
+unit	Language.LSP.Lask / completion / offers reserved words	editor::completion::names::offers_reserved_words
+unit	Language.LSP.Lask / completion / offers the visibility markers	editor::completion::names::offers_the_markers_of_visibility
+unit	Language.LSP.Lask / completion / ranks module top-level names above builtins and reserved words	editor::completion::names::ranks_the_names_of_the_module_above_built_ins_and_reserved_words
+unit	Language.LSP.Lask / completion / offers keyword parameters of the call being written	editor::completion::names::offers_the_keyword_parameters_of_the_call_being_written
+unit	Language.LSP.Lask / completion / offers the public members of a namespace after a dot	editor::completion::names::offers_the_public_members_of_a_namespace_after_a_dot
+unit	Language.LSP.Lask / completion / offers keyword parameters of a re-exported function called through a namespace	editor::completion::names::offers_the_keyword_parameters_of_a_function_re_exported_by_a_namespace
+unit	Language.LSP.Lask / completion / still offers builtins and reserved words when the buffer does not parse	editor::completion::names::offers_built_ins_and_reserved_words_in_what_does_not_parse
+unit	Language.LSP.Lask / completion resilience / offers top-level names while a new declaration is being named	editor::completion::resilience::offers_the_names_while_a_new_declaration_is_named
+unit	Language.LSP.Lask / completion resilience / offers top-level names when another declaration is broken	editor::completion::resilience::offers_the_names_while_another_declaration_is_broken
+unit	Language.LSP.Lask / completion resilience / offers top-level names inside an unclosed block	editor::completion::resilience::offers_the_names_in_an_unclosed_block
+unit	Language.LSP.Lask / completion resilience / offers names bound by an import when the buffer does not parse	editor::completion::resilience::offers_what_an_import_binds_in_what_does_not_parse
+unit	Language.LSP.Lask / completion resilience / offers names bound by an export-from when the buffer does not parse	editor::completion::resilience::offers_what_a_re_export_binds_in_what_does_not_parse
+unit	Language.LSP.Lask / completion resilience / offers names declared with a visibility marker when the buffer does not parse	editor::completion::resilience::offers_names_with_a_marker_in_what_does_not_parse
+unit	Language.LSP.Lask / completion resilience / never offers the healing placeholder	editor::completion::resilience::never_offers_what_stands_for_the_word_being_written
+unit	Language.LSP.Lask / completion after a dot / offers the fields of a record	editor::completion::members::are_the_fields_of_a_record
+unit	Language.LSP.Lask / completion after a dot / offers the fields of a command result	editor::completion::members::are_the_fields_of_the_result_of_a_command
+unit	Language.LSP.Lask / completion after a dot / offers nothing for a receiver it cannot resolve	editor::completion::members::are_none_where_what_is_before_the_dot_is_unknown
+unit	Language.LSP.Lask / completion after a dot / offers nothing for a chained receiver	editor::completion::members::are_none_after_a_chain_of_dots
+unit	Language.LSP.Lask / completion by position / offers types, and no values, in a type annotation	editor::completion::by_position::offers_types_and_no_values_in_an_annotation
+unit	Language.LSP.Lask / completion by position / offers types in a return type, a type argument and a union	editor::completion::by_position::offers_types_in_a_result_an_argument_and_a_union
+unit	Language.LSP.Lask / completion by position / offers the type parameters of the declaration being written	editor::completion::by_position::offers_the_type_parameters_of_the_declaration
+unit	Language.LSP.Lask / completion by position / offers values after the colon of a record literal	editor::completion::by_position::offers_values_after_the_colon_of_a_record
+unit	Language.LSP.Lask / completion by position / offers values after the colon of a for loop	editor::completion::by_position::offers_values_after_the_colon_of_a_loop
+unit	Language.LSP.Lask / completion by position / offers a namespace's types, and no values, after a dot in a type	editor::completion::by_position::offers_the_types_of_a_namespace_after_a_dot_in_a_type
+unit	Language.LSP.Lask / completion by position / offers types and else at the head of an arm of a case on a value	editor::completion::by_position::offers_types_and_else_at_the_head_of_an_arm_on_a_value
+unit	Language.LSP.Lask / completion by position / offers values in the guards of a case without a value	editor::completion::by_position::offers_values_in_the_guards_of_a_case_without_a_value
+unit	Language.LSP.Lask / completion by position / offers the access constraints after within	editor::completion::by_position::offers_the_access_constraints_after_within
+unit	Language.LSP.Lask / completion by position / offers the namespaces that hold access constraints after within	editor::completion::by_position::offers_the_namespaces_that_hold_constraints_after_within
+unit	Language.LSP.Lask / completion by position / offers a namespace's access constraints, and nothing else, after a dot in within	editor::completion::by_position::offers_the_constraints_of_a_namespace_after_a_dot_in_within
+unit	Language.LSP.Lask / completion by position / offers no access constraint as a type	editor::completion::by_position::offers_no_access_constraint_as_a_type
+unit	Language.LSP.Lask / completion by position / offers the fields of an access constraint not yet written	editor::completion::by_position::offers_the_fields_of_a_constraint_not_yet_written
+unit	Language.LSP.Lask / completion by position / offers the run options of an environment, written as fields	editor::completion::by_position::offers_the_run_options_of_an_environment_as_fields
+unit	Language.LSP.Lask / completion by position / offers the image options of an environment head, written as arguments	editor::completion::by_position::offers_the_options_of_an_image_as_arguments
+unit	Language.LSP.Lask / completion by position / offers the run options as the keyword parameters of runnable	editor::completion::by_position::offers_the_run_options_as_the_keywords_of_runnable
+unit	Language.LSP.Lask / completion by position / leaves out a keyword parameter the call already binds	editor::completion::by_position::leaves_out_a_keyword_that_the_call_binds
+unit	Language.LSP.Lask / completion by position / offers the contextual keywords	editor::completion::by_position::offers_the_contextual_keywords
+unit	Language.LSP.Lask / go to definition / goes to a declaration through a namespace, in another module	editor::navigation::definition::goes_to_a_declaration_of_another_module_through_a_namespace
+unit	Language.LSP.Lask / go to definition / follows a namespace re-exported by another module	editor::navigation::definition::follows_a_namespace_that_another_module_re_exports
+unit	Language.LSP.Lask / go to definition / goes to the module a namespace or an import path names	editor::navigation::definition::goes_to_the_module_of_a_namespace_or_of_the_path_of_an_import
+unit	Language.LSP.Lask / go to definition / goes to a declaration of this module	editor::navigation::definition::goes_to_a_declaration_of_this_module
+unit	Language.LSP.Lask / go to definition / goes to a name written in the environment of a command	editor::navigation::definition::goes_to_a_name_in_the_environment_of_a_command
+unit	Language.LSP.Lask / go to definition / goes to the command declaration of a command word, through the modules that import it	editor::navigation::definition::goes_to_the_declaration_of_a_command_word_through_the_imports_of_it
+unit	Language.LSP.Lask / go to definition / goes to the local binding a name stands for, not to a declaration it shadows	editor::navigation::definition::goes_to_a_local_binding_and_not_to_the_declaration_it_shadows
+unit	Language.LSP.Lask / go to definition / goes to the parameters of an instance method and the bindings of a do block	editor::navigation::definition::goes_to_the_parameters_of_a_method_and_the_bindings_of_a_block
+unit	Language.LSP.Lask / go to definition / answers nothing, without failing, in a document that does not load	editor::navigation::definition::answers_nothing_in_a_document_that_does_not_load
+unit	Language.LSP.Lask / find references / finds every reference in every module, under a name an import gives it too	editor::navigation::find_references::finds_them_in_every_module_also_under_the_name_of_an_import
+unit	Language.LSP.Lask / find references / leaves the declaration out when asked to	editor::navigation::find_references::leaves_the_declaration_out_when_asked_to
+unit	Language.LSP.Lask / find references / finds the references of a type through a namespace	editor::navigation::find_references::finds_those_of_a_type_through_a_namespace
+unit	Language.LSP.Lask / find references / finds a local binding in its scope only, and no key or field of the same name	editor::navigation::find_references::finds_a_local_binding_in_its_scope_and_no_key_of_its_name
+unit	Language.LSP.Lask / rename / renames a declaration in every module of the project that writes it	editor::navigation::renaming::changes_a_declaration_in_every_module_that_writes_it
+unit	Language.LSP.Lask / rename / renames a local binding within its scope	editor::navigation::renaming::changes_a_local_binding_in_its_scope
+unit	Language.LSP.Lask / rename / refuses a name the module already has (E-NAME-DUPLICATE)	editor::navigation::renaming::refuses_a_name_that_the_module_has
+unit	Language.LSP.Lask / rename / refuses a name a local binding would take	editor::navigation::renaming::refuses_a_name_that_a_local_binding_would_take
+unit	Language.LSP.Lask / rename / refuses a keyword, a name of the other case and a keyword parameter	editor::navigation::renaming::refuses_a_keyword_a_name_of_the_other_case_and_a_keyword_parameter
+unit	Language.LSP.Lask / rename / refuses a declaration of a dependency, which is read-only	editor::navigation::renaming::refuses_a_declaration_of_a_dependency
+unit	Language.LSP.Lask / rename / prepares a rename with the name under the cursor	editor::navigation::renaming::prepares_with_the_name_under_the_cursor
+unit	Language.LSP.Lask / document symbols / outlines the top-level declarations, with the members of a class and an instance	editor::navigation::outlines_the_declarations_with_the_members_of_a_class_and_an_instance
+unit	Language.LSP.Lask / signature help / shows the parameters of the callee in a call being written	editor::navigation::signatures::show_the_parameters_in_a_call_being_written
+unit	Language.LSP.Lask / signature help / marks the keyword parameter a keyword argument binds	editor::navigation::signatures::mark_the_parameter_that_a_keyword_argument_binds
+unit	Language.LSP.Lask / signature help / marks the first keyword parameter not yet bound past the positional ones	editor::navigation::signatures::mark_the_first_keyword_not_yet_bound_past_the_positional_ones
+unit	Language.LSP.Lask / signature help / shows a builtin's argument types	editor::navigation::signatures::show_the_types_of_the_arguments_of_a_built_in
+unit	Language.LSP.Lask / signature help / shows nothing outside a call	editor::navigation::signatures::show_nothing_outside_a_call
+unit	Language.LSP.Lask / navigation invariants / hold at every position and truncation of a valid module	editor::corpora::a_valid_module::answers_everywhere
+unit	Language.LSP.Lask / navigation invariants / hold at every position and truncation of a do block	editor::corpora::a_do_block::answers_everywhere
+unit	Language.LSP.Lask / navigation invariants / hold at every position and truncation of a module with a syntax error	editor::corpora::a_module_with_a_syntax_error::answers_everywhere
+unit	Language.LSP.Lask / navigation invariants / hold at every position and truncation of an unclosed block	editor::corpora::an_unclosed_block::answers_everywhere
+unit	Language.LSP.Lask / navigation invariants / hold at every position and truncation of CRLF line endings	editor::corpora::crlf_line_endings::answers_everywhere
+unit	Language.LSP.Lask / navigation invariants / hold at every position and truncation of Japanese comments and strings	editor::corpora::japanese_comments_and_strings::answers_everywhere
+unit	Language.LSP.Lask / navigation invariants / hold at every position and truncation of an unresolved import	editor::corpora::an_unresolved_import::answers_everywhere
+unit	Language.LSP.Lask / completion edge cases / offers builtins in an empty document	editor::completion::edges::offers_built_ins_in_an_empty_document
+unit	Language.LSP.Lask / completion edge cases / handles a column past the end of the line	editor::completion::edges::takes_a_column_past_the_end_of_the_line
+unit	Language.LSP.Lask / completion edge cases / handles CRLF line endings	editor::completion::edges::takes_windows_line_endings
+unit	Language.LSP.Lask / completion edge cases / offers locals inside a command interpolation	editor::completion::edges::offers_local_bindings_in_the_hole_of_a_command
+unit	Language.LSP.Lask / completion invariants / hold at every position of a valid module	editor::corpora::a_valid_module::offers_in_order_everywhere
+unit	Language.LSP.Lask / completion invariants / hold at every position of a do block	editor::corpora::a_do_block::offers_in_order_everywhere
+unit	Language.LSP.Lask / completion invariants / hold at every position of a module with a syntax error	editor::corpora::a_module_with_a_syntax_error::offers_in_order_everywhere
+unit	Language.LSP.Lask / completion invariants / hold at every position of an unclosed block	editor::corpora::an_unclosed_block::offers_in_order_everywhere
+unit	Language.LSP.Lask / completion invariants / hold at every position of CRLF line endings	editor::corpora::crlf_line_endings::offers_in_order_everywhere
+unit	Language.LSP.Lask / completion invariants / hold at every position of Japanese comments and strings	editor::corpora::japanese_comments_and_strings::offers_in_order_everywhere
+unit	Language.LSP.Lask / completion invariants / hold at every position of an unresolved import	editor::corpora::an_unresolved_import::offers_in_order_everywhere
+unit	Language.LSP.Lask / completion while typing / offers every top-level name of a valid module from a fresh line	editor::corpora::a_valid_module::offers_its_names_while_typing
+unit	Language.LSP.Lask / completion while typing / answers independently of the typed prefix in a valid module	editor::corpora::a_valid_module::offers_the_same_while_typing
+unit	Language.LSP.Lask / completion while typing / survives every truncation of a valid module	editor::corpora::a_valid_module::completes_every_beginning
+unit	Language.LSP.Lask / completion while typing / offers every top-level name of a do block from a fresh line	editor::corpora::a_do_block::offers_its_names_while_typing
+unit	Language.LSP.Lask / completion while typing / answers independently of the typed prefix in a do block	editor::corpora::a_do_block::offers_the_same_while_typing
+unit	Language.LSP.Lask / completion while typing / survives every truncation of a do block	editor::corpora::a_do_block::completes_every_beginning
+unit	Language.LSP.Lask / completion while typing / offers every top-level name of a module with a syntax error from a fresh line	editor::corpora::a_module_with_a_syntax_error::offers_its_names_while_typing
+unit	Language.LSP.Lask / completion while typing / answers independently of the typed prefix in a module with a syntax error	editor::corpora::a_module_with_a_syntax_error::offers_the_same_while_typing
+unit	Language.LSP.Lask / completion while typing / survives every truncation of a module with a syntax error	editor::corpora::a_module_with_a_syntax_error::completes_every_beginning
+unit	Language.LSP.Lask / completion while typing / offers every top-level name of an unclosed block from a fresh line	editor::corpora::an_unclosed_block::offers_its_names_while_typing
+unit	Language.LSP.Lask / completion while typing / answers independently of the typed prefix in an unclosed block	editor::corpora::an_unclosed_block::offers_the_same_while_typing
+unit	Language.LSP.Lask / completion while typing / survives every truncation of an unclosed block	editor::corpora::an_unclosed_block::completes_every_beginning
+unit	Language.LSP.Lask / completion while typing / offers every top-level name of CRLF line endings from a fresh line	editor::corpora::crlf_line_endings::offers_its_names_while_typing
+unit	Language.LSP.Lask / completion while typing / answers independently of the typed prefix in CRLF line endings	editor::corpora::crlf_line_endings::offers_the_same_while_typing
+unit	Language.LSP.Lask / completion while typing / survives every truncation of CRLF line endings	editor::corpora::crlf_line_endings::completes_every_beginning
+unit	Language.LSP.Lask / completion while typing / offers every top-level name of Japanese comments and strings from a fresh line	editor::corpora::japanese_comments_and_strings::offers_its_names_while_typing
+unit	Language.LSP.Lask / completion while typing / answers independently of the typed prefix in Japanese comments and strings	editor::corpora::japanese_comments_and_strings::offers_the_same_while_typing
+unit	Language.LSP.Lask / completion while typing / survives every truncation of Japanese comments and strings	editor::corpora::japanese_comments_and_strings::completes_every_beginning
+unit	Language.LSP.Lask / completion while typing / offers every top-level name of an unresolved import from a fresh line	editor::corpora::an_unresolved_import::offers_its_names_while_typing
+unit	Language.LSP.Lask / completion while typing / answers independently of the typed prefix in an unresolved import	editor::corpora::an_unresolved_import::offers_the_same_while_typing
+unit	Language.LSP.Lask / completion while typing / survives every truncation of an unresolved import	editor::corpora::an_unresolved_import::completes_every_beginning
+unit	Language.LSP.Lask / completion on the repository's own sources / offers "doctest" while typing in tasks/test.lask	editor::corpora::offers_the_names_of_the_tasks_of_a_project
+unit	Language.LSP.Lask / completion on the repository's own sources / offers "cowsay_hello" while typing in example/01-projects/01-hello-world/main.lask	editor::corpora::offers_the_names_of_an_example
+unit	Language.LSP.Lask / completion on the repository's own sources / offers "status" while typing in example/02-language/09-dependencies/main.lask	editor::corpora::offers_the_names_of_a_module_whose_dependency_is_missing
 e2e	Cli.Arguments / hostile arguments (spec 11.2, 14.3) / refuses JSON that has a key twice, decoded as json or auto	cli::arguments::hostile_arguments::refuses_json_that_has_a_key_twice_decoded_as_json_or_auto
 e2e	Cli.Arguments / hostile arguments (spec 11.2, 14.3) / writes no control character of an argument to the terminal	cli::arguments::hostile_arguments::writes_no_control_character_of_an_argument_to_the_terminal
 e2e	Cli.Arguments / hostile arguments (spec 11.2, 14.3) / ends on a module without an end	cli::arguments::hostile_arguments::ends_on_a_module_without_an_end
@@ -3704,6 +3897,23 @@ e2e	Cli.Logs / run summary (spec 12.9) / writes no summary without the option	cl
 e2e	Cli.Logs / run summary (spec 12.9) / writes it after the failure, and keeps the exit code	cli::logs::run_summary::writes_it_after_the_failure_and_keeps_the_exit_code
 e2e	Cli.Logs / run summary (spec 12.9) / is one JSON line with a summary field under --log-format json	cli::logs::run_summary::is_one_json_line_with_a_summary_field_under_log_format_json
 e2e	Cli.Logs / run summary (spec 12.9) / summarizes a declared command run by cmd	cli::logs::run_summary::summarizes_a_declared_command_run_by_cmd
+e2e	Cli.LspProtocol / the language server over its protocol / announces what it provides	cli::lsp_protocol::announces_what_it_provides
+e2e	Cli.LspProtocol / the language server over its protocol / publishes the errors of a document it opens, with their code	cli::lsp_protocol::publishes_the_errors_of_a_document_with_their_code
+e2e	Cli.LspProtocol / the language server over its protocol / keeps the document in step with incremental edits	cli::lsp_protocol::keeps_the_document_in_step_with_edits
+e2e	Cli.LspProtocol / the language server over its protocol / counts positions in UTF-16 code units, both ways	cli::lsp_protocol::counts_positions_in_utf_16_units_both_ways
+e2e	Cli.LspProtocol / the language server over its protocol / formats a document, and edits nothing in one already formatted	cli::lsp_protocol::formats_a_document_and_edits_nothing_in_a_formatted_one
+e2e	Cli.LspProtocol / the language server over its protocol / answers go to definition with where the name is declared	cli::lsp_protocol::answers_go_to_definition_with_where_the_name_is_declared
+e2e	Cli.LspProtocol / the language server over its protocol / renames a name in the document, and refuses a keyword	cli::lsp_protocol::renames_a_name_and_refuses_a_keyword
+e2e	Cli.LspProtocol / the language server over its protocol / shows inlay hints, and none once the editor turns them off	cli::lsp_protocol::shows_inlay_hints_and_none_once_the_editor_turns_them_off
+e2e	Cli.LspProtocol / the language server over its protocol / answers hover with the type of what is under the cursor	cli::lsp_protocol::answers_hover_with_the_type_of_what_is_under_the_cursor
+e2e	Cli.LspProtocol / the language server over its protocol / completes the names in scope and the built-ins	cli::lsp_protocol::completes_the_names_in_scope
+e2e	Cli.LspProtocol / the language server over its protocol / offers the correction of a misspelt name as a quick fix	cli::lsp_protocol::offers_the_correction_of_a_misspelt_name_as_a_quick_fix
+e2e	Cli.LspProtocol / the language server over its protocol / answers semantic tokens for a document	cli::lsp_protocol::answers_semantic_tokens
+e2e	Cli.LspProtocol / the language server over its protocol / answers for a document it was not given, without failing	cli::lsp_protocol::answers_for_a_document_it_was_not_given
+e2e	Cli.LspProtocol / the language server over its protocol / answers a method it does not know with MethodNotFound, and goes on	cli::lsp_protocol::answers_a_method_it_does_not_know_and_goes_on
+e2e	Cli.LspProtocol / the language server over its protocol / exits 0 after shutdown and exit	cli::lsp_protocol::exits_with_0_after_a_shutdown
+e2e	Cli.LspProtocol / the language server over its protocol / exits 1 on exit without shutdown	cli::lsp_protocol::exits_with_1_without_a_shutdown
+e2e	Cli.LspProtocol / the language server over its protocol / ends when the editor closes its input	cli::lsp_protocol::ends_when_the_editor_closes_its_input
 e2e	Cli.Modules / modules (spec 5) / imports across files	cli::modules::files::imports_across_files
 e2e	Cli.Modules / external dependencies (spec 5, 11.5) / adds, resolves, syncs and verifies a single-file url dependency	cli::modules::external_dependencies::adds_resolves_syncs_and_verifies_a_single_file_url_dependency
 e2e	Cli.Modules / external dependencies (spec 5, 11.5) / adds and imports a git tree dependency through its entry module	cli::modules::external_dependencies::adds_and_imports_a_git_tree_dependency_through_its_entry_module

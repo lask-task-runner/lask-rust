@@ -23,6 +23,7 @@ same() {
 same test/unit/corpus tests/fixtures/corpus
 same test/e2e/golden tests/fixtures/golden
 same main.lask tests/fixtures/project/main.lask
+same tasks/test.lask tests/fixtures/project/tasks/test.lask
 same doc/spec.md doc/spec.md
 
 pinned=$(git -C "$reference" rev-parse "HEAD:example")

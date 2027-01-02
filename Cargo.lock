@@ -534,6 +534,12 @@ dependencies = [
 [[package]]
 name = "lask-lsp"
 version = "0.26.0"
+dependencies = [
+ "lask-check",
+ "lask-compile",
+ "lask-syntax",
+ "lask-testing",
+]
 
 [[package]]
 name = "lask-runtime"

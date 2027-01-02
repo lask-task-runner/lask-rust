@@ -10,3 +10,9 @@ repository.workspace = true
 workspace = true
 
 [dependencies]
+lask-check.workspace = true
+lask-compile.workspace = true
+lask-syntax.workspace = true
+
+[dev-dependencies]
+lask-testing.workspace = true
