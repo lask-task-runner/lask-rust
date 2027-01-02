@@ -24,6 +24,7 @@ fi
 awk -F '\t' '
   # The log: which target runs, and how each of its tests ended.
   FNR == NR {
+    gsub(/\033\[[0-9;]*m/, "")
     if (match($0, /^ +Running .*\(.*\)$/)) {
       target = $0
       sub(/\)$/, "", target)

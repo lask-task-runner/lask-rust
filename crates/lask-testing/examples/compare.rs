@@ -63,8 +63,11 @@ const SAY_HOW_CALLED: &[&str] = &[
     "psql",
 ];
 
-/// How long a command line may take.
-const PATIENCE: Duration = Duration::from_secs(120);
+/// How long a command line may take. What serves until it is told to stop
+/// is equal in that it does not end.
+const PATIENCE: Duration = Duration::from_secs(30);
+
+const NO_END: &str = "no end";
 
 struct Project {
     name: String,
@@ -132,8 +135,8 @@ fn main() {
     );
     println!(
         "{} modules accepted by both, {} refused by both, {} functions evaluated, {} calls of the \
-         engine",
-        found.accepted, found.refused, found.functions, found.calls
+         engine, {} command lines without an end",
+        found.accepted, found.refused, found.functions, found.calls, found.endless
     );
     let file = |name: &str, lines: &[String]| {
         let path = work.join(name);
@@ -155,6 +158,7 @@ struct Found {
     refused: usize,
     functions: usize,
     calls: usize,
+    endless: usize,
     differences: Vec<String>,
     wording: Vec<String>,
     varying: Vec<String>,
@@ -167,6 +171,7 @@ impl Found {
         self.refused += other.refused;
         self.functions += other.functions;
         self.calls += other.calls;
+        self.endless += other.endless;
         self.differences.extend(other.differences);
         self.wording.extend(other.wording);
         self.varying.extend(other.varying);
@@ -384,6 +389,10 @@ impl Runner<'_> {
         }
         if project.module == "main.lask" {
             self.locks();
+        } else if self.has("lask.json") {
+            // What the module imports has to be there.
+            self.prepare();
+            self.run(0, &strings(&["sync", "--frozen"]));
         }
         let module = &*project.module;
         // Before the options: a `--help` ends what is read.
@@ -417,19 +426,35 @@ impl Runner<'_> {
         let _ = fs::remove_dir_all(self.place);
     }
 
+    /// Whether the modules of the project start tasks that run at once.
+    fn is_concurrent(&self) -> bool {
+        match &self.project.source {
+            Source::Module(source) => source.contains("async"),
+            Source::Directory(_) => {
+                let mut files = BTreeMap::new();
+                files_in(&self.place.join("project"), "", &mut files);
+                let mut modules = files.iter().filter(|(path, _)| path.ends_with(".lask"));
+                modules.any(|(_, source)| source.contains("async"))
+            }
+        }
+    }
+
+    fn has(&self, name: &str) -> bool {
+        match &self.project.source {
+            Source::Directory(dir) => dir.join(name).exists(),
+            Source::Module(_) => false,
+        }
+    }
+
     /// The lock file, which the two write alike, and each accepts that of
     /// the other. One of the project, which the reference wrote, is accepted
     /// as well.
     fn locks(&mut self) {
-        let has = |name: &str| match &self.project.source {
-            Source::Directory(dir) => dir.join(name).exists(),
-            Source::Module(_) => false,
-        };
-        if has("lask.json") {
+        if self.has("lask.json") {
             self.both(&strings(&["deps", "list", "--output", "json"]));
             self.both(&strings(&["deps", "graph", "--output", "json"]));
         }
-        if has("lask.lock.json") {
+        if self.has("lask.lock.json") {
             self.both(&strings(&[
                 "sync",
                 "--frozen",
@@ -519,18 +544,21 @@ impl Runner<'_> {
         self.prepare();
         let this = self.run(1, line);
         self.found.calls += reference.calls.lines().count();
+        self.found.endless += usize::from(reference.exit == NO_END && this.exit == NO_END);
         let name = || format!("{}: lask {}", self.project.name, line.join(" "));
         if !reference.is_as(&this) {
             // What the reference itself does in several ways, as tasks that
-            // run at once, may be done in any of them.
+            // run at once or what is made at random, this may do as well.
             let mut seen = vec![reference.clone()];
-            for _ in 0..6 {
-                self.prepare();
-                seen.push(self.run(0, line));
+            let is_concurrent = line[0] == "sync" || self.is_concurrent();
+            if !(is_concurrent && in_order(&reference).is_as(&in_order(&this))) {
+                for _ in 0..6 {
+                    self.prepare();
+                    seen.push(self.run(0, line));
+                }
             }
-            let varies = seen.iter().any(|o| !o.is_as(&reference));
             let report = format!("{}\n{}", name(), reference.difference(&this));
-            if seen.iter().any(|o| o.is_as(&this)) || varies && sorted(&seen, &this) {
+            if seen.len() == 1 || is_one_of(&seen, &this, is_concurrent) {
                 self.found.varying.push(report);
             } else {
                 self.found.differences.push(report);
@@ -558,6 +586,10 @@ impl Runner<'_> {
 
     fn run(&self, binary: usize, line: &[String]) -> Outcome {
         let of = |name: &str| self.place.join(name);
+        if line[0] == "sync" {
+            // Each fetches for itself, and not what the other has.
+            let _ = fs::remove_dir_all(of("cache"));
+        }
         // Only what fetches dependencies has the real tools.
         let fetches = ["sync", "deps"].contains(&&*line[0]);
         let path = match fetches {
@@ -599,7 +631,7 @@ impl Runner<'_> {
             if start.elapsed() > PATIENCE {
                 let _ = child.kill();
                 let _ = child.wait();
-                break "no end".into();
+                break NO_END.into();
             }
             thread::sleep(Duration::from_millis(3));
         };
@@ -623,20 +655,46 @@ impl Runner<'_> {
     }
 }
 
-/// Whether an outcome is one that the reference has, but for the order of
-/// its lines, in a command line whose order varies in the reference.
-fn sorted(seen: &[Outcome], this: &Outcome) -> bool {
+/// An outcome with the lines that tasks write at once in one order.
+fn in_order(outcome: &Outcome) -> Outcome {
     let sorted = |text: &str| {
         let mut lines: Vec<&str> = text.lines().collect();
         lines.sort_unstable();
         lines.join("\n")
     };
-    let of = |o: &Outcome| Outcome {
-        events: sorted(&o.events),
-        calls: sorted(&o.calls),
-        ..o.clone()
+    Outcome {
+        events: sorted(&outcome.events),
+        calls: sorted(&outcome.calls),
+        ..outcome.clone()
+    }
+}
+
+/// Whether an outcome is as those of the reference, which may differ from
+/// each other in some words: then those words may be any.
+fn is_one_of(seen: &[Outcome], this: &Outcome, is_concurrent: bool) -> bool {
+    let of = |o: &Outcome| match is_concurrent {
+        true => in_order(o),
+        false => o.clone(),
     };
-    seen.iter().any(|o| of(o).is_as(&of(this)))
+    let (seen, this): (Vec<Outcome>, Outcome) = (seen.iter().map(of).collect(), of(this));
+    if seen.iter().any(|o| o.is_as(&this)) {
+        return true;
+    }
+    let fits = |part: fn(&Outcome) -> &str| {
+        let words = |text: &str| -> Vec<String> {
+            let words = text.split(|c: char| !c.is_alphanumeric());
+            words.map(str::to_string).collect()
+        };
+        let seen: Vec<Vec<String>> = seen.iter().map(|o| words(part(o))).collect();
+        let this = words(part(&this));
+        seen.iter().all(|s| s.len() == this.len())
+            && (0..this.len()).all(|i| {
+                let varies = seen.iter().any(|s| s[i] != seen[0][i]);
+                varies || seen[0][i] == this[i]
+            })
+    };
+    let files = seen.iter().any(|o| o.files == this.files);
+    files && fits(|o| &o.exit) && fits(|o| &o.stdout) && fits(|o| &o.events) && fits(|o| &o.calls)
 }
 
 fn copy(from: &Path, to: &Path) {
@@ -765,8 +823,41 @@ fn plain(json: &mut Json, wording: &mut String) {
             fields.values_mut().for_each(|value| plain(value, wording));
         }
         Json::Array(items) => items.iter_mut().for_each(|item| plain(item, wording)),
+        // Why a text is no JSON, each library says in its own words, which
+        // a program can have as a value. An error is also written as JSON
+        // in a string.
+        Json::String(text) => {
+            const INVALID: &str = "invalid JSON: ";
+            if let Ok(mut inner @ Json::Object(_)) = Json::parse(text) {
+                plain(&mut inner, wording);
+                *text = inner.to_string().into();
+            } else if let Some(at) = text.find(INVALID) {
+                let (before, why) = text.split_at(at + INVALID.len());
+                wording.push_str(&format!("{why}\n"));
+                *text = before.into();
+            } else if let Some(known) = with_known_reason(text) {
+                wording.push_str(&format!("{text}\n"));
+                *text = known.into();
+            }
+        }
         _ => {}
     }
+}
+
+/// An error of the operating system in the words that both have for it.
+/// Haskell says `<why>: <path>: <function>: <kind> (<reason>)`, and Rust
+/// `<why>: <reason> (os error 2)`.
+fn with_known_reason(text: &str) -> Option<String> {
+    if let Some((before, _)) = text.split_once(" (os error ") {
+        return Some(before.into());
+    }
+    let parts: Vec<&str> = text.split(": ").collect();
+    let is_function = |part: &str| part.ends_with("File") && !part.contains([' ', '/']);
+    let [why @ .., _path, function, kind] = &parts[..] else {
+        return None;
+    };
+    let reason = kind.strip_suffix(')')?.split_once(" (")?.1;
+    is_function(function).then(|| [why, &[reason]].concat().join(": "))
 }
 
 /// A text with what is called at random, or after the process, replaced.
