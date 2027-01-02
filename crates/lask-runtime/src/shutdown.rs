@@ -24,6 +24,8 @@ enum Answer {
     /// The computation is told to stop, and the next one stops lask.
     Abandon(Arc<Signals>, Arc<Processes>),
     Exit(Arc<Processes>),
+    /// The computation is told, and lask says and does nothing more.
+    Tell(Arc<Signals>),
     /// SIGTERM is passed on to this process. SIGINT, the terminal has sent
     /// it as well.
     Forward(Pid),
@@ -54,6 +56,11 @@ impl Drop for Answering {
 /// processes of the run.
 pub fn abandoning(signals: &Arc<Signals>, processes: &Arc<Processes>) -> Answering {
     Answering::with(Answer::Abandon(signals.clone(), processes.clone()))
+}
+
+/// Has each signal abandon a computation, which answers it itself.
+pub fn telling(signals: &Arc<Signals>) -> Answering {
+    Answering::with(Answer::Tell(signals.clone()))
 }
 
 /// Has SIGTERM go to a process instead, as `cmd` does for the program it
@@ -96,6 +103,7 @@ fn answer(signal: i32) {
             *answer = Answer::Exit(processes);
             signals.send(Abandoned::Interrupted(signal));
         }
+        Answer::Tell(signals) => signals.send(Abandoned::Interrupted(signal)),
         Answer::Exit(processes) => {
             eprintln!("lask: received {name} again: stopping at once");
             processes.kill_all();

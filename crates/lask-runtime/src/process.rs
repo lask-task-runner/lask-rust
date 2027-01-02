@@ -24,7 +24,7 @@ use rustix::process::{Pid, Signal, kill_process};
 pub const GRACE: Duration = Duration::from_secs(3);
 
 /// What is left of a lock whose holder panicked is as good as any.
-pub(crate) fn lock<T>(mutex: &Mutex<T>) -> MutexGuard<'_, T> {
+pub fn lock<T>(mutex: &Mutex<T>) -> MutexGuard<'_, T> {
     mutex.lock().unwrap_or_else(PoisonError::into_inner)
 }
 

@@ -220,7 +220,7 @@ fn written<A: Ord + Clone>(
         }
     }
     for ((_, a), by) in found {
-        let declared = by.iter().find(|r| r.what.starts_with("command "));
+        let declared = by.iter().rfind(|r| r.what.starts_with("command "));
         out.extend(declared.or(by.iter().min()).map(|r| (a, r.clone())));
     }
     out

@@ -391,7 +391,7 @@ impl Reader {
     }
 
     /// Whether the program has any secret to follow.
-    fn marks_secrets(&self) -> bool {
+    pub fn marks_secrets(&self) -> bool {
         let marks = |e: &&Core| matches!(&*e.kind, CoreKind::Var(VarRef::Builtin(n)) if **n == *"mark_secret");
         (self.decls().values()).any(|d| d.core.universe().iter().any(marks))
     }

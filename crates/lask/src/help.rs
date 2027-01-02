@@ -518,7 +518,7 @@ fn public_declarations(common: &Common, partial: &Partial) -> Vec<Described> {
     let lexed = lex_with_comments(&common.module, &source);
     let comments: Arc<[Span]> = lexed.map_or_else(|_| [].into(), |(_, comments)| comments.into());
     let describe = |decl: &Decl| {
-        let name = declared_name(decl).filter(|n| !module.internal.contains(*n))?;
+        let name = declared_name(decl)?;
         Some(Described {
             name: name.clone(),
             module: common.module.clone(),

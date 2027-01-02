@@ -2,7 +2,7 @@
 
 use crate::args::{Command, Kind, Matches, Opt, Positional, Takes, Value};
 use crate::common::Done;
-use crate::{cmd, complete, deps, envs, fmt, otel, repl, run, secrets, sync};
+use crate::{access, cmd, complete, deps, envs, fmt, otel, repl, run, secrets, sync};
 
 /// What a command does with the command line that it was given.
 pub type Action = fn(&Matches) -> Done;
@@ -403,25 +403,25 @@ const ENVS: &[Command<Action>] = &[
         "files",
         "List the host files each environment's commands may reach",
         &[COMMON, FUNCTION, VERBOSE_FILES],
-        envs::files,
+        access::files,
     ),
     action(
         "network",
         "List the networks each environment's commands may reach",
         &[COMMON, FUNCTION],
-        envs::network,
+        access::network,
     ),
     action(
         "access",
         "List the host files and networks each environment's commands may reach",
         &[COMMON, FUNCTION],
-        envs::access,
+        access::access,
     ),
     action(
         "secrets",
         "List the secrets each environment's commands are given, and how",
         &[COMMON, FUNCTION],
-        envs::secrets,
+        access::secrets,
     ),
 ];
 
