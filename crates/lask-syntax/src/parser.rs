@@ -576,6 +576,9 @@ impl<'a> Parser<'a> {
             _ => {
                 self.next_is(&Token::Kw(Keyword::Import));
                 self.next_is(&Token::Kw(Keyword::Type));
+                for word in ["access", "class", "instance"] {
+                    self.expect(word);
+                }
                 self.value_or_function()
             }
         }

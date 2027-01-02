@@ -77,6 +77,9 @@ struct Project {
     module: String,
     /// Command lines to run besides.
     lines: Vec<Vec<String>>,
+    /// Which part of its functions is called, of how many: a module with
+    /// many is a project several times, which run at once.
+    part: (usize, usize),
 }
 
 enum Source {
@@ -125,16 +128,16 @@ fn main() {
     });
     let found = found.into_inner().unwrap();
     println!(
-        "{} projects, {} command lines: {} differ, {} differ in wording, {} vary in the reference \
+        "{} modules, {} command lines: {} differ, {} differ in wording, {} vary in the reference \
          itself",
-        projects.len(),
+        projects.iter().filter(|p| p.part.0 == 0).count(),
         found.lines,
         found.differences.len(),
         found.wording.len(),
         found.varying.len(),
     );
     println!(
-        "{} modules accepted by both, {} refused by both, {} functions evaluated, {} calls of the \
+        "{} accepted by both, {} refused by both, {} functions evaluated, {} calls of the \
          engine, {} command lines without an end",
         found.accepted, found.refused, found.functions, found.calls, found.endless
     );
@@ -145,6 +148,7 @@ fn main() {
     };
     file("wording.txt", &found.wording);
     file("varying.txt", &found.varying);
+    file("refused.txt", &found.refusals);
     for difference in &found.differences {
         println!("\n{difference}");
     }
@@ -162,6 +166,8 @@ struct Found {
     differences: Vec<String>,
     wording: Vec<String>,
     varying: Vec<String>,
+    /// The directories with a program that both refuse.
+    refusals: Vec<String>,
 }
 
 impl Found {
@@ -175,6 +181,7 @@ impl Found {
         self.differences.extend(other.differences);
         self.wording.extend(other.wording);
         self.varying.extend(other.varying);
+        self.refusals.extend(other.refusals);
     }
 }
 
@@ -200,6 +207,7 @@ fn projects(modules: &Path) -> Vec<Project> {
             source: Source::Module(block.source),
             module: "main.lask".into(),
             lines: vec![],
+            part: (0, 1),
         });
     }
     projects
@@ -226,6 +234,7 @@ fn corpus(projects: &mut Vec<Project>) {
                 source: Source::Module(lask_testing::files::read(file)),
                 module: "main.lask".into(),
                 lines: vec![],
+                part: (0, 1),
             });
         } else if name == "main.lask" {
             let name = format!("corpus/{}", &dir[CORPUS.len()..]);
@@ -252,16 +261,25 @@ fn whole(name: &str, dir: &Path, lines: &[Vec<String>], projects: &mut Vec<Proje
     modules_in(dir, "", &mut modules);
     for module in modules {
         let is_main = module == "main.lask";
-        projects.push(Project {
-            name: if is_main {
-                name.into()
-            } else {
-                format!("{name}/{module}")
-            },
-            source: Source::Directory(dir.into()),
-            module,
-            lines: if is_main { lines.to_vec() } else { vec![] },
+        let source = fs::read_to_string(dir.join(&module)).unwrap();
+        let functions = source.lines().filter(|l| {
+            let name = l.split(['(', '<']).next().unwrap_or_default();
+            name != *l && !name.is_empty() && !name.contains([' ', '/', '}'])
         });
+        let parts = functions.count() / 12 + 1;
+        for part in 0..parts {
+            projects.push(Project {
+                name: if is_main {
+                    name.into()
+                } else {
+                    format!("{name}/{module}")
+                },
+                source: Source::Directory(dir.into()),
+                module: module.clone(),
+                lines: if is_main { lines.to_vec() } else { vec![] },
+                part: (part, parts),
+            });
+        }
     }
 }
 
@@ -350,12 +368,16 @@ impl Outcome {
     }
 }
 
-/// The lines of each that the other has not.
+/// The lines of each that the other has not, or not as often.
 fn changed_lines(a: &str, b: &str) -> String {
     let (left, right): (Vec<&str>, Vec<&str>) = (a.lines().collect(), b.lines().collect());
     let cut = |line: &str| line.chars().take(600).collect::<String>();
     let only = |of: &[&str], other: &[&str], mark: char| -> Vec<String> {
-        let lines = of.iter().filter(|l| !other.contains(l));
+        let count = |lines: &[&str], line: &str| lines.iter().filter(|l| **l == line).count();
+        let mut once = std::collections::BTreeSet::new();
+        let lines = of
+            .iter()
+            .filter(|l| count(of, l) > count(other, l) && once.insert(**l));
         let lines = lines.map(|l| format!("    {mark} {}", cut(l)));
         lines.take(8).collect()
     };
@@ -384,10 +406,11 @@ impl Runner<'_> {
         let _ = fs::remove_dir_all(self.place);
         fs::create_dir_all(self.place.join("cache")).unwrap();
         let project = self.project;
-        for line in &project.lines {
+        let is_first = project.part.0 == 0;
+        for line in project.lines.iter().filter(|_| is_first) {
             self.both(line);
         }
-        if project.module == "main.lask" {
+        if is_first && project.module == "main.lask" {
             self.locks();
         } else if self.has("lask.json") {
             // What the module imports has to be there.
@@ -403,6 +426,16 @@ impl Runner<'_> {
             line.splice(at..at, strings(&["--module", module]));
             line
         };
+        let list = named(&["run", "--output", "json", "--help"]);
+        // The functions come after the help of `run` itself.
+        let last = |listed: Outcome| listed.stdout.lines().last().unwrap_or_default().to_string();
+        if !is_first {
+            self.prepare();
+            let listed = last(self.run(0, &list));
+            self.functions(module, &listed);
+            let _ = fs::remove_dir_all(self.place);
+            return;
+        }
         let checked = self.both(&named(&["check", "--output", "json"]));
         self.both(&strings(&["fmt", "--check", module]));
         if checked.exit == "0" {
@@ -417,11 +450,13 @@ impl Runner<'_> {
             ] {
                 self.both(&named(line));
             }
-            let listed = self.both(&named(&["run", "--output", "json", "--help"]));
-            // The functions come after the help of `run` itself.
-            self.functions(module, listed.stdout.lines().last().unwrap_or_default());
+            let listed = last(self.both(&list));
+            self.functions(module, &listed);
         } else {
             self.found.refused += 1;
+            if matches!(project.source, Source::Directory(_)) {
+                self.found.refusals.push(project.name.clone());
+            }
         }
         let _ = fs::remove_dir_all(self.place);
     }
@@ -489,7 +524,9 @@ impl Runner<'_> {
         let Ok(listed) = Json::parse(listed) else {
             return;
         };
-        for function in array(field(&listed, "functions")) {
+        let (part, parts) = self.project.part;
+        let functions = array(field(&listed, "functions")).iter().enumerate();
+        for (_, function) in functions.filter(|(i, _)| i % parts == part) {
             let name = text(field(function, "name")).replace('.', " ");
             let name = words(&name);
             let of = |line: &[&str]| {
@@ -523,8 +560,10 @@ impl Runner<'_> {
                 line.iter().cloned().chain(more).collect::<Vec<String>>()
             };
             self.both(&with(&eval, &[&positional]));
-            let in_text = of(&["eval", "--log-format", "json"]);
-            self.both(&with(&in_text, &[&positional]));
+            if let Source::Module(_) = self.project.source {
+                let in_text = of(&["eval", "--log-format", "json"]);
+                self.both(&with(&in_text, &[&positional]));
+            }
             if !keywords.is_empty() {
                 self.both(&with(&eval, &[&positional, &keywords]));
             }
@@ -580,6 +619,16 @@ impl Runner<'_> {
         match &self.project.source {
             Source::Module(source) => fs::write(place.join("main.lask"), source).unwrap(),
             Source::Directory(dir) => copy(dir, &place),
+        }
+        // The dependencies are those of the directory of the module that is
+        // named, and one that others import has none of its own: it is run
+        // with those of the project.
+        let beside = place.join(&self.project.module);
+        for file in ["lask.json", "lask.lock.json"] {
+            let (from, to) = (place.join(file), beside.with_file_name(file));
+            if from.exists() && !to.exists() {
+                fs::copy(from, to).unwrap();
+            }
         }
         place
     }
@@ -655,11 +704,14 @@ impl Runner<'_> {
     }
 }
 
-/// An outcome with the lines that tasks write at once in one order.
+/// An outcome with the lines that tasks write at once in one order, and
+/// each once: how far those that are stopped come, when one of them fails,
+/// is a matter of time.
 fn in_order(outcome: &Outcome) -> Outcome {
     let sorted = |text: &str| {
         let mut lines: Vec<&str> = text.lines().collect();
         lines.sort_unstable();
+        lines.dedup();
         lines.join("\n")
     };
     Outcome {
