@@ -20,7 +20,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04, macos-latest]
+        # The reference's binary for Linux needs the glibc of 26.04.
+        os: [ubuntu-26.04, macos-latest]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 180
 
@@ -35,15 +36,24 @@ jobs:
           rustup default stable
           rustc --version
 
-      # Built once for each version of the script that pins it.
-      - name: Cache Z3
-        uses: actions/cache@v4
+      # Built once for each version of the script that pins it, and kept
+      # also when a later step fails.
+      - name: Restore Z3
+        id: z3
+        uses: actions/cache/restore@v4
         with:
           path: .z3
-          key: ${{ runner.os }}-${{ runner.arch }}-z3-${{ hashFiles('tools/z3/build.sh') }}
+          key: ${{ matrix.os }}-${{ runner.arch }}-z3-${{ hashFiles('tools/z3/build.sh') }}
 
       - name: Build Z3
         run: tools/z3/build.sh
+
+      - name: Keep Z3
+        if: steps.z3.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: .z3
+          key: ${{ steps.z3.outputs.cache-primary-key }}
 
       # The completion of each shell is tried in those that are there.
       - name: Install the shells

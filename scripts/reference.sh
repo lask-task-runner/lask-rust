@@ -45,6 +45,10 @@ reference_binary() {
     fi
     tar -xzf "$dir/lask.tar.gz" -C "$dir" lask
   fi
+  if ! "$dir/lask" version >/dev/null; then
+    echo "the reference's binary does not run on this machine: set LASK_REFERENCE_BINARY to one that does" >&2
+    return 1
+  fi
   echo "$dir/lask"
 }
 
