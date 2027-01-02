@@ -90,12 +90,16 @@ impl Collector {
         self.interrupted.store(true, Ordering::Relaxed);
     }
 
+    pub fn was_interrupted(&self) -> bool {
+        self.interrupted.load(Ordering::Relaxed)
+    }
+
     pub fn summary(&self, subject: Subject, module: &str, code: i32) -> Summary {
         let rows = lock(&self.rows);
         Summary {
             subject,
             module: module.into(),
-            outcome: Outcome::of(self.interrupted.load(Ordering::Relaxed), code),
+            outcome: Outcome::of(self.was_interrupted(), code),
             duration: self.start.elapsed(),
             commands: rows.values().map(|(_, row)| row.clone()).collect(),
         }

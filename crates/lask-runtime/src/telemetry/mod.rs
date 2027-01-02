@@ -87,6 +87,14 @@ impl Observer for JsonLog {
         self.lines.write(&event.json(&self.trace).to_string());
     }
 
+    fn reads_events(&self) -> bool {
+        true
+    }
+
+    fn event(&self, event: &Event) {
+        self.lines.write(&event.to_json().to_string());
+    }
+
     fn log(&self, _span: Option<&SpanId>, message: &str) {
         let line = Json::object([
             ("timestamp", Json::string(timestamp(SystemTime::now()))),

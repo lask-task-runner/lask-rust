@@ -454,6 +454,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "lask"
+version = "0.26.0"
+dependencies = [
+ "lask-check",
+ "lask-compile",
+ "lask-eval",
+ "lask-lsp",
+ "lask-runtime",
+ "lask-syntax",
+ "lask-testing",
+ "rustix",
+]
+
+[[package]]
 name = "lask-check"
 version = "0.26.0"
 dependencies = [
@@ -494,6 +508,10 @@ dependencies = [
  "toml",
  "toml_datetime",
 ]
+
+[[package]]
+name = "lask-lsp"
+version = "0.26.0"
 
 [[package]]
 name = "lask-runtime"

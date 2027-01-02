@@ -37,6 +37,7 @@ toml_datetime = { version = "1", default-features = false }
 ureq = { version = "3", default-features = false, features = ["rustls", "platform-verifier"] }
 lask-compile = { path = "crates/lask-compile" }
 lask-check = { path = "crates/lask-check" }
+lask-lsp = { path = "crates/lask-lsp" }
 lask-eval = { path = "crates/lask-eval" }
 lask-runtime = { path = "crates/lask-runtime" }
 lask-syntax = { path = "crates/lask-syntax" }

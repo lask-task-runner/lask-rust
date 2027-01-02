@@ -35,6 +35,8 @@ pub struct Run {
     /// The values masked in what the run writes out (spec 12.8).
     pub secrets: Arc<Secrets>,
     pub trace: TraceId,
+    /// The span of the run itself, in which its first call is made.
+    pub root: Option<SpanId>,
     pub started: Started,
     /// The standard input (spec 11.8).
     stdin: Arc<str>,
@@ -56,11 +58,21 @@ impl Run {
             host,
             secrets: Arc::default(),
             trace: new_trace_id(),
+            root: None,
             started: Started::default(),
             stdin: "".into(),
             values: Mutex::default(),
             bounds: BTreeMap::new(),
             steps: None,
+        }
+    }
+
+    /// The trace it is in, and the span of the run.
+    pub fn in_trace(self, trace: TraceId, root: SpanId) -> Run {
+        Run {
+            trace,
+            root: Some(root),
+            ..self
         }
     }
 
@@ -155,9 +167,9 @@ impl<'t> Evaluator<'t> {
     pub fn new(task: &'t Task, run: Arc<Run>) -> Evaluator<'t> {
         Evaluator {
             task,
+            span: run.root.clone(),
             run,
             guard: Guard::default(),
-            span: None,
             owner: None,
         }
     }
