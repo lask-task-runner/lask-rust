@@ -17,6 +17,7 @@ pub mod images;
 pub mod listing;
 pub mod observe;
 pub mod otel;
+pub mod outline;
 pub mod progress;
 pub mod project;
 pub mod reached;

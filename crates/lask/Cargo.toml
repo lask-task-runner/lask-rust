@@ -17,6 +17,7 @@ lask-lsp.workspace = true
 lask-runtime.workspace = true
 lask-syntax.workspace = true
 rustix.workspace = true
+rustyline = { version = "19.0.0", default-features = false }
 
 [dev-dependencies]
 lask-testing.workspace = true

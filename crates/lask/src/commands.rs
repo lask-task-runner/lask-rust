@@ -1,6 +1,6 @@
 //! The commands of lask: what each takes, and what it does (spec 11.1).
 
-use crate::args::{Command, Kind, Matches, Opt, Positional, Takes, Value};
+use crate::args::{Command, Kind, Matches, Opt, Positional, Takes, Value, What};
 use crate::common::Done;
 use crate::{access, cmd, complete, deps, envs, fmt, otel, repl, run, secrets, sync};
 
@@ -25,10 +25,10 @@ const fn option(
     })
 }
 
-const fn word(name: &'static str) -> Positional {
+const fn word(name: &'static str, what: What) -> Positional {
     Positional {
         name,
-        words: &[],
+        what,
         help: "",
     }
 }
@@ -37,19 +37,23 @@ const COMMON: &[Takes] = &[
     option(
         "module",
         None,
-        Value::Text("PATH"),
+        Value::Module("PATH"),
         "Path to the entry module (default: main.lask here or in the nearest directory above)",
     ),
     option(
         "output",
         None,
-        Value::OneOf(&["text", "json", "pretty-json"]),
+        Value::OneOf(&[
+            ("text", "Human-readable"),
+            ("json", "Machine-readable"),
+            ("pretty-json", "Formatted JSON"),
+        ]),
         "What stdout is written in: the result of eval, or the report of a command",
     ),
     option(
         "log-format",
         None,
-        Value::OneOf(&["text", "json"]),
+        Value::OneOf(&[("text", "Human-readable"), ("json", "JSON Lines")]),
         "What stderr is written in: logs and diagnostics, as text or JSON Lines",
     ),
     option(
@@ -79,7 +83,11 @@ const RUN: &[Takes] = &[
     option(
         "arg-decode",
         None,
-        Value::OneOf(&["text", "json", "auto"]),
+        Value::OneOf(&[
+            ("text", "Every argument is a String"),
+            ("json", "Every argument is JSON"),
+            ("auto", "JSON when it parses, else String"),
+        ]),
         "How to decode function arguments (default: auto)",
     ),
     option(
@@ -89,13 +97,13 @@ const RUN: &[Takes] = &[
         "Show the help of FUNCTION, or list the module's functions",
     ),
     flag("confirm", "Approve the confirmation lask.json asks for"),
-    Takes::AtMostOne(word("FUNCTION")),
-    Takes::Any(word("ARGS")),
+    Takes::AtMostOne(word("FUNCTION", What::Function)),
+    Takes::Any(word("ARGS", What::Any)),
 ];
 
 /// The function that a listing is for: a name, or those of the namespaces
 /// it is in and its own.
-const FUNCTION: &[Takes] = &[Takes::Any(word("FUNCTION"))];
+const FUNCTION: &[Takes] = &[Takes::Any(word("FUNCTION", What::Function))];
 
 const VERBOSE_COMMANDS: &[Takes] = &[flag(
     "verbose",
@@ -188,8 +196,8 @@ pub static LASK: Command<Action> = group(
                                 Value::Flag,
                                 "Show this help text and list the module's commands",
                             ),
-                            Takes::AtMostOne(word("COMMAND")),
-                            Takes::Any(word("ARGS")),
+                            Takes::AtMostOne(word("COMMAND", What::Command)),
+                            Takes::Any(word("ARGS", What::Any)),
                         ],
                     ],
                     cmd::cmd,
@@ -264,7 +272,7 @@ pub static LASK: Command<Action> = group(
                             flag("stdin", "Format standard input to standard output"),
                             Takes::Any(Positional {
                                 name: "PATH",
-                                words: &[],
+                                what: What::Source,
                                 help: "Files and directories to format (default: the module's \
                                        directory)",
                             }),
@@ -298,7 +306,7 @@ pub static LASK: Command<Action> = group(
                     "Print the shell completion script",
                     &[&[Takes::One(Positional {
                         name: "bash|zsh|fish",
-                        words: &["bash", "zsh", "fish"],
+                        what: What::OneOf(complete::SHELLS),
                         help: "",
                     })]],
                     complete::script,
@@ -328,7 +336,7 @@ const DEPS: &[Command<Action>] = &[
             &[
                 Takes::AtMostOne(Positional {
                     name: "NAME",
-                    words: &[],
+                    what: What::Dependency,
                     help: "Show only the paths that reach this dependency",
                 }),
                 option(
@@ -347,7 +355,7 @@ const DEPS: &[Command<Action>] = &[
         &[
             COMMON,
             &[
-                Takes::One(word("NAME")),
+                Takes::One(word("NAME", What::Any)),
                 Takes::OneOf(&[
                     (
                         Opt {
@@ -380,7 +388,7 @@ const DEPS: &[Command<Action>] = &[
     action(
         "rm",
         "Remove a dependency no module imports, with what only it needed",
-        &[COMMON, &[Takes::One(word("NAME"))]],
+        &[COMMON, &[Takes::One(word("NAME", What::Dependency))]],
         deps::remove,
     ),
 ];

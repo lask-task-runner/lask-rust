@@ -24,24 +24,33 @@ pub enum Value {
     /// Any text, called this in the help.
     Text(&'static str),
     Number(&'static str),
-    OneOf(&'static [&'static str]),
+    /// The path of a module.
+    Module(&'static str),
+    OneOf(Words),
+}
+
+/// The words there are to choose from, each with what it means.
+pub type Words = &'static [(&'static str, &'static str)];
+
+fn names(words: Words) -> impl Iterator<Item = &'static str> {
+    words.iter().map(|(word, _)| *word)
 }
 
 impl Value {
     fn name(self) -> String {
         match self {
             Value::Flag => String::new(),
-            Value::Text(name) | Value::Number(name) => name.into(),
-            Value::OneOf(words) => words.join("|"),
+            Value::Text(name) | Value::Number(name) | Value::Module(name) => name.into(),
+            Value::OneOf(words) => names(words).collect::<Vec<_>>().join("|"),
         }
     }
 
     fn admits(self, text: &str) -> bool {
         match self {
             Value::Flag => false,
-            Value::Text(_) => true,
+            Value::Text(_) | Value::Module(_) => true,
             Value::Number(_) => text.parse::<i64>().is_ok(),
-            Value::OneOf(words) => words.contains(&text),
+            Value::OneOf(words) => names(words).any(|word| word == text),
         }
     }
 }
@@ -61,9 +70,21 @@ pub enum Takes {
 #[derive(Clone, Copy, Debug)]
 pub struct Positional {
     pub name: &'static str,
-    /// The words it can be, when they are few.
-    pub words: &'static [&'static str],
+    pub what: What,
     pub help: &'static str,
+}
+
+/// What a word names.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum What {
+    Any,
+    Function,
+    /// A command word that the module has.
+    Command,
+    Dependency,
+    /// A Lask source file, or a directory with some.
+    Source,
+    OneOf(Words),
 }
 
 pub struct Command<A: 'static> {
@@ -119,7 +140,7 @@ pub enum Parsed<A: 'static> {
 }
 
 impl<A> Command<A> {
-    fn takes(&self) -> impl Iterator<Item = &'static Takes> + use<A> {
+    pub fn takes(&self) -> impl Iterator<Item = &'static Takes> + use<A> {
         let takes = match &self.kind {
             Kind::Group(_) => &[][..],
             Kind::Action { takes, .. } => takes,
@@ -299,7 +320,7 @@ impl<A> Command<A> {
             match takes {
                 Takes::Opt(_) => {}
                 Takes::One(p) | Takes::AtMostOne(p) => match words.next() {
-                    Some(word) if !p.words.is_empty() && !p.words.contains(&&**word) => {
+                    Some(word) if !p.admits(word) => {
                         return Err(format!("'{word}' is not {}", p.name));
                     }
                     None if matches!(takes, Takes::One(_)) => {
@@ -349,8 +370,18 @@ fn meant(near: &[String]) -> String {
     lask_syntax::diagnostic::did_you_mean(near).map_or(String::new(), |d| format!("; {d}"))
 }
 
+impl Positional {
+    fn admits(&self, word: &str) -> bool {
+        match self.what {
+            What::OneOf(words) => names(words).any(|w| w == word),
+            _ => true,
+        }
+    }
+}
+
 impl Opt {
-    fn is(&self, name: &str) -> bool {
+    /// Whether a name, with its dashes, is its.
+    pub fn is(&self, name: &str) -> bool {
         match name.strip_prefix("--") {
             Some(long) => long == self.long,
             None => self

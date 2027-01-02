@@ -6,7 +6,7 @@
 
 use std::collections::{BTreeMap, HashMap};
 use std::fs::File;
-use std::io::Read;
+use std::io::{ErrorKind, Read};
 use std::path::Path;
 use std::sync::Arc;
 
@@ -154,7 +154,10 @@ pub fn read_source(path: &str) -> Result<Arc<str>, String> {
     let mut source = String::new();
     let read = File::open(path)
         .and_then(|f| f.take(MAX_SOURCE_LENGTH + 1).read_to_string(&mut source))
-        .map_err(|e| format!("{path}: {e}"))?;
+        .map_err(|e| match e.kind() {
+            ErrorKind::InvalidData => format!("{path}: not UTF-8 text"),
+            _ => format!("{path}: {e}"),
+        })?;
     if read as u64 > MAX_SOURCE_LENGTH {
         return Err(format!(
             "{path}: longer than the 16 Mi characters a source file may have"

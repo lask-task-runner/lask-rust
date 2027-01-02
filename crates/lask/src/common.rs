@@ -58,7 +58,7 @@ pub const ENTRY: &str = "main.lask";
 /// The entry module: in the current directory, or in the nearest one above
 /// that has it, so that a task can be run from anywhere in its project.
 /// The path is relative, as are those of the diagnostics then.
-fn locate_entry() -> String {
+pub fn locate_entry() -> String {
     let Ok(here) = std::env::current_dir() else {
         return ENTRY.into();
     };
