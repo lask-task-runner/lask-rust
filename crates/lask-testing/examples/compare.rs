@@ -851,15 +851,27 @@ fn argument(ty: &str) -> String {
 /// wording.
 fn events(stderr: &str) -> (String, String) {
     let (mut events, mut wording) = (String::new(), String::new());
+    // The two streams of a command are two pipes: which of two lines that
+    // it writes at once is read first is a matter of chance, so between
+    // other events, those of the one come before those of the other.
+    let mut on_stderr = String::new();
     for line in stderr.lines() {
         let Ok(mut event @ Json::Object(_)) = Json::parse(line) else {
             wording += &format!("{line}\n");
             continue;
         };
         plain(&mut event, &mut wording);
-        events += &format!("{}\n", steady(&event.to_string()));
+        let line = format!("{}\n", steady(&event.to_string()));
+        match text(field(&event, "stream")) {
+            "1" => events += &line,
+            "2" => on_stderr += &line,
+            _ => {
+                events += &std::mem::take(&mut on_stderr);
+                events += &line;
+            }
+        }
     }
-    (events, wording)
+    (events + &on_stderr, wording)
 }
 
 /// The report of a command, without how long it took. The messages of the
