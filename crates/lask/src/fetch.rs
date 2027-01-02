@@ -99,7 +99,7 @@ pub fn sync_all<'l>(
 /// holds. Otherwise the commit is fetched, and not the reference. One that
 /// has no commit is always fetched, so that its commit and its hash are of
 /// one checkout.
-fn ensure(
+pub fn ensure(
     cache: &str,
     locked: Option<&LockEntry>,
     name: &str,

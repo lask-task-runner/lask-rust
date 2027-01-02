@@ -1,5 +1,51 @@
 # Each test of the reference, and the test here that checks the same.
 # See scripts/check-parity.sh.
+unit	Command.Lask.Complete / subcommands and options / offers the subcommands of spec 11.1	unit::complete::options::the_commands_are_offered
+unit	Command.Lask.Complete / subcommands and options / offers a subcommand's options once a dash is typed	unit::complete::options::the_options_of_a_command_are_offered_after_a_dash
+unit	Command.Lask.Complete / subcommands and options / completes the values of a closed-set option	unit::complete::options::the_values_of_an_option_that_has_a_few_are_offered
+unit	Command.Lask.Complete / subcommands and options / does not offer an option that is already on the line	unit::complete::options::an_option_that_was_given_is_not_offered_again
+unit	Command.Lask.Complete / subcommands and options / keeps the two deps add sources exclusive	unit::complete::options::the_sources_of_deps_add_exclude_each_other
+unit	Command.Lask.Complete / subcommands and options / offers --rev only once --git is there	unit::complete::options::rev_is_offered_only_with_git
+unit	Command.Lask.Complete / subcommands and options / completes the shells of `lask completion`	unit::complete::options::the_shells_are_offered
+unit	Command.Lask.Complete / subcommands and options / completes dependency names from the project file	unit::complete::options::the_dependencies_of_the_project_file_are_offered
+unit	Command.Lask.Complete / paths / filters --module to modules and directories	unit::complete::paths::a_module_is_a_lask_file_or_in_a_directory
+unit	Command.Lask.Complete / paths / descends into a directory without a trailing space	unit::complete::paths::what_is_in_a_directory_is_offered
+unit	Command.Lask.Complete / paths / asks for no space while the candidates are all directories	unit::complete::paths::no_space_goes_after_a_directory
+unit	Command.Lask.Complete / function names (spec 11.2) / offers them to the commands that take one (spec 11.4, 11.7)	unit::complete::functions::the_commands_that_take_a_function_offer_them
+unit	Command.Lask.Complete / function names (spec 11.2) / offers the callable functions of the entry module, with their summaries	unit::complete::functions::the_functions_that_can_be_called_are_offered_with_their_summaries
+unit	Command.Lask.Complete / function names (spec 11.2) / leaves out values, @hidden, internal, and Environment-taking functions	unit::complete::functions::what_cannot_be_called_or_is_hidden_is_not_offered
+unit	Command.Lask.Complete / function names (spec 11.2) / takes the functions from the module --module names	unit::complete::functions::the_functions_are_those_of_the_module_that_is_named
+unit	Command.Lask.Complete / function names (spec 11.2) / answers in kebab-case, keeping a prefix typed in snake_case	unit::complete::functions::a_name_is_in_kebab_case_unless_an_underscore_is_typed
+unit	Command.Lask.Complete / the boundary rule (spec 11.2) / replaces lask's options with the function's parameters	unit::complete::boundary::the_options_are_the_parameters_of_the_function
+unit	Command.Lask.Complete / the boundary rule (spec 11.2) / offers --help after the function name, but never -h	unit::complete::boundary::help_is_offered_and_its_short_form_is_not
+unit	Command.Lask.Complete / the boundary rule (spec 11.2) / does not offer a keyword parameter twice	unit::complete::boundary::a_keyword_parameter_is_not_offered_twice
+unit	Command.Lask.Complete / the boundary rule (spec 11.2) / does not offer an Environment keyword parameter at all	unit::complete::boundary::a_parameter_that_is_an_environment_is_not_offered
+unit	Command.Lask.Complete / the boundary rule (spec 11.2) / stops completing after a bare --	unit::complete::boundary::nothing_is_offered_after_two_dashes
+unit	Command.Lask.Complete / the boundary rule (spec 11.2) / completes a parameter in the --out-dir form when that is what is typed	unit::complete::boundary::a_parameter_is_offered_in_kebab_case
+unit	Command.Lask.Complete / command words (spec 11.8) / offers the commands the module declares, with the environment as written	unit::complete::commands::the_declared_commands_are_offered_with_their_environments
+unit	Command.Lask.Complete / command words (spec 11.8) / matches a command word by exact text, without the kebab mapping	unit::complete::commands::a_dash_in_a_command_is_no_underscore
+unit	Command.Lask.Complete / command words (spec 11.8) / offers the subcommand's own options before the command word	unit::complete::commands::the_options_of_cmd_come_before_the_command
+unit	Command.Lask.Complete / command words (spec 11.8) / completes nothing at all after the command word	unit::complete::commands::nothing_is_offered_after_the_command
+unit	Command.Lask.Complete / parameter values / completes a Bool parameter	unit::complete::arguments::a_bool_is_true_or_false
+unit	Command.Lask.Complete / parameter values / completes @complete @keys from the map literal, without evaluating it	unit::complete::arguments::the_keys_of_a_map_are_offered
+unit	Command.Lask.Complete / parameter values / completes only directories for @complete @dir	unit::complete::arguments::a_directory_is_offered_where_one_is_asked_for
+unit	Command.Lask.Complete / parameter values / completes the inline --opt=value form as a whole word	unit::complete::arguments::a_value_after_an_equals_sign_is_offered_with_its_option
+unit	Command.Lask.Complete / parameter values / never shows a secret default	unit::complete::arguments::the_default_of_a_secret_is_not_shown
+unit	Command.Lask.Complete / parameter values / names the positional being typed instead of guessing its value	unit::complete::arguments::the_positional_argument_that_is_typed_is_named
+unit	Command.Lask.Complete / parameter values / counts a word after a flag as a positional unless it is true or false	unit::complete::arguments::a_word_after_a_flag_is_positional_unless_it_is_true_or_false
+unit	Command.Lask.Complete / re-exported functions (spec 5, 11.2) / offers a re-exported function under the name the module publishes	unit::complete::reexports::a_function_is_offered_by_the_name_it_is_published_under
+unit	Command.Lask.Complete / re-exported functions (spec 5, 11.2) / offers the keyword parameters of a re-exported function	unit::complete::reexports::the_parameters_of_a_function_are_offered
+unit	Command.Lask.Complete / re-exported functions (spec 5, 11.2) / follows a re-export in a module that does not parse	unit::complete::reexports::a_function_is_offered_from_a_module_that_does_not_parse
+unit	Command.Lask.Complete / the entry module (spec 11.1) / offers the functions of the main.lask the directories above hold	unit::complete::entry::its_functions_are_offered
+unit	Command.Lask.Complete / the entry module (spec 11.1) / reads the module --module names instead	unit::complete::entry::a_module_that_is_named_is_read_instead
+unit	Command.Lask.Complete / degradation (spec 11.7) / still finds declaration heads and keyword parameters in a module that does not parse	unit::complete::degradation::functions_are_found_in_a_module_that_does_not_parse
+unit	Command.Lask.Complete / degradation (spec 11.7) / still finds command words, declared and imported, in a module that does not parse	unit::complete::degradation::commands_are_found_in_a_module_that_does_not_parse
+unit	Command.Lask.Complete / degradation (spec 11.7) / falls back to the static grammar when the module is missing	unit::complete::degradation::the_options_of_lask_are_offered_without_a_module
+unit	Command.Lask.Complete / the response itself / renders values, descriptions and the directive line	unit::complete::answer::has_a_line_for_each_candidate_and_one_for_the_directive
+unit	Command.Lask.Complete / the response itself / strips anything that would break the line protocol	unit::complete::answer::leaves_out_what_would_end_a_line
+unit	Command.Lask.Complete / the response itself / always answers with a directive, even with no candidates	unit::complete::answer::has_a_directive_without_candidates
+unit	Command.Lask.Fmt / the files of a directory (spec 11.11) / takes the .lask files, recursively, in order, skipping dot directories and links to directories	unit::fmt::takes_the_modules_in_order_without_dot_directories_and_links
+unit	Command.Lask.Fmt / the files of a directory (spec 11.11) / takes a .lask file whose own name begins with a dot, which is not a directory	unit::fmt::takes_a_module_whose_own_name_begins_with_a_dot
 unit	Command.Lask.Fmt / formatting to a fixed point (spec 11.11) / finds the corpus and the golden cases	format_files::finds the corpus and the golden cases
 unit	Command.Lask.Fmt / formatting to a fixed point (spec 11.11) / formats test/unit/corpus/types/calls/arity.lask to a fixed point	format_files::formats tests/fixtures/corpus/types/calls/arity.lask to a fixed point
 unit	Command.Lask.Fmt / formatting to a fixed point (spec 11.11) / formats test/unit/corpus/types/calls/lambda-result-expected.lask to a fixed point	format_files::formats tests/fixtures/corpus/types/calls/lambda-result-expected.lask to a fixed point
@@ -524,6 +570,16 @@ unit	Command.Lask.Fmt / formatting to a fixed point (spec 11.11) / formats the b
 unit	Command.Lask.Fmt / formatting to a fixed point (spec 11.11) / formats the block at doc/spec.md:6214 to a fixed point	format_files::formats the block at doc/spec.md:6214 to a fixed point
 unit	Command.Lask.Fmt / formatting to a fixed point (spec 11.11) / formats the block at doc/spec.md:6309 to a fixed point	format_files::formats the block at doc/spec.md:6309 to a fixed point
 unit	Command.Lask.Fmt / formatting to a fixed point (spec 11.11) / formats the block at doc/spec.md:6396 to a fixed point	format_files::formats the block at doc/spec.md:6396 to a fixed point
+unit	Command.Lask.Table / renderTable / pads each column to its widest cell, two spaces apart	unit::table::a_column_is_as_wide_as_its_widest_cell_and_two_spaces_apart
+unit	Command.Lask.Table / renderTable / ends no line in spaces, an empty last cell included	unit::table::no_line_ends_in_spaces_with_an_empty_last_cell_either
+unit	Command.Lask.Table / renderTable / counts a character as one column, a dash and an ellipsis included	unit::table::a_character_is_one_column_wide
+unit	Command.Lask.Table / renderTable / colours a toned cell only when asked, without counting the escape in its width	unit::table::a_color_is_given_when_asked_for_and_not_counted_in_the_width
+unit	Command.Lask.Table / shortDigest (spec 11.4) / cuts a digest, a content hash and a recipe tag to twelve hexadecimal digits	unit::table::a_digest_a_hash_and_the_tag_of_a_recipe_are_cut_to_twelve_digits
+unit	Command.Lask.Table / shortDigest (spec 11.4) / shows a pinned reference by its digest	unit::table::a_pinned_reference_is_shown_by_its_digest
+unit	Command.Lask.Table / shortDigest (spec 11.4) / leaves anything else as it is	unit::table::what_is_no_digest_is_left_as_it_is
+unit	Command.Lask.Table / shortPath (spec 11.4) / shows the content-hash directory of a cached dependency as …	unit::table::the_hash_in_the_path_of_a_cached_dependency_is_left_out
+unit	Command.Lask.Table / shortPath (spec 11.4) / leaves a path with no such directory alone	unit::table::a_path_without_a_hash_is_left_as_it_is
+unit	Command.Lask.Table / formatSeconds / writes seconds to a tenth under a minute, and minutes and seconds from one	unit::table::times_are_in_tenths_of_a_second_and_from_a_minute_in_minutes_and_seconds
 unit	Language.Lask / type errors (spec 14.3) / reports an error in each declaration	compile::errors::in_each_declaration
 unit	Language.Lask / type errors (spec 14.3) / reports only the first error within one declaration	compile::errors::only_the_first_within_a_declaration
 unit	Language.Lask / type errors (spec 14.3) / checks a use of a failed declaration against its annotations	compile::errors::a_use_of_a_failed_declaration_is_checked_against_its_annotations
@@ -1611,6 +1667,45 @@ unit	Language.Lask.Corpus / test/unit/corpus / within/volume-dotdot-escape.lask	
 unit	Language.Lask.Corpus / test/unit/corpus / within/volume-mode-wider.lask	corpus::within/volume-mode-wider.lask
 unit	Language.Lask.Corpus / test/unit/corpus / within/volume-relative-engine-socket.lask	corpus::within/volume-relative-engine-socket.lask
 unit	Language.Lask.Corpus / test/unit/corpus / within/volume-relative-not-listed.lask	corpus::within/volume-relative-not-listed.lask
+unit	Language.Lask.Deps.Deps / the latest release tag (spec 11.5) / takes the highest version, compared by number	unit::deps::release::is_the_highest_by_number
+unit	Language.Lask.Deps.Deps / the latest release tag (spec 11.5) / accepts tags with and without a v	unit::deps::release::may_have_a_v_or_not
+unit	Language.Lask.Deps.Deps / the latest release tag (spec 11.5) / passes over pre-releases and other tags	unit::deps::release::is_no_prerelease_and_no_other_tag
+unit	Language.Lask.Deps.Deps / the latest release tag (spec 11.5) / chooses the same tag of one version whatever the order	unit::deps::release::of_one_version_is_the_same_tag_in_any_order
+unit	Language.Lask.Deps.Deps / the latest release tag (spec 11.5) / finds none without a release tag	unit::deps::release::may_not_be_there
+unit	Language.Lask.Deps.Deps / dependency definition file (spec chapter 5) / parses git and url entries	unit::deps::project_file::has_git_and_url_entries
+unit	Language.Lask.Deps.Deps / dependency definition file (spec chapter 5) / does not require a hash	unit::deps::project_file::needs_no_hash
+unit	Language.Lask.Deps.Deps / dependency definition file (spec chapter 5) / still accepts a hash written by an older project file	unit::deps::project_file::may_have_the_hash_of_an_older_one
+unit	Language.Lask.Deps.Deps / dependency definition file (spec chapter 5) / requires rev with git	unit::deps::project_file::needs_a_rev_with_git
+unit	Language.Lask.Deps.Deps / dependency definition file (spec chapter 5) / rejects rev with url	unit::deps::project_file::has_no_rev_with_a_url
+unit	Language.Lask.Deps.Deps / dependency definition file (spec chapter 5) / rejects entries with both git and url	unit::deps::project_file::has_not_both_sources_in_an_entry
+unit	Language.Lask.Deps.Deps / dependency definition file (spec chapter 5) / rejects entries with no source	unit::deps::project_file::has_a_source_in_an_entry
+unit	Language.Lask.Deps.Deps / dependency definition file (spec chapter 5) / rejects unknown keys	unit::deps::project_file::has_no_unknown_key_in_an_entry
+unit	Language.Lask.Deps.Deps / dependency definition file (spec chapter 5) / rejects non-identifier dependency names	unit::deps::project_file::names_a_dependency_by_an_identifier
+unit	Language.Lask.Deps.Deps / dependency definition file (spec chapter 5) / round-trips through render	unit::deps::project_file::reads_back_as_it_was_written
+unit	Language.Lask.Deps.Deps / dependency definition file (spec chapter 5) / classifies single-file and tree sources	unit::deps::project_file::a_url_of_a_module_is_a_single_file
+unit	Language.Lask.Deps.Deps / sources handed to git and curl (spec chapter 5) / rejects a git URL, rev or url that would be read as an option	unit::deps::sources::are_no_options
+unit	Language.Lask.Deps.Deps / sources handed to git and curl (spec chapter 5) / rejects whitespace and control characters	unit::deps::sources::have_no_spaces_and_control_characters
+unit	Language.Lask.Deps.Deps / sources handed to git and curl (spec chapter 5) / fetches a url over https, http or from a file only	unit::deps::sources::have_urls_of_three_schemes
+unit	Language.Lask.Deps.Deps / sources handed to git and curl (spec chapter 5) / keeps git URLs of every form git takes	unit::deps::sources::have_repositories_of_every_form_git_takes
+unit	Language.Lask.Deps.Deps / sources handed to git and curl (spec chapter 5) / never runs what a URL names, even when one reaches the fetch unchecked	unit::deps::sources::run_nothing_that_a_url_names
+unit	Language.Lask.Deps.Deps / lock file entries (spec chapter 5) / accepts a sha256 hash and a full commit SHA	unit::deps::lock::has_a_sha256_hash_and_a_whole_commit
+unit	Language.Lask.Deps.Deps / lock file entries (spec chapter 5) / rejects a hash that is not sha256 and 64 hexadecimal digits	unit::deps::lock::has_no_other_hash
+unit	Language.Lask.Deps.Deps / lock file entries (spec chapter 5) / rejects a rev that is not a full commit SHA	unit::deps::lock::has_no_other_rev
+unit	Language.Lask.Deps.Deps / confirm in the project file (spec chapter 5) / reads when and phrase, and makes dependencies optional	unit::deps::confirm::has_when_and_phrase_and_needs_no_dependencies
+unit	Language.Lask.Deps.Deps / confirm in the project file (spec chapter 5) / records where each key is written	unit::deps::confirm::knows_where_its_keys_are
+unit	Language.Lask.Deps.Deps / confirm in the project file (spec chapter 5) / rejects an unknown key at the top level, so a misspelt confirm is not ignored	unit::deps::confirm::misspelt_is_not_ignored
+unit	Language.Lask.Deps.Deps / confirm in the project file (spec chapter 5) / rejects an unknown key in an entry, and malformed values	unit::deps::confirm::has_no_unknown_key_and_no_malformed_value
+unit	Language.Lask.Deps.Deps / confirm in the project file (spec chapter 5) / keeps confirm when deps add rewrites the file	unit::deps::confirm::is_kept_when_a_dependency_is_added
+unit	Language.Lask.Deps.Deps / content hashes (spec chapter 5) / hashes bytes in the sha256-hex format	unit::deps::hash::of_bytes_is_sha256_in_hexadecimal
+unit	Language.Lask.Deps.Deps / content hashes (spec chapter 5) / is deterministic for files	unit::deps::hash::of_a_file_is_that_of_its_bytes
+unit	Language.Lask.Deps.Deps / content hashes (spec chapter 5) / hashes trees independently of creation order	unit::deps::hash::of_a_tree_does_not_depend_on_the_order_it_was_written_in
+unit	Language.Lask.Deps.Deps / content hashes (spec chapter 5) / changes when content or paths change	unit::deps::hash::changes_with_the_content_and_with_the_paths
+unit	Language.Lask.Deps.Deps / content hashes (spec chapter 5) / ignores .git directories	unit::deps::hash::leaves_out_git
+unit	Language.Lask.Deps.Deps / content hashes (spec chapter 5) / never follows a symbolic link, and covers its target text instead	unit::deps::hash::covers_where_a_link_points_and_not_what_is_there
+unit	Language.Lask.Deps.Deps / cache verification (spec chapter 5) / accepts an entry that holds its hash, and nothing else	unit::deps::cache::holds_what_has_the_hash_and_nothing_else
+unit	Language.Lask.Deps.Deps / cache verification (spec chapter 5) / does not accept an entry that is a symbolic link	unit::deps::cache::holds_no_link
+unit	Language.Lask.Deps.Deps / fetching into the cache (spec chapter 5, 11.5) / replaces a cache entry that does not hold what the lock pins	unit::deps::fetch::replaces_what_is_in_the_cache_and_has_another_hash
+unit	Language.Lask.Deps.Deps / fetching into the cache (spec chapter 5, 11.5) / refuses a source that contains a symbolic link	unit::deps::fetch::refuses_a_source_with_a_symbolic_link
 unit	Language.Lask.Doc / docBlockAbove / takes the contiguous line comments directly above the declaration	syntax::doc::takes_the_contiguous_line_comments_directly_above_the_declaration
 unit	Language.Lask.Doc / docBlockAbove / stops at a blank line	syntax::doc::stops_at_a_blank_line
 unit	Language.Lask.Doc / docBlockAbove / stops at a line of code	syntax::doc::stops_at_a_line_of_code
@@ -2298,6 +2393,15 @@ unit	Language.Lask.Obs.Summary / run summary (spec 12.9) / shortens a long or mu
 unit	Language.Lask.Prover.Affix / Language.Lask.Prover.Affix / ends with a literal exactly when the joined string does	check::affix::ends_with_a_literal_exactly_when_the_joined_string_does
 unit	Language.Lask.Prover.Affix / Language.Lask.Prover.Affix / begins with a literal exactly when the joined string does	check::affix::begins_with_a_literal_exactly_when_the_joined_string_does
 unit	Language.Lask.Prover.Affix / Language.Lask.Prover.Affix / contains a literal exactly when the joined string does	check::affix::contains_a_literal_exactly_when_the_joined_string_does
+unit	Language.Lask.Repl / classifyInput / recognizes the commands and their short forms	unit::repl::the_commands_have_short_forms
+unit	Language.Lask.Repl / classifyInput / rejects arguments to a command that takes none	unit::repl::a_command_that_takes_no_arguments_refuses_them
+unit	Language.Lask.Repl / classifyInput / rejects an unknown command instead of parsing it as code	unit::repl::an_unknown_command_is_no_code
+unit	Language.Lask.Repl / classifyInput / passes anything else through as code	unit::repl::anything_else_is_code
+unit	Language.Lask.Repl / reloadSession / picks up the module as edited, re-applying the session's declarations	unit::repl::a_reload_reads_the_module_again_and_keeps_the_declarations
+unit	Language.Lask.Repl / reloadSession / fails, naming the declaration, when the module now defines its name	unit::repl::a_reload_names_the_declaration_that_the_module_has_now
+unit	Language.Lask.Repl / reloadSession / fails when a declaration's dependency no longer exists	unit::repl::a_reload_fails_when_what_a_declaration_uses_is_gone
+unit	Language.Lask.Repl / reloadSession / fails, leaving the caller the old session, when the module does not compile	unit::repl::a_reload_fails_when_the_module_does_not_compile
+unit	Language.Lask.Repl / reloadSession / fails when the module is gone	unit::repl::a_reload_fails_when_the_module_is_gone
 unit	Language.Lask.Runtime.CancelScope / cancellation scopes / cancels what was started inside it	eval::cancellation::cancels_what_was_started_inside_it
 unit	Language.Lask.Runtime.CancelScope / cancellation scopes / cancels what a computation started inside it started in turn	eval::cancellation::cancels_what_a_computation_started_inside_it_started_in_turn
 unit	Language.Lask.Runtime.CancelScope / cancellation scopes / leaves alone what was started outside it	eval::cancellation::leaves_alone_what_was_started_outside_it
@@ -2968,6 +3072,11 @@ unit	Language.Lask.Soundness / the checker and the evaluator agree (spec 4.3, 15
 unit	Language.Lask.Soundness / serialization (spec 13.1) / reads canonical JSON back as the value it was written from	compile::soundness::json_reads_back_as_the_value_it_was_written_from
 unit	Language.Lask.Soundness / serialization (spec 13.1) / writes a value it read back as the same text	compile::soundness::a_value_read_back_is_written_as_the_same_text
 unit	Language.Lask.Soundness / serialization (spec 13.1) / writes one value as one text, whatever its representation	compile::soundness::one_value_is_written_as_one_text
+unit	Language.Lask.Soundness / command line arguments (spec 11.2) / keeps a text argument as it is	unit::arguments::a_text_argument_is_kept_as_it_is
+unit	Language.Lask.Soundness / command line arguments (spec 11.2) / decodes a JSON argument as the value it was written from	unit::arguments::a_json_argument_is_the_value_it_was_written_from
+unit	Language.Lask.Soundness / command line arguments (spec 11.2) / decodes an argument that is not JSON as text, in auto mode	unit::arguments::an_argument_that_is_not_json_is_text_in_auto_mode
+unit	Language.Lask.Soundness / command line arguments (spec 11.2) / reads --name value and --name=value as one keyword argument	unit::arguments::a_keyword_has_its_value_in_the_next_word_or_after_an_equals_sign
+unit	Language.Lask.Soundness / command line arguments (spec 11.2) / reads a negative number as a positional argument, not an option	unit::arguments::a_negative_number_is_positional
 unit	Language.Lask.Suggest / edit distance / counts a swapped pair as one edit	syntax::suggest::counts_a_swapped_pair_as_one_edit
 unit	Language.Lask.Suggest / edit distance / counts insertions, deletions and substitutions	syntax::suggest::counts_insertions_deletions_and_substitutions
 unit	Language.Lask.Suggest / choosing candidates (spec 14.3) / keeps candidates within max(1, length / 3)	syntax::suggest::keeps_candidates_within_a_third_of_the_length
@@ -4280,3 +4389,190 @@ e2e	SpecExamples / doc/spec.md examples / fragments that name their errors / spe
 e2e	SpecExamples / doc/spec.md examples / fragments that name their errors / spec.md:3426 ### 10.11 Access Constraints	documented::spec.md:3426 ### 10.11 Access Constraints
 e2e	SpecExamples / doc/spec.md examples / fragments that name their errors / spec.md:3441 ### 10.11 Access Constraints	documented::spec.md:3441 ### 10.11 Access Constraints
 e2e	SpecExamples / doc/spec.md examples / fragments that name their errors / spec.md:3459 ### 10.11 Access Constraints	documented::spec.md:3459 ### 10.11 Access Constraints
+doctest	Language.Lask.Access:100 / parseMode "ro"	doc::access::Mode::parse
+doctest	Language.Lask.Access:102 / parseMode "read-only"	doc::access::Mode::parse
+doctest	Language.Lask.Access:122 / validateBaseMount "/src"	doc::access::check_base_mount
+doctest	Language.Lask.Access:124 / validateBaseMount "/src/"	doc::access::check_base_mount
+doctest	Language.Lask.Access:126 / validateBaseMount "/proc/x"	doc::access::check_base_mount
+doctest	Language.Lask.Access:155 / accessTable [("dist", "rw"), (".", "ro")]	doc::access::AccessTable::parse
+doctest	Language.Lask.Access:157 / accessTable [("dist", "rw")]	doc::access::AccessTable::parse
+doctest	Language.Lask.Access:159 / accessTable [(".", "ro"), ("../x", "rw")]	doc::access::AccessTable::parse
+doctest	Language.Lask.Access:186 / modeAt [(".", ModeRo), ("dist", ModeRw)] "dist/a.js"	doc::access::AccessTable::mode_at
+doctest	Language.Lask.Access:188 / modeAt [(".", ModeRo), ("dist", ModeRw)] "distx"	doc::access::AccessTable::mode_at
+doctest	Language.Lask.Access:223 / parseVolume "/var/run/docker.sock:/var/run/docker.sock"	doc::access::volume::Volume::parse
+doctest	Language.Lask.Access:225 / parseVolume "cache:/root/.cache:ro,z"	doc::access::volume::Volume::parse
+doctest	Language.Lask.Access:227 / map (fmap volSource . parseVolume) ["/tmp/cache/../../home/me/.ssh:/k", "./data/../src:/s", ".:/b", "./../x:/x"]	doc::access::volume::Volume::parse
+doctest	Language.Lask.Access:229 / parseVolume "/data"	doc::access::volume::Volume::parse
+doctest	Language.Lask.Access:251 / map normalizePath ["/a/./b//c/", "/a/../..", "/", "./a/../b", "./x/../..", "."]	doc::access::volume::normalize_path
+doctest	Language.Lask.Access:291 / map (hostEquivalent . VolumeHost) ["/", "/var/run/docker.sock", "/var/run", "/run/user/1000/podman/podman.sock", "/proc/1", "/etc", "/var/run/../lib/docker", "/home/me/.cfg", "/tmp/cache", "/var/lib/app"]	doc::access::volume::VolumeSource::is_host_equivalent
+doctest	Language.Lask.Access:293 / map (hostEquivalent . VolumeHost) ["/run/user/1000", "/run/user", "/run/user/1000/app", "/run/user/me"]	doc::access::volume::VolumeSource::is_host_equivalent
+doctest	Language.Lask.Access:295 / map (hostEquivalent . VolumeBase) ["src", "../x", "run/docker.sock"]	doc::access::volume::VolumeSource::is_host_equivalent
+doctest	Language.Lask.Access:351 / map classifyNetwork [Nothing, Just "none", Just "bridge", Just "ci_net", Just "host", Just "container:db"]	doc::access::network::NetClass::of
+doctest	Language.Lask.Access:388 / parseEgressEntry "Registry.NPMjs.org.:443"	doc::access::network::EgressEntry::parse
+doctest	Language.Lask.Access:390 / renderEgressEntry <$> parseEgressEntry "[2001:0db8:0:0::1]:443"	doc::access::network::EgressEntry::parse
+doctest	Language.Lask.Access:392 / either id renderEgressEntry . parseEgressEntry <$> ["example.com", "*:443", "example.com:0", "10.0.0.0/8:443", "http://x.com:80"]	doc::access::network::EgressEntry::parse
+doctest	Language.Lask.Access:520 / let e = either (error . T.unpack) id . parseEgressEntry	doc::access::network::EgressEntry::covers
+doctest	Language.Lask.Access:521 / [egressCovers (e "*.github.com:443") (e x) | x <- ["api.github.com:443", "a.b.github.com:443", "*.api.github.com:443", "github.com:443", "api.github.com:80"]]	doc::access::network::EgressEntry::covers
+doctest	Language.Lask.Access:580 / parsePublish "127.0.0.1:8080:80"	doc::access::network::Published::parse
+doctest	Language.Lask.Access:582 / parsePublish "8000-8010:80-90/udp"	doc::access::network::Published::parse
+doctest	Language.Lask.Access:584 / parsePublish "[::1]::80"	doc::access::network::Published::parse
+doctest	Language.Lask.Access:642 / parseInboundEntry "127.0.0.1:8080"	doc::access::network::InboundEntry::parse
+doctest	Language.Lask.Access:644 / renderInboundEntry <$> parseInboundEntry "[::1]:8000-8010"	doc::access::network::InboundEntry::parse
+doctest	Language.Lask.Access:646 / renderInboundEntry <$> parseInboundEntry "::1"	doc::access::network::InboundEntry::parse
+doctest	Language.Lask.Access:648 / parseInboundEntry "localhost"	doc::access::network::InboundEntry::parse
+doctest	Language.Lask.Access:732 / renderConstraint noConstraint {conFiles = Just [(".", ModeRo), ("dist", ModeRw)], conVolumes = Just (VolumesListed []), conOutbound = Just (BoundClass NetNone), conRuns = Just [ProfileContainer]}	doc::access::constraint::Constraint
+doctest	Language.Lask.Access:797 / let c = noConstraint {conFiles = Just [(".", ModeRo), ("dist", ModeRw)], conOutbound = Just (BoundClass NetNone)}	doc::access::constraint::Constraint::check
+doctest	Language.Lask.Access:798 / checkAccess c (AccessSet (Just [(".", ModeRo), ("dist", ModeRw)]) (Just []) (Just (NetReach NetNone (Just "none"))) (Just []))	doc::access::constraint::Constraint::check
+doctest	Language.Lask.Access:800 / checkAccess c (AccessSet (Just [(".", ModeRw)]) (Just []) (Just (NetReach NetDefault Nothing)) (Just []))	doc::access::constraint::Constraint::check
+doctest	Language.Lask.Access:802 / checkAccess c (AccessSet (Just [(".", ModeRo)]) Nothing Nothing (Just []))	doc::access::constraint::Constraint::check
+doctest	Language.Lask.Access:804 / checkAccess c (HostAccess "#local reaches the whole host")	doc::access::constraint::Constraint::check
+doctest	Language.Lask.Access:806 / checkAccess noConstraint {conRuns = Just [ProfileContainer]} (HostAccess "#local reaches the whole host")	doc::access::constraint::Constraint::check
+doctest	Language.Lask.Access:808 / checkAccess noConstraint {conInbound = Just (InboundListed [InboundEntry (BindAddr4 [127,0,0,1]) Nothing])} (AccessSet Nothing Nothing Nothing (Just [parsePublish "8080:80"]))	doc::access::constraint::Constraint::check
+doctest	Language.Lask.Access:942 / let offline = noConstraint {conOutbound = Just (BoundClass NetNone)}	doc::access::constraint::Constraint::implies
+doctest	Language.Lask.Access:943 / implies offline {conInbound = Just (InboundListed [])} offline	doc::access::constraint::Constraint::implies
+doctest	Language.Lask.Access:945 / implies offline offline {conInbound = Just (InboundListed [])}	doc::access::constraint::Constraint::implies
+doctest	Language.Lask.Access:947 / implies noConstraint {conRuns = Just []} offline	doc::access::constraint::Constraint::implies
+doctest	Language.Lask.Access:1048 / checkSecrets noConstraint {conSecrets = Just (SecretsNamed [("token", NoSpan)])} (ChEnv "TOKEN") "'main.lask: token'" True	doc::access::constraint::Constraint::check_secret
+doctest	Language.Lask.Access:1050 / checkSecrets noConstraint {conSecrets = Just (SecretsNamed [("token", NoSpan)])} ChCommand "'main.lask: token'" True	doc::access::constraint::Constraint::check_secret
+doctest	Language.Lask.Access:1052 / checkSecrets noConstraint {conSecrets = Just (SecretsNamed [("token", NoSpan)])} (ChEnv "OTHER") "'main.lask: other'" False	doc::access::constraint::Constraint::check_secret
+doctest	Language.Lask.Builtins.Shell:101 / shellWords ["echo", "a b", "", "it's", "--x=1"]	doc::shell::shell_words
+doctest	Language.Lask.Confirm:203 / interpolated (T.pack "reset #{db} on #{host}")	doc::confirm::interpolated
+doctest	Language.Lask.Diagnostic:113 / didYouMean (map T.pack ["hello", "help"])	doc::diagnostic::did_you_mean
+doctest	Language.Lask.Doc:81 / docSummary (parseDoc (T.pack "Build it.\n\n@param out-dir where"))	doc::doc::Doc::parse
+doctest	Language.Lask.Doc:84 / docParams (parseDoc (T.pack "Build it.\n\n@param out-dir where"))	doc::doc::Doc::parse
+doctest	Language.Lask.Lexer.Token:200 / keywordText KImport	doc::token::Token::render
+doctest	Language.Lask.Number:20 / import Data.Scientific (scientific)	doc::number::Number::fit
+doctest	Language.Lask.Number:27 / fitNumber (scientific 1 1000000000)	doc::number::Number::fit
+doctest	Language.Lask.Number:29 / fitNumber 1e308	doc::number::Number::fit
+doctest	Language.Lask.Number:31 / fitNumber 1e309	doc::number::Number::fit
+doctest	Language.Lask.Number:33 / fitNumber (-1e309)	doc::number::Number::fit
+doctest	Language.Lask.Number:35 / fitNumber 1e-400	doc::number::Number::fit
+doctest	Language.Lask.Number:37 / fitNumber 0.5	doc::number::Number::fit
+doctest	Language.Lask.Number:56 / numberText (scientific 1 1000000000)	doc::number::Number::generic
+doctest	Language.Lask.Number.Exact:19 / import Data.Scientific (Scientific)	doc::number::Number::quotient
+doctest	Language.Lask.Number.Exact:28 / quotient 10 4	doc::number::Number::quotient
+doctest	Language.Lask.Number.Exact:30 / quotient 100000000000000000001 1	doc::number::Number::quotient
+doctest	Language.Lask.Number.Exact:32 / quotient 10 3	doc::number::Number::quotient
+doctest	Language.Lask.Number.Exact:34 / quotient 2 3	doc::number::Number::quotient
+doctest	Language.Lask.Number.Exact:42 / squareRoot 16	doc::number::Number::square_root
+doctest	Language.Lask.Number.Exact:44 / squareRoot 0.0625	doc::number::Number::square_root
+doctest	Language.Lask.Number.Exact:46 / squareRoot 2	doc::number::Number::square_root
+doctest	Language.Lask.Number.Exact:48 / squareRoot (10 ^ 300)	doc::number::Number::square_root
+doctest	Language.Lask.Number.Exact:74 / power 2 10	doc::number::Number::power
+doctest	Language.Lask.Number.Exact:76 / power 2 (-1)	doc::number::Number::power
+doctest	Language.Lask.Number.Exact:78 / power 1.1 30	doc::number::Number::power
+doctest	Language.Lask.Number.Exact:80 / power 4 0.5	doc::number::Number::power
+doctest	Language.Lask.Number.Exact:82 / power 2 0.5	doc::number::Number::power
+doctest	Language.Lask.Number.Exact:84 / power 10 0.3	doc::number::Number::power
+doctest	Language.Lask.Number.Exact:86 / power (-8) 0.5	doc::number::Number::power
+doctest	Language.Lask.Number.Exact:170 / roundHalfEven 2.5	doc::number::Number::round_half_even
+doctest	Language.Lask.Number.Exact:172 / roundHalfEven 3.5	doc::number::Number::round_half_even
+doctest	Language.Lask.Number.Exact:174 / roundHalfEven 2.5000000000000001	doc::number::Number::round_half_even
+doctest	Language.Lask.Prover.Affix:37 / parts "(str.++ \"x/\" (str.++ s \"\"\"\") t)"	doc::prover::affix::parts
+doctest	Language.Lask.Prover.Affix:39 / parts "s"	doc::prover::affix::parts
+doctest	Language.Lask.Prover.Affix:56 / endsWith "/.." [Lit "x/", Term "s"]	doc::prover::affix::ends_with
+doctest	Language.Lask.Prover.Affix:58 / endsWith "ab" [Term "s", Lit "b"]	doc::prover::affix::ends_with
+doctest	Language.Lask.Prover.Affix:60 / endsWith "ab" [Lit "x", Lit "ab"]	doc::prover::affix::ends_with
+doctest	Language.Lask.Prover.Affix:81 / startsWith "-" [Term "s", Lit "x"]	doc::prover::affix::starts_with
+doctest	Language.Lask.Prover.Affix:83 / startsWith "ab" [Lit "a", Term "s"]	doc::prover::affix::starts_with
+doctest	Language.Lask.Prover.Affix:105 / containsLit "ab" [Lit "xa", Term "s"]	doc::prover::affix::contains
+doctest	Language.Lask.Prover.Affix:107 / containsLit "ab" [Lit "xa", Lit "by"]	doc::prover::affix::contains
+doctest	Language.Lask.Prover.Integral:36 / integral "(declare-fun a () Real)\n(assert (is_int a))\n(assert (not (is_int (* a a))))"	doc::prover::integral::integral
+doctest	Language.Lask.Prover.Regex:30 / searchRegex "^[a-z]+$"	doc::prover::pattern::search_language
+doctest	Language.Lask.Prover.Regex:32 / searchRegex "ab"	doc::prover::pattern::search_language
+doctest	Language.Lask.Prover.Regex:34 / searchRegex "a^b"	doc::prover::pattern::search_language
+doctest	Language.Lask.Prover.Regex:36 / searchRegex "[[:alpha:]]"	doc::prover::pattern::search_language
+doctest	Language.Lask.Prover.Regex:49 / wholeRegex "^[a-z]+$"	doc::prover::pattern::whole_language
+doctest	Language.Lask.Prover.Regex:51 / wholeRegex "ab|^c"	doc::prover::pattern::whole_language
+doctest	Language.Lask.Prover.Regex:53 / wholeRegex "a^b"	doc::prover::pattern::whole_language
+doctest	Language.Lask.Prover.Smt:35 / realLit 1.5	doc::prover::smt::real
+doctest	Language.Lask.Prover.Smt:37 / realLit (-2)	doc::prover::smt::real
+doctest	Language.Lask.Prover.Smt:52 / strLit "a\"é\\"	doc::prover::smt::string
+doctest	Language.Lask.Prover.Smt:66 / values "((x 1.0)\n (y (- 2.0)) (s \"a b\"))"	doc::prover::smt::values
+doctest	Language.Lask.Prover.Smt:105 / conjuncts "(and (> x 0.0) (and (str.prefixof \"a b\" s) p))"	doc::prover::smt::conjuncts
+doctest	Language.Lask.Prover.Smt:107 / conjuncts "(and (=> g (and p q)) (=> (not g) r))"	doc::prover::smt::conjuncts
+doctest	Language.Lask.Prover.Smt:109 / conjuncts "(or p q)"	doc::prover::smt::conjuncts
+doctest	Language.Lask.Prover.Smt:122 / renderValue "(- (/ 1.0 2.0))"	doc::prover::smt::render_value
+doctest	Language.Lask.Prover.Smt:124 / renderValue "\"a\"\"\\u{e9}\\u{0}\""	doc::prover::smt::render_value
+doctest	Language.Lask.Prover.Smt:126 / renderValue "(/ 1.0 3.0)"	doc::prover::smt::render_value
+doctest	Language.Lask.Prover.Smt:153 / decimalValue "(- (/ 1.0 4.0))"	doc::prover::smt::decimal
+doctest	Language.Lask.Prover.Smt:155 / decimalValue "(/ 1.0 3.0)"	doc::prover::smt::decimal
+doctest	Language.Lask.Prover.Smt:157 / decimalValue "(/ 1.0 170141183460469231731687303715884105727.0)"	doc::prover::smt::decimal
+doctest	Language.Lask.Prover.Smt:176 / rationalValue "(- (/ 1.0 4.0))"	doc::prover::smt::rational
+doctest	Language.Lask.Prover.Smt:178 / rationalValue "true"	doc::prover::smt::rational
+doctest	Language.Lask.Prover.Smt:206 / map shownNumber (simpler (4999 / 10000 - 1 / 10 ^ 30))	doc::prover::smt::simpler
+doctest	Language.Lask.Prover.Smt:208 / map shownNumber (simpler (22227587 / 10 ^ 169))	doc::prover::smt::simpler
+doctest	Language.Lask.Prover.Smt:210 / simpler 1.5	doc::prover::smt::simpler
+doctest	Language.Lask.Prover.Smt:212 / map shownNumber (simpler (2 / 10 ^ 162))	doc::prover::smt::simpler
+doctest	Language.Lask.Prover.Smt:214 / take 3 (map shownNumber (simpler (89884656743115785 * 10 ^ 291 + 1 / 100)))	doc::prover::smt::simpler
+doctest	Language.Lask.Prover.Smt:238 / briefNumber "1.5"	doc::prover::smt::brief_number
+doctest	Language.Lask.Prover.Smt:240 / briefNumber (T.pack ("1." <> replicate 300 '0' <> "25"))	doc::prover::smt::brief_number
+doctest	Language.Lask.Prover.Smt:252 / shownNumber 1.5	doc::prover::smt::shown_number
+doctest	Language.Lask.Prover.Smt:254 / shownNumber (scientific 5 (-324))	doc::prover::smt::shown_number
+doctest	Language.Lask.Prover.Smt:256 / shownNumber (scientific (-125) 30)	doc::prover::smt::shown_number
+doctest	Language.Lask.Runtime.Guard:159 / observedAccess "/p" Nothing [] ["run", "--rm", "--mount", "type=bind,source=/p,target=/work,readonly", "-w", "/work", "--network", "none", "alpine", "true"]	doc::guard::observed_access
+doctest	Language.Lask.Runtime.Guard:161 / observedAccess "/p" Nothing [] ["run", "--mount", "type=bind,source=/p,target=/work", "--mount", "type=bind,source=/p/dist,target=/work/dist", "--mount", "type=tmpfs,destination=/work/.git", "alpine"]	doc::guard::observed_access
+doctest	Language.Lask.Runtime.Guard:163 / observedAccess "/p" Nothing [".env"] ["run", "--mount", "type=bind,source=/p,target=/work", "alpine"]	doc::guard::observed_access
+doctest	Language.Lask.Runtime.Guard:165 / observedAccess "/p" Nothing [] ["run", "--volume", "/var/run/docker.sock:/s", "alpine"]	doc::guard::observed_access
+doctest	Language.Lask.Runtime.Guard:167 / observedAccess "/p" Nothing [] ["run", "--privileged", "alpine"]	doc::guard::observed_access
+doctest	Language.Lask.Runtime.Secrets:177 / :set -XOverloadedStrings	doc::secrets::replace_whole
+doctest	Language.Lask.Runtime.Secrets:178 / replaceWhole "x" "***" "x nonexistent x-ray box"	doc::secrets::replace_whole
+doctest	Language.Lask.Runtime.Secrets:180 / replaceWhole "x" "***" "xx x"	doc::secrets::replace_whole
+doctest	Language.Lask.Runtime.Value:215 / quoteString "a\"b\\c\n日\0#{x}"	doc::text::quote_string
+doctest	Language.Lask.SecretStore.Aws:89 / parseSmRef (T.pack "prod/db#password")	doc::secret::aws::Field<'a>::parse
+doctest	Language.Lask.SecretStore.Aws:91 / parseSmRef (T.pack "prod/api-key?version-stage=AWSPREVIOUS")	doc::secret::aws::Field<'a>::parse
+doctest	Language.Lask.SecretStore.Aws:93 / either (Just . seMessage) (const Nothing) (parseSmRef (T.pack "db?version=2"))	doc::secret::aws::Field<'a>::parse
+doctest	Language.Lask.SecretStore.Aws:100 / parseSsmRef (T.pack "/prod/db/password?version=3")	doc::secret::aws::Field<'a>::parse
+doctest	Language.Lask.SecretStore.Aws:102 / either (Just . seMessage) (const Nothing) (parseSsmRef (T.pack "/p?version=x"))	doc::secret::aws::Field<'a>::parse
+doctest	Language.Lask.SecretStore.Aws:159 / import Data.Time (UTCTime (..), fromGregorian)	doc::secret::aws::signature::sign
+doctest	Language.Lask.SecretStore.Aws:160 / let t = UTCTime (fromGregorian 2015 8 30) (12 * 3600 + 36 * 60)	doc::secret::aws::signature::sign
+doctest	Language.Lask.SecretStore.Aws:161 / let c = Credentials (T.pack "AKIDEXAMPLE") (T.pack "wJalrXUtnFEMI/K7MDENG+bPxRfiCYEXAMPLEKEY") Nothing	doc::secret::aws::signature::sign
+doctest	Language.Lask.SecretStore.Aws:162 / lookup (BC.pack "authorization") (signedHeaders c (T.pack "us-east-1") (T.pack "service") t (BC.pack "GET") (BC.pack "example.amazonaws.com") (BC.pack "/") (BC.pack "") [] (BC.pack ""))	doc::secret::aws::signature::sign
+doctest	Language.Lask.SecretStore.Aws:343 / parseIni (T.pack "[default]\nregion = eu-west-1\n# c\n[profile ci]\ns3 =\n  max = 1\naws_access_key_id=AK\n")	doc::secret::aws::source::parse_ini
+doctest	Language.Lask.SecretStore.Aws:490 / xmlText (T.pack "Arn") (T.pack "<R><Arn>arn:aws:iam::1:user/a&amp;b</Arn></R>")	doc::secret::aws::xml_text
+doctest	Language.Lask.SecretStore.Common:97 / firstLine (T.pack "\n[ERROR] 2026/01/02 03:04:05 \"x\" isn't a vault\nmore")	doc::secret::tool::first_line
+doctest	Language.Lask.SecretStore.Keychain:38 / parseKeychainRef (T.pack "github.com")	doc::secret::keychain::Item<'a>::parse
+doctest	Language.Lask.SecretStore.Keychain:40 / parseKeychainRef (T.pack "deploy/api?account=ci")	doc::secret::keychain::Item<'a>::parse
+doctest	Language.Lask.SecretStore.Keychain:42 / either (Just . seMessage) (const Nothing) (parseKeychainRef (T.pack "x?user=ci"))	doc::secret::keychain::Item<'a>::parse
+doctest	Language.Lask.SecretStore.OnePassword:45 / parseOpRef (T.pack "Private/GitHub/token")	doc::secret::one_password::Field<'a>::parse
+doctest	Language.Lask.SecretStore.OnePassword:47 / parseOpRef (T.pack "Private/db/admin/password?attribute=value")	doc::secret::one_password::Field<'a>::parse
+doctest	Language.Lask.SecretStore.OnePassword:49 / either (Just . seMessage) (const Nothing) (parseOpRef (T.pack "Private/GitHub"))	doc::secret::one_password::Field<'a>::parse
+doctest	Language.Lask.SecretStore.OnePassword:147 / seCode (classify (T.pack "[ERROR] 2026/01/02 03:04:05 \"Nope\" isn't a vault in this account. Specify the vault with its ID or name."))	doc::secret::one_password::classify
+doctest	Language.Lask.SecretStore.OnePassword:149 / seMessage (classify (T.pack "[ERROR] 2026/01/02 03:04:05 You are not currently signed in. Please run `op signin --help` for instructions"))	doc::secret::one_password::classify
+doctest	Language.Lask.SecretStore.Resolve:48 / enabledSchemes (Map.fromList [("LASK_SECRETS", "vault, op")])	doc::secret::resolver::enabled
+doctest	Language.Lask.SecretStore.Types:63 / detectRef (T.pack "abc")	doc::secret::Reference::detect
+doctest	Language.Lask.SecretStore.Types:65 / detectRef (T.pack "{vault://secret/app#key}")	doc::secret::Reference::detect
+doctest	Language.Lask.SecretStore.Types:67 / fmap (either (Just . seCode) (const Nothing)) (detectRef (T.pack "{vault://secret/app#key"))	doc::secret::Reference::detect
+doctest	Language.Lask.SecretStore.Types:69 / detectRef (T.pack "{\"json\": 1}")	doc::secret::Reference::detect
+doctest	Language.Lask.SecretStore.Types:126 / selectField (Locator "k" "user" "") (SecretData (Map.fromList [("", "{}"), ("pass", "p")]) Nothing)	doc::secret::Secret::field
+doctest	Language.Lask.SecretStore.Types:128 / selectField (Locator "k" "user" "") (SecretData (Map.fromList [("", "plain")]) Nothing)	doc::secret::Secret::field
+doctest	Language.Lask.SecretStore.Vault:63 / parseVaultRef (T.pack "secret/app#password")	doc::secret::vault::Field<'a>::parse
+doctest	Language.Lask.SecretStore.Vault:65 / parseVaultRef (T.pack "secret/cert?version=3#key")	doc::secret::vault::Field<'a>::parse
+doctest	Language.Lask.SecretStore.Vault:67 / either (Just . seMessage) (const Nothing) (parseVaultRef (T.pack "secret/app"))	doc::secret::vault::Field<'a>::parse
+doctest	Language.Lask.SecretStore.Vault:244 / redirectTarget (T.pack "https://standby:8200/v1/a") (Just (T.pack "https://active:8200/v1/a"))	doc::secret::vault::redirect_target
+doctest	Language.Lask.SecretStore.Vault:246 / redirectTarget (T.pack "http://standby:8200/v1/a") (Just (T.pack "/v1/b"))	doc::secret::vault::redirect_target
+doctest	Language.Lask.SecretStore.Vault:248 / redirectTarget (T.pack "https://standby:8200/v1/a") (Just (T.pack "http://active:8200/v1/a"))	doc::secret::vault::redirect_target
+doctest	Language.Lask.SecretStore.Vault:488 / duration 3540	doc::secret::vault::duration
+doctest	Language.Lask.SecretStore.Vault:490 / duration 7385	doc::secret::vault::duration
+doctest	Language.Lask.Span:43 / mkSpan "example.lask" 1 2 3 4	doc::span::Span::new
+doctest	Language.Lask.Span:53 / spanText (T.pack "let x = 1\nlet y = 2") (mkSpan "m.lask" 2 9 2 10)	doc::span::Span::text
+doctest	Language.Lask.Suggest:23 / suggest (T.pack "helo") (map T.pack ["hello", "help", "world"])	doc::suggest::suggest
+doctest	Language.Lask.Suggest:25 / suggest (T.pack "cowsay-helo") (map T.pack ["cowsay_hello"])	doc::suggest::suggest
+doctest	Language.Lask.Suggest:49 / editDistance (T.pack "hlelo") (T.pack "hello")	doc::suggest::edit_distance
+doctest	Language.Lask.Suggest:51 / editDistance (T.pack "pyhton") (T.pack "python")	doc::suggest::edit_distance
+doctest	Language.Lask.Suggest:53 / editDistance (T.pack "kitten") (T.pack "sitting")	doc::suggest::edit_distance
+doctest	Language.Lask.Syntax.Parser:108 / :set -XOverloadedStrings	doc::parser::unopened_closer
+doctest	Language.Lask.Syntax.Parser:109 / unopenedCloser "ls)"	doc::parser::unopened_closer
+doctest	Language.Lask.Syntax.Parser:111 / unopenedCloser "echo '(' \")\" $(date)"	doc::parser::unopened_closer
+doctest	Language.Lask.Utils:44 / kebabToSnake (T.pack "show-version")	doc::text::kebab_to_snake
+doctest	Language.Lask.Utils:56 / snakeToKebab (T.pack "show_version")	doc::text::snake_to_kebab
+doctest	Language.Lask.Utils:58 / snakeToKebab (T.pack "_build_all")	doc::text::snake_to_kebab
+doctest	Language.Lask.Utils:69 / cliPath (T.pack "db_tools.run_migrations")	doc::text::cli_path
+doctest	Language.Lask.Utils:77 / Set.toList (namespacesOf [T.pack "db.tools.migrate", T.pack "build"])	doc::text::namespaces_of
+doctest	Language.Lask.Utils:95 / functionPath (Set.fromList [T.pack "db"]) (map T.pack ["db", "migrate", "--dry-run"])	doc::text::function_path
+doctest	Language.Lask.Utils:139 / :set -XOverloadedStrings	doc::text::terminal_text
+doctest	Language.Lask.Utils:140 / terminalText "\ESC[31mred\ESC[0m\tok\nnext"	doc::text::terminal_text
+doctest	Language.Lask.Utils:142 / terminalText "real\rfake \ESC[2J \ESC]0;title\a"	doc::text::terminal_text
+doctest	Language.Lask.Utils:144 / terminalText "dos\r\nlines"	doc::text::terminal_text
+doctest	Language.Lask.Utils:165 / showWithBrackets "a"	doc::ast::render_predicate
+doctest	Language.Lask.Utils:168 / showWithBrackets "a b"	doc::ast::render_predicate

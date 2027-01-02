@@ -183,19 +183,25 @@ const INNER_SWITCHES: &[&str] = &["--rm", "--pull=never", "-i", "-t", "--init", 
 ///
 /// ```
 /// use lask_eval::guard::observed_access;
-/// use lask_check::access::AccessSet;
+/// use lask_check::access::{AccessSet, Mode, NetClass, NetReach};
 /// let observed = |absent: &[&str], args: &str| {
 ///     let args: Vec<&str> = args.split(' ').collect();
 ///     let absent: Vec<String> = absent.iter().map(|a| a.to_string()).collect();
 ///     observed_access("/p", None, &absent, &args)
 /// };
+/// let none = Some("none".to_string());
 /// let files = |absent: &[&str], args: &str| match observed(absent, args).unwrap() {
-///     AccessSet::Container { files, .. } => files
-///         .unwrap()
-///         .entries()
-///         .iter()
-///         .map(|(path, mode)| format!("{path} {}", mode.text()))
-///         .collect::<Vec<_>>(),
+///     AccessSet::Container { files, volumes, network, published } => {
+///         let network_is_given = args.contains("--network none");
+///         assert_eq!(network, Some(match network_is_given {
+///             true => NetReach::Class(NetClass::None, none.clone()),
+///             false => NetReach::Class(NetClass::Default, None),
+///         }));
+///         assert_eq!((volumes, published), (Some(vec![]), Some(vec![])));
+///         let files = files.unwrap();
+///         let entry = |(path, mode): &(String, Mode)| format!("{path} {}", mode.text());
+///         files.entries().iter().map(entry).collect::<Vec<_>>()
+///     }
 ///     AccessSet::Host(why) => vec![why],
 /// };
 /// assert_eq!(

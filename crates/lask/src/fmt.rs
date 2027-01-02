@@ -65,7 +65,7 @@ pub fn fmt(given: &Matches) -> Done {
 /// left out, as `.lask`, where the dependencies are, and so are symbolic
 /// links: what one leads to is formatted where it is, if it is part of the
 /// project at all.
-fn lask_files(dir: &Path, out: &mut Vec<PathBuf>) {
+pub fn lask_files(dir: &Path, out: &mut Vec<PathBuf>) {
     let entries = fs::read_dir(dir).into_iter().flatten().flatten();
     let mut names: Vec<_> = entries.map(|e| e.file_name()).collect();
     names.sort();

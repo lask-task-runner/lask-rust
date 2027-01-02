@@ -596,6 +596,13 @@ pub fn render_type_params(params: &[TypeParam]) -> String {
 /// The predicate of a refinement (spec 4.7) on one line, parenthesized
 /// only where precedence needs it. What a predicate cannot be made of,
 /// which the checker rejects, is shown as `...`.
+///
+/// ```
+/// use lask_syntax::{ast::render_predicate, parser::parse_expr};
+/// let shown = |source: &str| render_predicate(&parse_expr("p.lask", source).unwrap());
+/// assert_eq!(shown("!(a)"), "!a");
+/// assert_eq!(shown("!(a || b)"), "!(a || b)");
+/// ```
 pub fn render_predicate(e: &Expr) -> String {
     fn list(es: &[Expr]) -> String {
         let es: Vec<String> = es.iter().map(|e| go(0, e)).collect();
