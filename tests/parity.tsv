@@ -3819,3 +3819,254 @@ e2e	Cli.TraceExport / trace export (spec 12.10) / maps a --trace-id that is not 
 e2e	Cli.TraceExport / trace export (spec 12.10) / sends the headers of OTEL_EXPORTER_OTLP_HEADERS	cli::trace_export::sends_the_headers_of_otel_exporter_otlp_headers
 e2e	Cli.TraceExport / trace export (spec 12.10) / warns when the trace cannot be sent, and the run is unaffected	cli::trace_export::warns_when_the_trace_cannot_be_sent_and_the_run_is_unaffected
 e2e	Cli.TraceExport / trace export (spec 12.10) / puts the span ids on the events and the start lines of the JSON Lines	cli::trace_export::puts_the_span_ids_on_the_events_and_the_start_lines_of_the_json_lines
+e2e	ErrorCode / error codes (spec 14) / E-SYNTAX-UNEXPECTED-TOKEN	documented::E-SYNTAX-UNEXPECTED-TOKEN
+e2e	ErrorCode / error codes (spec 14) / E-SYNTAX-CASE-ELSE	documented::E-SYNTAX-CASE-ELSE
+e2e	ErrorCode / error codes (spec 14) / E-NAME-UNDEFINED	documented::E-NAME-UNDEFINED
+e2e	ErrorCode / error codes (spec 14) / E-NAME-DUPLICATE	documented::E-NAME-DUPLICATE
+e2e	ErrorCode / error codes (spec 14) / E-TYPE-MISMATCH	documented::E-TYPE-MISMATCH
+e2e	ErrorCode / error codes (spec 14) / E-TYPE-ARITY	documented::E-TYPE-ARITY
+e2e	ErrorCode / error codes (spec 14) / E-TYPE-CALL	documented::E-TYPE-CALL
+e2e	ErrorCode / error codes (spec 14) / E-TYPE-COMMAND-ENV	documented::E-TYPE-COMMAND-ENV
+e2e	ErrorCode / error codes (spec 14) / E-TYPE-COMMAND-NOENV	documented::E-TYPE-COMMAND-NOENV
+e2e	ErrorCode / error codes (spec 14) / E-TYPE-COMMAND-CONFLICT	documented::E-TYPE-COMMAND-CONFLICT
+e2e	ErrorCode / error codes (spec 14) / E-TYPE-COMMAND-EFFECT	documented::E-TYPE-COMMAND-EFFECT
+e2e	ErrorCode / error codes (spec 14) / E-TYPE-COMMAND-NAME	documented::E-TYPE-COMMAND-NAME
+e2e	ErrorCode / error codes (spec 14) / E-TYPE-COMMAND-DUPLICATE	documented::E-TYPE-COMMAND-DUPLICATE
+e2e	ErrorCode / error codes (spec 14) / E-TYPE-COMMAND-SYNTAX	documented::E-TYPE-COMMAND-SYNTAX
+e2e	ErrorCode / error codes (spec 14) / E-TYPE-COMMAND-SCHEMA	documented::E-TYPE-COMMAND-SCHEMA
+e2e	ErrorCode / error codes (spec 14) / E-TYPE-COMMAND-OPTION	documented::E-TYPE-COMMAND-OPTION
+e2e	ErrorCode / error codes (spec 14) / E-TYPE-ENV-CONSTRUCT	documented::E-TYPE-ENV-CONSTRUCT
+e2e	ErrorCode / error codes (spec 14) / E-TYPE-WITHIN-SPEC	documented::E-TYPE-WITHIN-SPEC
+e2e	ErrorCode / error codes (spec 14) / E-TYPE-WITHIN-EXCEEDED	documented::E-TYPE-WITHIN-EXCEEDED
+e2e	ErrorCode / error codes (spec 14) / E-TYPE-WITHIN-UNPROVEN	documented::E-TYPE-WITHIN-UNPROVEN
+e2e	ErrorCode / error codes (spec 14) / E-TYPE-ACCESS	documented::E-TYPE-ACCESS
+e2e	ErrorCode / error codes (spec 14) / E-TYPE-FIELD-DUPLICATE	documented::E-TYPE-FIELD-DUPLICATE
+e2e	ErrorCode / error codes (spec 14) / E-TYPE-CASE-DUPLICATE	documented::E-TYPE-CASE-DUPLICATE
+e2e	ErrorCode / error codes (spec 14) / E-TYPE-KEYWORD	documented::E-TYPE-KEYWORD
+e2e	ErrorCode / error codes (spec 14) / E-TYPE-ILLFORMED	documented::E-TYPE-ILLFORMED
+e2e	ErrorCode / error codes (spec 14) / E-TYPE-SECRET-NON-STRING	documented::E-TYPE-SECRET-NON-STRING
+e2e	ErrorCode / error codes (spec 14) / E-TYPE-BOUND	documented::E-TYPE-BOUND
+e2e	ErrorCode / error codes (spec 14) / E-TYPE-INSTANCE	documented::E-TYPE-INSTANCE
+e2e	ErrorCode / error codes (spec 14) / E-TYPE-REFINEMENT	documented::E-TYPE-REFINEMENT
+e2e	ErrorCode / error codes (spec 14) / E-TYPE-REFINEMENT-UNPROVEN	documented::E-TYPE-REFINEMENT-UNPROVEN
+e2e	ErrorCode / error codes (spec 14) / E-MODULE-CYCLE	documented::E-MODULE-CYCLE
+e2e	ErrorCode / error codes (spec 14) / E-MODULE-UNRESOLVED	documented::E-MODULE-UNRESOLVED
+e2e	ErrorCode / error codes (spec 14) / E-MODULE-DEEP-IMPORT	documented::E-MODULE-DEEP-IMPORT
+e2e	ErrorCode / error codes (spec 14) / E-MODULE-LOCK-STALE	documented::E-MODULE-LOCK-STALE
+e2e	ErrorCode / error codes (spec 14) / E-MODULE-CONFIRM-TARGET	documented::E-MODULE-CONFIRM-TARGET
+e2e	ErrorCode / error codes (spec 14) / E-RUNTIME-DIV-BY-ZERO	documented::E-RUNTIME-DIV-BY-ZERO
+e2e	ErrorCode / error codes (spec 14) / E-RUNTIME-COMMAND-NONZERO	documented::E-RUNTIME-COMMAND-NONZERO
+e2e	ErrorCode / error codes (spec 14) / E-RUNTIME-ACCESS	documented::E-RUNTIME-ACCESS
+e2e	ErrorCode / error codes (spec 14) / E-RUNTIME-CAST	documented::E-RUNTIME-CAST
+e2e	ErrorCode / error codes (spec 14) / E-RUNTIME-REFINEMENT	documented::E-RUNTIME-REFINEMENT
+e2e	ErrorCode / error codes (spec 14) / E-RUNTIME-VALUE	documented::E-RUNTIME-VALUE
+e2e	ErrorCode / error codes (spec 14) / E-RUNTIME-REGEX	documented::E-RUNTIME-REGEX
+e2e	ErrorCode / error codes (spec 14) / E-RUNTIME-TIMEOUT	documented::E-RUNTIME-TIMEOUT
+e2e	ErrorCode / error codes (spec 14) / E-RUNTIME-UNTIL-EXHAUSTED	documented::E-RUNTIME-UNTIL-EXHAUSTED
+e2e	ErrorCode / error codes (spec 14) / E-RUNTIME-SESSION-CLOSED	documented::E-RUNTIME-SESSION-CLOSED
+e2e	ErrorCode / error codes (spec 14) / E-RUNTIME-INTERRUPTED	documented::E-RUNTIME-INTERRUPTED
+e2e	ErrorCode / error codes (spec 14) / E-RUNTIME-WITHIN-MISSED	documented::E-RUNTIME-WITHIN-MISSED
+e2e	ErrorCode / error codes (spec 14) / E-IO-STDIN-READ	documented::E-IO-STDIN-READ
+e2e	ErrorCode / error codes (spec 14) / E-IO-ENV-RESOLVE	documented::E-IO-ENV-RESOLVE
+e2e	ErrorCode / error codes (spec 14) / E-IO-IMAGE-MISSING	documented::E-IO-IMAGE-MISSING
+e2e	ErrorCode / error codes (spec 14) / E-IO-IMAGE-DIGEST	documented::E-IO-IMAGE-DIGEST
+e2e	ErrorCode / error codes (spec 14) / E-IO-COMMAND-MISSING	documented::E-IO-COMMAND-MISSING
+e2e	ErrorCode / error codes (spec 14) / E-IO-FS	documented::E-IO-FS
+e2e	ErrorCode / error codes (spec 14) / E-IO-MODULE-HASH-MISMATCH	documented::E-IO-MODULE-HASH-MISMATCH
+e2e	ErrorCode / error codes (spec 14) / E-IO-MODULE-REV-MOVED	documented::E-IO-MODULE-REV-MOVED
+e2e	ErrorCode / error codes (spec 14) / E-IO-DATA-DECODE	documented::E-IO-DATA-DECODE
+e2e	ErrorCode / error codes (spec 14) / E-IO-SECRET-PROVIDER	documented::E-IO-SECRET-PROVIDER
+e2e	ErrorCode / error codes (spec 14) / E-IO-SECRET-REF	documented::E-IO-SECRET-REF
+e2e	ErrorCode / error codes (spec 14) / E-IO-SECRET-UNREACHABLE	documented::E-IO-SECRET-UNREACHABLE
+e2e	ErrorCode / error codes (spec 14) / E-IO-SECRET-AUTH	documented::E-IO-SECRET-AUTH
+e2e	ErrorCode / error codes (spec 14) / E-IO-SECRET-NOT-FOUND	documented::E-IO-SECRET-NOT-FOUND
+e2e	ErrorCode / error codes (spec 14) / E-CLI-USAGE	documented::E-CLI-USAGE
+e2e	ErrorCode / error codes (spec 14) / E-CLI-NOT-CONFIRMED	documented::E-CLI-NOT-CONFIRMED
+e2e	ErrorCode / advisory codes (spec 14.2) / W-ASYNC-UNUSED	documented::W-ASYNC-UNUSED
+e2e	ErrorCode / advisory codes (spec 14.2) / W-ASYNC-UNAWAITED	documented::W-ASYNC-UNAWAITED
+e2e	ErrorCode / advisory codes (spec 14.2) / W-COMMAND-OPTION	documented::W-COMMAND-OPTION
+e2e	ErrorCode / advisory codes (spec 14.2) / W-COMMAND-MISSPELT	documented::W-COMMAND-MISSPELT
+e2e	ErrorCode / advisory codes (spec 14.2) / W-SECRET-COMMAND-LINE	documented::W-SECRET-COMMAND-LINE
+e2e	ErrorCode / advisory codes (spec 14.2) / W-REGEX-PATTERN	documented::W-REGEX-PATTERN
+e2e	ErrorCode / advisory codes (spec 14.2) / W-DOC-PARAM-UNKNOWN	documented::W-DOC-PARAM-UNKNOWN
+e2e	ErrorCode / advisory codes (spec 14.2) / W-CLI-PARAM-SHADOWED	documented::W-CLI-PARAM-SHADOWED
+e2e	ErrorCode / advisory codes (spec 14.2) / W-EXPORT-INCONSISTENT	documented::W-EXPORT-INCONSISTENT
+e2e	ErrorCode / advisory codes (spec 14.2) / W-BOUND-REDUNDANT	documented::W-BOUND-REDUNDANT
+e2e	ErrorCode / advisory codes (spec 14.2) / W-REFINEMENT-REFUTED	documented::W-REFINEMENT-REFUTED
+e2e	ErrorCode / advisory codes (spec 14.2) / W-WITHIN-EMPTY	documented::W-WITHIN-EMPTY
+e2e	ErrorCode / advisory codes (spec 14.2) / W-WITHIN-REDUNDANT	documented::W-WITHIN-REDUNDANT
+e2e	ErrorCode / advisory codes (spec 14.2) / W-OBS-EXPORT	documented::W-OBS-EXPORT
+e2e	ErrorCode / the code table of spec 14.2 / lists exactly the codes the implementation has	documented::the table of codes has those of lask
+e2e	ErrorCode / the code table of spec 14.2 / has every code the specification names	documented::the table of codes has those the specification names
+e2e	ExampleCommands / example projects, the commands they document / are found	documented::example: documents commands
+e2e	ExampleCommands / example projects, the commands they document / example/02-language/01-values-and-types: lask eval config_summary	documented::example/02-language/01-values-and-types: lask eval config_summary
+e2e	ExampleCommands / example projects, the commands they document / example/02-language/01-values-and-types: lask eval describe 42	documented::example/02-language/01-values-and-types: lask eval describe 42
+e2e	ExampleCommands / example projects, the commands they document / example/02-language/01-values-and-types: lask eval describe true	documented::example/02-language/01-values-and-types: lask eval describe true
+e2e	ExampleCommands / example projects, the commands they document / example/02-language/02-functions: lask eval greet alice --prefix hi	documented::example/02-language/02-functions: lask eval greet alice --prefix hi
+e2e	ExampleCommands / example projects, the commands they document / example/02-language/02-functions: lask eval tag_all v1 web api	documented::example/02-language/02-functions: lask eval tag_all v1 web api
+e2e	ExampleCommands / example projects, the commands they document / example/02-language/02-functions: lask eval pipeline "  Lask  "	documented::example/02-language/02-functions: lask eval pipeline "  Lask  "
+e2e	ExampleCommands / example projects, the commands they document / example/02-language/02-functions: lask eval file-names hello linux windows	documented::example/02-language/02-functions: lask eval file-names hello linux windows
+e2e	ExampleCommands / example projects, the commands they document / example/02-language/02-functions: lask eval tag-all v1 web api worker	documented::example/02-language/02-functions: lask eval tag-all v1 web api worker
+e2e	ExampleCommands / example projects, the commands they document / example/02-language/02-functions: lask eval pipeline "  Lask Task Runner  "	documented::example/02-language/02-functions: lask eval pipeline "  Lask Task Runner  "
+e2e	ExampleCommands / example projects, the commands they document / example/02-language/02-functions: lask eval largest '[3, 1, 2]'	documented::example/02-language/02-functions: lask eval largest '[3, 1, 2]'
+e2e	ExampleCommands / example projects, the commands they document / example/02-language/02-functions: lask eval largest '["pear", "apple"]'	documented::example/02-language/02-functions: lask eval largest '["pear", "apple"]'
+e2e	ExampleCommands / example projects, the commands they document / example/02-language/03-control-flow: lask eval classify 404	documented::example/02-language/03-control-flow: lask eval classify 404
+e2e	ExampleCommands / example projects, the commands they document / example/02-language/03-control-flow: lask eval plan_release --dry-run true	documented::example/02-language/03-control-flow: lask eval plan_release --dry-run true
+e2e	ExampleCommands / example projects, the commands they document / example/02-language/03-control-flow: lask eval checklist	documented::example/02-language/03-control-flow: lask eval checklist
+e2e	ExampleCommands / example projects, the commands they document / example/02-language/03-control-flow: lask eval plan-release --dry-run true	documented::example/02-language/03-control-flow: lask eval plan-release --dry-run true
+e2e	ExampleCommands / example projects, the commands they document / example/02-language/03-control-flow: lask eval release-tag --publish true	documented::example/02-language/03-control-flow: lask eval release-tag --publish true
+e2e	ExampleCommands / example projects, the commands they document / example/02-language/03-control-flow: lask eval sign -- -3	documented::example/02-language/03-control-flow: lask eval sign -- -3
+e2e	ExampleCommands / example projects, the commands they document / example/02-language/03-control-flow: lask eval family zsh	documented::example/02-language/03-control-flow: lask eval family zsh
+e2e	ExampleCommands / example projects, the commands they document / example/02-language/03-control-flow: lask eval classify 503	documented::example/02-language/03-control-flow: lask eval classify 503
+e2e	ExampleCommands / example projects, the commands they document / example/02-language/04-environments: lask eval alpine_version	documented::example/02-language/04-environments: lask eval alpine_version
+e2e	ExampleCommands / example projects, the commands they document / example/02-language/04-environments: lask eval tool_versions	documented::example/02-language/04-environments: lask eval tool_versions
+e2e	ExampleCommands / example projects, the commands they document / example/02-language/04-environments: lask eval uname_in --env built	documented::example/02-language/04-environments: lask eval uname_in --env built
+e2e	ExampleCommands / example projects, the commands they document / example/02-language/04-environments: lask eval kept_in_session	documented::example/02-language/04-environments: lask eval kept_in_session
+e2e	ExampleCommands / example projects, the commands they document / example/02-language/04-environments: lask eval sealed_identity	documented::example/02-language/04-environments: lask eval sealed_identity
+e2e	ExampleCommands / example projects, the commands they document / example/02-language/04-environments: lask eval uname-in --env built	documented::example/02-language/04-environments: lask eval uname-in --env built
+e2e	ExampleCommands / example projects, the commands they document / example/02-language/05-commands: lask eval greeting	documented::example/02-language/05-commands: lask eval greeting
+e2e	ExampleCommands / example projects, the commands they document / example/02-language/05-commands: lask run  probe --path /etc/os-release	documented::example/02-language/05-commands: lask run  probe --path /etc/os-release
+e2e	ExampleCommands / example projects, the commands they document / example/02-language/05-commands: lask eval probe --path /etc/os-release	documented::example/02-language/05-commands: lask eval probe --path /etc/os-release
+e2e	ExampleCommands / example projects, the commands they document / example/02-language/05-commands: lask eval shell_users --shell /bin/sh	documented::example/02-language/05-commands: lask eval shell_users --shell /bin/sh
+e2e	ExampleCommands / example projects, the commands they document / example/02-language/06-concurrency: lask eval gather	documented::example/02-language/06-concurrency: lask eval gather
+e2e	ExampleCommands / example projects, the commands they document / example/02-language/07-errors: lask eval build_with_retry	documented::example/02-language/07-errors: lask eval build_with_retry
+e2e	ExampleCommands / example projects, the commands they document / example/02-language/07-errors: lask eval classify --path /etc/os-release	documented::example/02-language/07-errors: lask eval classify --path /etc/os-release
+e2e	ExampleCommands / example projects, the commands they document / example/02-language/07-errors: lask eval flaky-with-retry	documented::example/02-language/07-errors: lask eval flaky-with-retry
+e2e	ExampleCommands / example projects, the commands they document / example/02-language/07-errors: lask eval wait-for --path /etc/os-release	documented::example/02-language/07-errors: lask eval wait-for --path /etc/os-release
+e2e	ExampleCommands / example projects, the commands they document / example/02-language/07-errors: lask eval too-slow	documented::example/02-language/07-errors: lask eval too-slow
+e2e	ExampleCommands / example projects, the commands they document / example/02-language/08-modules: lask eval page_title "  Release Notes  "	documented::example/02-language/08-modules: lask eval page_title "  Release Notes  "
+e2e	ExampleCommands / example projects, the commands they document / example/02-language/08-modules: lask eval page-title "  Release Notes  "	documented::example/02-language/08-modules: lask eval page-title "  Release Notes  "
+e2e	ExampleCommands / example projects, the commands they document / example/02-language/08-modules: lask run ship --version 1.4.0	documented::example/02-language/08-modules: lask run ship --version 1.4.0
+e2e	ExampleCommands / example projects, the commands they document / example/02-language/08-modules: lask eval announce --version 1.4.0	documented::example/02-language/08-modules: lask eval announce --version 1.4.0
+e2e	ExampleCommands / example projects, the commands they document / example/02-language/09-dependencies: lask eval tool-version	documented::example/02-language/09-dependencies: lask eval tool-version
+e2e	ExampleCommands / example projects, the commands they document / example/02-language/10-standard-library: lask eval summary	documented::example/02-language/10-standard-library: lask eval summary
+e2e	ExampleCommands / example projects, the commands they document / example/02-language/10-standard-library: lask eval slug "  Release Notes, 2026  "	documented::example/02-language/10-standard-library: lask eval slug "  Release Notes, 2026  "
+e2e	ExampleCommands / example projects, the commands they document / example/02-language/10-standard-library: lask eval version-parts v1.4.0	documented::example/02-language/10-standard-library: lask eval version-parts v1.4.0
+e2e	ExampleCommands / example projects, the commands they document / example/02-language/10-standard-library: lask eval is-release v1.4.0	documented::example/02-language/10-standard-library: lask eval is-release v1.4.0
+e2e	ExampleCommands / example projects, the commands they document / example/02-language/11-data: lask eval parse_config	documented::example/02-language/11-data: lask eval parse_config
+e2e	ExampleCommands / example projects, the commands they document / example/02-language/11-data: lask eval render --format yaml	documented::example/02-language/11-data: lask eval render --format yaml
+e2e	ExampleCommands / example projects, the commands they document / example/02-language/11-data: lask eval checksum lask	documented::example/02-language/11-data: lask eval checksum lask
+e2e	ExampleCommands / example projects, the commands they document / example/02-language/11-data: lask eval port-of	documented::example/02-language/11-data: lask eval port-of
+e2e	ExampleCommands / example projects, the commands they document / example/02-language/12-io-and-secrets: lask run show_token	documented::example/02-language/12-io-and-secrets: lask run show_token
+e2e	ExampleCommands / example projects, the commands they document / example/02-language/12-io-and-secrets: lask run show-token	documented::example/02-language/12-io-and-secrets: lask run show-token
+e2e	ExampleCommands / example projects, the commands they document / example/02-language/13-files-and-paths: lask run  write_report	documented::example/02-language/13-files-and-paths: lask run  write_report
+e2e	ExampleCommands / example projects, the commands they document / example/02-language/13-files-and-paths: lask eval read_report	documented::example/02-language/13-files-and-paths: lask eval read_report
+e2e	ExampleCommands / example projects, the commands they document / example/02-language/13-files-and-paths: lask eval same_path_two_worlds	documented::example/02-language/13-files-and-paths: lask eval same_path_two_worlds
+e2e	ExampleCommands / example projects, the commands they document / example/02-language/13-files-and-paths: lask run  clean	documented::example/02-language/13-files-and-paths: lask run  clean
+e2e	ExampleCommands / example projects, the commands they document / example/02-language/13-files-and-paths: lask eval describe-path tmp/report.json	documented::example/02-language/13-files-and-paths: lask eval describe-path tmp/report.json
+e2e	ExampleCommands / example projects, the commands they document / example/02-language/14-docs-and-cli: lask run --help	documented::example/02-language/14-docs-and-cli: lask run --help
+e2e	ExampleCommands / example projects, the commands they document / example/02-language/14-docs-and-cli: lask run publish --help	documented::example/02-language/14-docs-and-cli: lask run publish --help
+e2e	ExampleCommands / example projects, the commands they document / example/02-language/14-docs-and-cli: lask eval publish --tag v1.2.0 --dry-run true	documented::example/02-language/14-docs-and-cli: lask eval publish --tag v1.2.0 --dry-run true
+e2e	ExampleCommands / example projects, the commands they document / example/02-language/14-docs-and-cli: lask eval --output pretty-json matrix	documented::example/02-language/14-docs-and-cli: lask eval --output pretty-json matrix
+e2e	ExampleCommands / example projects, the commands they document / example/02-language/14-docs-and-cli: lask eval report --format json --out-dir ./build	documented::example/02-language/14-docs-and-cli: lask eval report --format json --out-dir ./build
+e2e	ExampleCommands / example projects, the commands they document / example/02-language/14-docs-and-cli: lask eval scale --replicas 4	documented::example/02-language/14-docs-and-cli: lask eval scale --replicas 4
+e2e	ExampleCommands / example projects, the commands they document / example/02-language/15-classes: lask eval --arg-decode json latest '[{"major": 1, "minor": 2}, {"major": 1, "minor": 10}]'	documented::example/02-language/15-classes: lask eval --arg-decode json latest '[{"major": 1, "minor": 2}, {"major": 1, "minor": 10}]'
+e2e	ExampleCommands / example projects, the commands they document / example/02-language/15-classes: lask eval report	documented::example/02-language/15-classes: lask eval report
+e2e	ExampleCommands / example projects, the commands they document / example/02-language/15-classes: lask eval --arg-decode json label-all '[[1, 2], [3]]'	documented::example/02-language/15-classes: lask eval --arg-decode json label-all '[[1, 2], [3]]'
+e2e	Examples / example projects / are found	documented::example: has projects
+e2e	Examples / example projects / check example/01-projects/01-hello-world	documented::check example/01-projects/01-hello-world
+e2e	Examples / example projects / check example/01-projects/02-webapp-on-aws	documented::check example/01-projects/02-webapp-on-aws
+e2e	Examples / example projects / check example/01-projects/03-local-llm	documented::check example/01-projects/03-local-llm
+e2e	Examples / example projects / check example/01-projects/04-nextjs-e2e	documented::check example/01-projects/04-nextjs-e2e
+e2e	Examples / example projects / check example/01-projects/05-go-supply-chain	documented::check example/01-projects/05-go-supply-chain
+e2e	Examples / example projects / check example/01-projects/06-agent-bounds	documented::check example/01-projects/06-agent-bounds
+e2e	Examples / example projects / check example/01-projects/07-webapp-on-kube	documented::check example/01-projects/07-webapp-on-kube
+e2e	Examples / example projects / check example/02-language/01-values-and-types	documented::check example/02-language/01-values-and-types
+e2e	Examples / example projects / check example/02-language/02-functions	documented::check example/02-language/02-functions
+e2e	Examples / example projects / check example/02-language/03-control-flow	documented::check example/02-language/03-control-flow
+e2e	Examples / example projects / check example/02-language/04-environments	documented::check example/02-language/04-environments
+e2e	Examples / example projects / check example/02-language/05-commands	documented::check example/02-language/05-commands
+e2e	Examples / example projects / check example/02-language/06-concurrency	documented::check example/02-language/06-concurrency
+e2e	Examples / example projects / check example/02-language/07-errors	documented::check example/02-language/07-errors
+e2e	Examples / example projects / check example/02-language/08-modules	documented::check example/02-language/08-modules
+e2e	Examples / example projects / check example/02-language/09-dependencies	documented::check example/02-language/09-dependencies
+e2e	Examples / example projects / check example/02-language/10-standard-library	documented::check example/02-language/10-standard-library
+e2e	Examples / example projects / check example/02-language/11-data	documented::check example/02-language/11-data
+e2e	Examples / example projects / check example/02-language/12-io-and-secrets	documented::check example/02-language/12-io-and-secrets
+e2e	Examples / example projects / check example/02-language/13-files-and-paths	documented::check example/02-language/13-files-and-paths
+e2e	Examples / example projects / check example/02-language/14-docs-and-cli	documented::check example/02-language/14-docs-and-cli
+e2e	Examples / example projects / check example/02-language/15-classes	documented::check example/02-language/15-classes
+e2e	Golden / test/e2e/golden / holds cases	documented::golden: holds cases
+e2e	Golden / test/e2e/golden / check-call-shapes	documented::golden: check-call-shapes
+e2e	Golden / test/e2e/golden / check-did-you-mean	documented::golden: check-did-you-mean
+e2e	Golden / test/e2e/golden / check-refinement	documented::golden: check-refinement
+e2e	Golden / test/e2e/golden / check-secret-command-line	documented::golden: check-secret-command-line
+e2e	Golden / test/e2e/golden / check-several-errors	documented::golden: check-several-errors
+e2e	Golden / test/e2e/golden / check-type-mismatch	documented::golden: check-type-mismatch
+e2e	Golden / test/e2e/golden / check-within-exceeded	documented::golden: check-within-exceeded
+e2e	Golden / test/e2e/golden / check-within-unproven	documented::golden: check-within-unproven
+e2e	Golden / test/e2e/golden / envs-access	documented::golden: envs-access
+e2e	Golden / test/e2e/golden / envs-commands	documented::golden: envs-commands
+e2e	Golden / test/e2e/golden / envs-commands-verbose	documented::golden: envs-commands-verbose
+e2e	Golden / test/e2e/golden / envs-files	documented::golden: envs-files
+e2e	Golden / test/e2e/golden / envs-network	documented::golden: envs-network
+e2e	Golden / test/e2e/golden / envs-secrets	documented::golden: envs-secrets
+e2e	Golden / test/e2e/golden / eval-refinement	documented::golden: eval-refinement
+e2e	Golden / test/e2e/golden / help-assumed	documented::golden: help-assumed
+e2e	Golden / test/e2e/golden / help-json	documented::golden: help-json
+e2e	Golden / test/e2e/golden / help-refined	documented::golden: help-refined
+e2e	Golden / test/e2e/golden / help-signature	documented::golden: help-signature
+e2e	Golden / test/e2e/golden / help-task	documented::golden: help-task
+e2e	Golden / test/e2e/golden / help-tasks	documented::golden: help-tasks
+e2e	Golden / test/e2e/golden / run-bad-number	documented::golden: run-bad-number
+e2e	Golden / test/e2e/golden / run-internal	documented::golden: run-internal
+e2e	Golden / test/e2e/golden / run-missing-argument	documented::golden: run-missing-argument
+e2e	Golden / test/e2e/golden / run-refined-argument	documented::golden: run-refined-argument
+e2e	Golden / test/e2e/golden / run-unknown-task	documented::golden: run-unknown-task
+e2e	SpecExamples / doc/spec.md examples / are found	documented::spec.md: has examples
+e2e	SpecExamples / doc/spec.md examples / spec.md:467 ### 4.2 Type Syntax	documented::spec.md:467 ### 4.2 Type Syntax
+e2e	SpecExamples / doc/spec.md examples / spec.md:476 ### 4.2 Type Syntax	documented::spec.md:476 ### 4.2 Type Syntax
+e2e	SpecExamples / doc/spec.md examples / spec.md:769 ### 4.6 Classes and Instances	documented::spec.md:769 ### 4.6 Classes and Instances
+e2e	SpecExamples / doc/spec.md examples / spec.md:794 ### 4.6 Classes and Instances	documented::spec.md:794 ### 4.6 Classes and Instances
+e2e	SpecExamples / doc/spec.md examples / spec.md:828 ### 4.6 Classes and Instances	documented::spec.md:828 ### 4.6 Classes and Instances
+e2e	SpecExamples / doc/spec.md examples / spec.md:844 ### 4.6 Classes and Instances	documented::spec.md:844 ### 4.6 Classes and Instances
+e2e	SpecExamples / doc/spec.md examples / spec.md:877 ### 4.7 Refinement Types	documented::spec.md:877 ### 4.7 Refinement Types
+e2e	SpecExamples / doc/spec.md examples / spec.md:904 ### 4.7 Refinement Types	documented::spec.md:904 ### 4.7 Refinement Types
+e2e	SpecExamples / doc/spec.md examples / spec.md:1026 ## 5. Declarations and Modules	documented::spec.md:1026 ## 5. Declarations and Modules
+e2e	SpecExamples / doc/spec.md examples / spec.md:1083 ## 5. Declarations and Modules	documented::spec.md:1083 ## 5. Declarations and Modules
+e2e	SpecExamples / doc/spec.md examples / spec.md:1291 ## 5. Declarations and Modules	documented::spec.md:1291 ## 5. Declarations and Modules
+e2e	SpecExamples / doc/spec.md examples / spec.md:1296 ## 5. Declarations and Modules	documented::spec.md:1296 ## 5. Declarations and Modules
+e2e	SpecExamples / doc/spec.md examples / spec.md:1321 ## 5. Declarations and Modules	documented::spec.md:1321 ## 5. Declarations and Modules
+e2e	SpecExamples / doc/spec.md examples / spec.md:1390 ### 6.1 Function Parameters, Lambda Expressions, and Higher-Order Functions	documented::spec.md:1390 ### 6.1 Function Parameters, Lambda Expressions, and Higher-Order Functions
+e2e	SpecExamples / doc/spec.md examples / spec.md:1407 ### 6.1 Function Parameters, Lambda Expressions, and Higher-Order Functions	documented::spec.md:1407 ### 6.1 Function Parameters, Lambda Expressions, and Higher-Order Functions
+e2e	SpecExamples / doc/spec.md examples / spec.md:1420 ### 6.1 Function Parameters, Lambda Expressions, and Higher-Order Functions	documented::spec.md:1420 ### 6.1 Function Parameters, Lambda Expressions, and Higher-Order Functions
+e2e	SpecExamples / doc/spec.md examples / spec.md:1436 ### 6.1 Function Parameters, Lambda Expressions, and Higher-Order Functions	documented::spec.md:1436 ### 6.1 Function Parameters, Lambda Expressions, and Higher-Order Functions
+e2e	SpecExamples / doc/spec.md examples / spec.md:1495 ### 6.2 Operators	documented::spec.md:1495 ### 6.2 Operators
+e2e	SpecExamples / doc/spec.md examples / spec.md:1674 ### 6.4 Control Structures	documented::spec.md:1674 ### 6.4 Control Structures
+e2e	SpecExamples / doc/spec.md examples / spec.md:1683 ### 6.4 Control Structures	documented::spec.md:1683 ### 6.4 Control Structures
+e2e	SpecExamples / doc/spec.md examples / spec.md:1707 ### 6.4 Control Structures	documented::spec.md:1707 ### 6.4 Control Structures
+e2e	SpecExamples / doc/spec.md examples / spec.md:1788 ### 6.5 Procedural Notation	documented::spec.md:1788 ### 6.5 Procedural Notation
+e2e	SpecExamples / doc/spec.md examples / spec.md:1813 ### 6.5 Procedural Notation	documented::spec.md:1813 ### 6.5 Procedural Notation
+e2e	SpecExamples / doc/spec.md examples / spec.md:1874 ### 6.5 Procedural Notation	documented::spec.md:1874 ### 6.5 Procedural Notation
+e2e	SpecExamples / doc/spec.md examples / spec.md:1957 ### 6.6 Command Execution Expressions	documented::spec.md:1957 ### 6.6 Command Execution Expressions
+e2e	SpecExamples / doc/spec.md examples / spec.md:2055 ### 6.6 Command Execution Expressions	documented::spec.md:2055 ### 6.6 Command Execution Expressions
+e2e	SpecExamples / doc/spec.md examples / spec.md:2142 ### 6.7 Environment Expressions	documented::spec.md:2142 ### 6.7 Environment Expressions
+e2e	SpecExamples / doc/spec.md examples / spec.md:2196 ### 6.8 Accessor Expressions	documented::spec.md:2196 ### 6.8 Accessor Expressions
+e2e	SpecExamples / doc/spec.md examples / spec.md:2256 ### 6.9 Error Handling Expressions	documented::spec.md:2256 ### 6.9 Error Handling Expressions
+e2e	SpecExamples / doc/spec.md examples / spec.md:2322 ### 6.10 Secret Bindings	documented::spec.md:2322 ### 6.10 Secret Bindings
+e2e	SpecExamples / doc/spec.md examples / spec.md:2851 ### 9.7 Inter-Function Data Flow and Pipes	documented::spec.md:2851 ### 9.7 Inter-Function Data Flow and Pipes
+e2e	SpecExamples / doc/spec.md examples / spec.md:2880 ### 9.8 Secret References	documented::spec.md:2880 ### 9.8 Secret References
+e2e	SpecExamples / doc/spec.md examples / spec.md:3223 ### 10.8 Responsibilities for Absorbing Environment Differences	documented::spec.md:3223 ### 10.8 Responsibilities for Absorbing Environment Differences
+e2e	SpecExamples / doc/spec.md examples / spec.md:3327 ### 10.11 Access Constraints	documented::spec.md:3327 ### 10.11 Access Constraints
+e2e	SpecExamples / doc/spec.md examples / spec.md:3510 ### 10.12 Egress	documented::spec.md:3510 ### 10.12 Egress
+e2e	SpecExamples / doc/spec.md examples / spec.md:4179 ### 11.6 Help Display (`--help`)	documented::spec.md:4179 ### 11.6 Help Display (`--help`)
+e2e	SpecExamples / doc/spec.md examples / spec.md:4538 ### 11.11 Formatting (`fmt`)	documented::spec.md:4538 ### 11.11 Formatting (`fmt`)
+e2e	SpecExamples / doc/spec.md examples / spec.md:5528 ### 15.4 Array, Map, and Record Operations	documented::spec.md:5528 ### 15.4 Array, Map, and Record Operations
+e2e	SpecExamples / doc/spec.md examples / spec.md:5584 ### 15.5 Command Execution Functions	documented::spec.md:5584 ### 15.5 Command Execution Functions
+e2e	SpecExamples / doc/spec.md examples / spec.md:5594 ### 15.5 Command Execution Functions	documented::spec.md:5594 ### 15.5 Command Execution Functions
+e2e	SpecExamples / doc/spec.md examples / spec.md:5616 ### 15.5 Command Execution Functions	documented::spec.md:5616 ### 15.5 Command Execution Functions
+e2e	SpecExamples / doc/spec.md examples / spec.md:5691 ### 15.7 Error Handling Functions	documented::spec.md:5691 ### 15.7 Error Handling Functions
+e2e	SpecExamples / doc/spec.md examples / spec.md:5727 ### 15.7 Error Handling Functions	documented::spec.md:5727 ### 15.7 Error Handling Functions
+e2e	SpecExamples / doc/spec.md examples / spec.md:5962 ### 16.1 Minimal Program	documented::spec.md:5962 ### 16.1 Minimal Program
+e2e	SpecExamples / doc/spec.md examples / spec.md:5984 ### 16.2 Functions with Type Annotations	documented::spec.md:5984 ### 16.2 Functions with Type Annotations
+e2e	SpecExamples / doc/spec.md examples / spec.md:6019 ### 16.3 Higher-Order Functions and Composition	documented::spec.md:6019 ### 16.3 Higher-Order Functions and Composition
+e2e	SpecExamples / doc/spec.md examples / spec.md:6052 ### 16.3 Higher-Order Functions and Composition	documented::spec.md:6052 ### 16.3 Higher-Order Functions and Composition
+e2e	SpecExamples / doc/spec.md examples / spec.md:6094 ### 16.4 Arrays, Maps, and Records	documented::spec.md:6094 ### 16.4 Arrays, Maps, and Records
+e2e	SpecExamples / doc/spec.md examples / spec.md:6166 ### 16.5 Procedural Notation and Command Execution with Environments	documented::spec.md:6166 ### 16.5 Procedural Notation and Command Execution with Environments
+e2e	SpecExamples / doc/spec.md examples / spec.md:6214 ### 16.6 Asynchronous Execution	documented::spec.md:6214 ### 16.6 Asynchronous Execution
+e2e	SpecExamples / doc/spec.md examples / spec.md:6309 ### 16.9 Error Handling and Exit Codes	documented::spec.md:6309 ### 16.9 Error Handling and Exit Codes
+e2e	SpecExamples / doc/spec.md examples / spec.md:6396 ## Appendix A. Command Schemas	documented::spec.md:6396 ## Appendix A. Command Schemas
+e2e	SpecExamples / doc/spec.md examples / fragments that name their errors / spec.md:941 ### 4.7 Refinement Types	documented::spec.md:941 ### 4.7 Refinement Types
+e2e	SpecExamples / doc/spec.md examples / fragments that name their errors / spec.md:3426 ### 10.11 Access Constraints	documented::spec.md:3426 ### 10.11 Access Constraints
+e2e	SpecExamples / doc/spec.md examples / fragments that name their errors / spec.md:3441 ### 10.11 Access Constraints	documented::spec.md:3441 ### 10.11 Access Constraints
+e2e	SpecExamples / doc/spec.md examples / fragments that name their errors / spec.md:3459 ### 10.11 Access Constraints	documented::spec.md:3459 ### 10.11 Access Constraints
