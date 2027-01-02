@@ -5,7 +5,7 @@
 You need stable Rust ([rustup.rs](https://rustup.rs)), a C++20 compiler with `<format>` (GCC 13, or a recent Clang), CMake, Python 3 and Git. macOS has the compiler in the Command Line Tools.
 
 ```sh
-git clone --recurse-submodules https://github.com/lask-task-runner/lask-rust && cd lask-rust
+git clone --recurse-submodules https://github.com/Ikepeeee/lask-rust && cd lask-rust
 tools/z3/build.sh
 cargo test
 ```
